@@ -108,7 +108,7 @@ if(ch){for(const id of ['matteo','vendor','baker','rosa','tessa']){
     await p.evaluate(id=>{const m=__sf.m(),n=m.npcs.find(o=>o.id===id),pl=__sf.p();pl.x=n.x+(n.x>300?-24:24);pl.y=n.y+4;},id);await p.waitForTimeout(100);
     await p.keyboard.down('KeyF');await p.waitForTimeout(60);await p.keyboard.up('KeyF');await p.waitForTimeout(300);
     for(let i=0;i<30;i++){const s=await p.evaluate(()=>__sf.st());if(s==='dialog'){await p.keyboard.press('Space');await p.waitForTimeout(80);}
-      else if(s==='panel'){await p.locator('.pzl-o').nth(1).click();await p.waitForTimeout(200);}else break;}
+      else if(s==='panel'){await p.locator('.pzl-o[data-i="'+1+'"]').click();await p.waitForTimeout(200);}else break;}
     await p.waitForTimeout(250);}
   const s2=await p.evaluate(()=>__sf.st());ok(s2!=='play','Tuesday Errands finishes after the last errand ('+s2+')');}
 }catch(e){log.push('CRASH '+String(e.stack).split(String.fromCharCode(10)).slice(0,3).join(' '));}

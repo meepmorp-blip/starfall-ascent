@@ -52,6 +52,7 @@ await sec('combat',async()=>{const sv=JSON.parse(await E(()=>localStorage.getIte
   ok(c1>0&&c2<=c1,'a skill goes on cooldown and pressing again does not re-fire it ('+c1.toFixed(2)+' → '+c2.toFixed(2)+')');
   const h0=await E(()=>__sf.p().hp);await p.waitForTimeout(4000);const h1=await E(()=>({hp:__sf.p().hp,max:__sf.p().maxHp}));ok(h1.hp<=h1.max&&h1.hp>=0,'player HP stays within 0..max ('+Math.round(h0)+' → '+Math.round(h1.hp)+' / '+Math.round(h1.max)+')');
   const stuck=await E(()=>{const [x0,y0,x1,y1]=__sf.bounds();return __sf.en().filter(e=>!e.dead&&(e.x<x0-40||e.x>x1+40||e.y<y0-40||e.y>y1+40)).length;});ok(stuck===0,'no enemy is outside the arena ('+stuck+')');
+  await E(()=>{const m=__sf.m();if(m&&m.M.hold)m.holdT=m.M.hold-3;});
   for(let w=0;w<15&&await E(()=>__sf.st())==='play';w++){await E(()=>__sf.kill());await p.waitForTimeout(1200);}await p.waitForTimeout(1500);const s=await E(()=>({st:__sf.st(),en:__sf.en().filter(e=>!e.dead).length,res:window.__mres}));
   ok(s.en===0&&(s.st!=='play'||s.res!==undefined),'clearing every wave ends the fight ('+JSON.stringify(s)+')');});
 

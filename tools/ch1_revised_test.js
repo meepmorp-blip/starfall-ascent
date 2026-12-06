@@ -31,7 +31,7 @@ async function talk(id){const n=await npcAt(id);if(!n)return {err:'no '+id};let 
   if(!near)return {err:'not near '+id};await p.keyboard.down('KeyF');await p.waitForTimeout(60);await p.keyboard.up('KeyF');await p.waitForTimeout(250);
   const lines=[];for(let i=0;i<40&&await E(()=>__sf.st())==='dialog';i++){lines.push(await E(()=>(document.querySelector('.say')||{}).textContent||''));await p.keyboard.press('Space');await p.waitForTimeout(60);}
   return {lines,pzl:await E(()=>!!document.querySelector('#overlay .pzl'))};}
-const pzlPick=async i=>{await p.locator('.pzl-o').nth(i).click();await p.waitForTimeout(250);return E(()=>{const m=document.querySelector('.pzl-msg');return m?m.textContent:'';});};
+const pzlPick=async i=>{await p.locator('.pzl-o[data-i="'+i+'"]').click();await p.waitForTimeout(250);return E(()=>{const m=document.querySelector('.pzl-msg');return m?m.textContent:'';});};
 const drainDialog=async()=>{for(let i=0;i<40&&await E(()=>__sf.st())==='dialog';i++){await p.keyboard.press('Space');await p.waitForTimeout(60);}};
 const winFight=async()=>{for(let i=0;i<30&&await E(()=>__sf.st())==='play';i++){await E(()=>__sf.win());await p.waitForTimeout(400);}await p.waitForTimeout(1500);};
 try{
@@ -75,7 +75,7 @@ ok(!f7.ch1b.roster.includes('lucan'),'Lucas does not join at the Office: he only
 async function completeWalk(extra=[]){for(const id of extra)await talk(id);
   for(let k=0;k<20;k++){const nxt=await E(()=>{const m=__sf.m();if(!m||!m.npcs)return null;const done=id=>{const o=m.npcs.find(x=>x.id===id);return !o||o.done;};
       const n=m.npcs.find(x=>x.need&&!x.done&&!(x.hide&&x.hide(m))&&(!x.after||done(x.after)));return n?n.id:null;});
-    if(!nxt)break;const r=await talk(nxt);if(r.pzl){for(let a=0;a<4&&await E(()=>!!document.querySelector('#overlay .pzl'));a++){await p.locator('.pzl-o').nth(a).click();await p.waitForTimeout(200);}await drainDialog();}
+    if(!nxt)break;const r=await talk(nxt);if(r.pzl){for(let a=0;a<4&&await E(()=>!!document.querySelector('#overlay .pzl'));a++){await p.locator('.pzl-o[data-i="'+a+'"]').click();await p.waitForTimeout(200);}await drainDialog();}
     if(await E(()=>__sf.st())!=='play')break;}
   await p.waitForTimeout(1700);}
 const pickGo=async(want)=>{const names=await E(()=>[...document.querySelectorAll('#overlay .pick3 .slot .nm')].map(e=>e.textContent));

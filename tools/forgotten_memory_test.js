@@ -17,7 +17,7 @@ const MODE=process.argv[2]||'desk';
  // play it out: kill one at a time, watch the beats
  const log=await p.evaluate(async()=>{const out={beats:[],buffs:[],drops:[],targets:[],stamp:null,kills:0};
    window.__ban=[];const q=__sf.p();q.iframe=999;
-   for(let i=0;i<80;i++){const r=__sf.room();if(!r||!r.m)break;const m=r.m;
+   for(let i=0;i<160;i++){const r=__sf.room();if(!r||!r.m)break;const m=r.m;
      q.hp=q.maxHp;q.iframe=999;
      for(const e of __sf.en())if(!e.dead&&e.spawnT<=0){__sf.hit(e,99999,{src:q});out.kills++;break;}
      await new Promise(res=>setTimeout(res,120));
