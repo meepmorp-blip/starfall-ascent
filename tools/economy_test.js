@@ -52,7 +52,7 @@ s=await S();ok(s.chars.theo.lvl===2&&s.keep===1,'"Use 2 · to Lv 2" spends exact
 // stats grow with level: Theo's max HP at Lv 2 is above Lv 1
 // 4. can't spend what you don't have, can't pass Lv 20
 const r0=await p.evaluate(()=>{const sv=__sf.save();sv.keep=0;return __sf.keepUse('dess',3);});ok(r0.used===0,'no Keepsakes: nothing happens');
-const r1=await p.evaluate(()=>{const sv=__sf.save();sv.keep=5;sv.chars.dess.lvl=20;sv.chars.dess.xp=0;return __sf.keepUse('dess',2);});ok(r1.used===0,'Lv 20: Keepsakes are not consumed');
+const r1=await p.evaluate(()=>{const sv=__sf.save();sv.keep=5;sv.chars.dess.lvl=20;sv.chars.dess.xp=0;sv.chars.dess.res=0;sv.chars.dess.rxp=0;return __sf.keepUse('dess',2);});ok(r1.used===2&&r1.res===0,'Lv 20: Keepsakes go to Resonance (used '+r1.used+')');
 const r2=await p.evaluate(()=>{const sv=__sf.save();sv.chars.dess.lvl=19;sv.chars.dess.xp=1200;return __sf.keepUse('dess',5);});ok(r2.used===1&&r2.to===20,'stops at Lv 20 and keeps the rest (used '+r2.used+')');
 await p.evaluate(()=>{const sv=__sf.save();sv.keep=1;sv.chars.dess.lvl=1;sv.chars.dess.xp=0;localStorage.setItem('starfall-ascent-save',JSON.stringify(sv));});await p.reload();await p.waitForTimeout(600);
 // 5. Renown: claim rank 1 once

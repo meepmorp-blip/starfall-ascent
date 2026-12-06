@@ -69,7 +69,7 @@ if(await claim.count()){await tap(claim);const d1=await E(()=>__sf.save().dust);
 ok(await E(()=>{const l=document.querySelector('#overlay .mx-list');return !!l&&getComputedStyle(l).maskImage!=='none'||getComputedStyle(l).webkitMaskImage!=='none';}),'Renown list fades at the bottom when more ranks are below');
 await backBtn();await backBtn();ok(await titleShown(),'Renown → Back → Back returns to the title');
 // 4. Battle: party → stages → rift → win → result → Stages → rift → pause → Quit/Home
-await tap(btn('Battle'));await tap(btn('Choose a stage'));const nRift=await E(()=>document.querySelectorAll('#overlay .bm-card').length);
+await tap(btn('Battle'));await tap(btn('Choose a stage'));await E(()=>{const t=[...document.querySelectorAll('#overlay .seg button')].find(b=>/^\s*rifts\s*$/i.test(b.textContent));if(t)t.click();});await p.waitForTimeout(300);const nRift=await E(()=>document.querySelectorAll('#overlay .bm-card').length);
 const clamp=await E(()=>{const r=document.querySelector('#overlay .bm-rule');return r?{lines:Math.round(r.getBoundingClientRect().height/parseFloat(getComputedStyle(r).lineHeight)),full:r.scrollHeight<=r.clientHeight+2}:null;});
 ok(clamp&&(clamp.full||clamp.lines>=2),'Rift cards show the rule in full or at least two lines ('+JSON.stringify(clamp)+')');
 await tap(p.locator('#overlay .bm-card').first());await p.waitForTimeout(2200);ok(await E(()=>__sf.st())==='play','a Rift starts');

@@ -297,6 +297,7 @@ html{background:var(--void);min-height:100lvh}
 .sk-fx{font:600 11px var(--f-form);color:var(--ink-soft)}
 .dl-streak{border:1.5px solid #C9A25A;border-radius:10px;padding:8px 12px;margin:0 0 8px;display:flex;flex-direction:column;gap:4px;background:rgba(201,162,90,.08)}.dl-streak>b{font:900 16px var(--f-ui);color:#E8C77A}.dl-streak>span{font:600 12px var(--f-form);color:var(--ink-soft)}
 .dl-week{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.dl-day{width:38px;height:42px;border:1.5px solid var(--ink-line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 11px var(--f-ui);color:var(--ink-soft)}.dl-day i{font-style:normal;font-size:13px;min-height:16px}.dl-day.on{border-color:#C9A25A;color:#E8C77A;background:rgba(201,162,90,.15)}.dl-day.ms{border-style:dashed}
+.resbox{border:1.5px solid #C9A25A;border-radius:8px;padding:8px 10px;margin:6px 0;background:rgba(201,162,90,.08)}.rb-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}.rb-top b{color:#E8C77A;font:900 13px var(--f-ui)}.rb-top span{font:700 12px var(--f-form)}.rb-tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rb-tiers .chip.on{border-color:#C9A25A;color:#E8C77A}
 .dl-com{border:1.5px solid var(--ink-line);border-radius:10px;padding:8px 12px;margin:10px 0 0;display:flex;flex-direction:column;gap:6px;background:rgba(10,10,14,.5)}.dl-com>b{font:900 14px var(--f-ui);color:#E8C77A}
 .dl-ci{position:relative;display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.05);font:600 12px var(--f-form);color:#EDE3CC;overflow:hidden}.dl-ci em{font-style:normal;font-weight:800;white-space:nowrap}.dl-ci i{position:absolute;left:0;bottom:0;height:3px;background:#C9A25A}.dl-ci.on{color:#9FD39A}
 .vk{display:block;margin-top:4px;font:700 11px var(--f-form);color:#C9A25A}
@@ -1795,18 +1796,21 @@ function grantReward(r,key){
 const claimed=key=>!!save.claims[key];
 // use n Keepsakes on one character; returns {used, from, to}
 function useKeepsakes(id,n){const c=save.chars[id],from=c.lvl;let used=0;
-  while(used<n&&(save.keep|0)>0&&c.lvl<MAX_LVL){save.keep--;giveXp([id],KEEP_XP);used++;}
-  if(used)persist();return {used,from,to:c.lvl};}
+  const forRes=c.lvl>=MAX_LVL;while(used<n&&(save.keep|0)>0&&(forRes?(c.res|0)<RES_MAX:c.lvl<MAX_LVL)){save.keep--;giveXp([id],KEEP_XP);used++;}
+  if(used)persist();return {used,from,to:c.lvl,res:c.res|0};}
 function keepPreview(id,n){const c=save.chars[id];let lvl=c.lvl,xp=c.xp+KEEP_XP*n;while(lvl<MAX_LVL&&xp>=xpNeed(lvl)){xp-=xpNeed(lvl);lvl++;}if(lvl>=MAX_LVL)xp=0;return {lvl,xp};}
 // Memories drop from Vices; the total is split between the party at the end of the stage
 const MEM_V={crumbkin:2.5,laststand:12,hummingcore:12};
 function memDrop(e){if(!run||run.practice||e.decoy)return;const v=e.type==='champion'?30:e.elite?12:e.gen?1.5:MEM_V[e.type]!=null?MEM_V[e.type]:4.5;run.mem=(run.mem||0)+v;
   if(rand()<0.6)part(e.x,e.y-6,rr(-30,30),-rr(40,90),0.7,'#B9A6FF',2.6);}
 function memShare(){return Math.round((run.mem||0)/Math.max(1,run.party.length)*1.5);}
+// Resonance: past Lv 20, Memories fill Resonance ranks (R1–R10): +1% ATK and HP each, and an aura from R3
+const RES_MAX=10,RES_NEED=1200,RES_TIERS=[[3,'Faint aura'],[6,'Bright aura'],[10,'Golden aura · Resonant']];
 function giveXp(ids,xp){const ups=[];
-  for(const id of ids){const s=save.chars[id];let up=false;
-    if(s.lvl<MAX_LVL){s.xp+=xp;while(s.lvl<MAX_LVL&&s.xp>=xpNeed(s.lvl)){s.xp-=xpNeed(s.lvl);s.lvl++;up=true;}if(s.lvl>=MAX_LVL)s.xp=0;}
-    ups.push({id,lvl:s.lvl,up});}
+  for(const id of ids){const s=save.chars[id];let up=false,rup=false;
+    if(s.lvl<MAX_LVL){s.xp+=xp;let over=0;while(s.lvl<MAX_LVL&&s.xp>=xpNeed(s.lvl)){s.xp-=xpNeed(s.lvl);s.lvl++;up=true;}if(s.lvl>=MAX_LVL){over=s.xp;s.xp=0;}xp=over;}
+    if(s.lvl>=MAX_LVL&&xp>0&&(s.res|0)<RES_MAX){s.rxp=(s.rxp|0)+xp;while((s.res|0)<RES_MAX&&s.rxp>=RES_NEED){s.rxp-=RES_NEED;s.res=(s.res|0)+1;rup=true;}if(s.res>=RES_MAX)s.rxp=0;}
+    ups.push({id,lvl:s.lvl,up,res:s.res|0,rup});}
   return ups;}
 function storyMissionAward(){
   if(!run||run.awarded)return null;run.awarded=true;
@@ -1993,6 +1997,7 @@ function makeMember(id){
   const c=CHARS[id],L=save.chars[id].lvl,w=ROLE_W[c.roleKey],fx=memberFx(id);
   let hp=c.hp*(1+w.hp*(L-1)),atk=c.atk*(1+w.atk*(L-1)),def=c.def+0.003*(L-1);
   if(L>=20&&msOn(id,20)){hp*=1.1;atk*=1.1;def+=0.03;}
+  {const R=save.chars[id].res|0;if(R){hp*=1+0.01*R;atk*=1+0.01*R;}}
   hp=Math.round(hp*(1+(fx.hp||0)));atk=+(atk*(1+(fx.atk||0))).toFixed(1);
   if(run&&/^story/.test(run.mode)&&typeof bondOf==='function'){const bk=1+BOND_FX*bondOf(id);hp=Math.round(hp*bk);atk=+(atk*bk).toFixed(1);}def=Math.min(0.75,def+(fx.def||0));
   return {id,ch:c,rec:L,bfx:fx,x:W/2,y:H*0.62,r:12,hp,maxHp:hp,def,atk,aspd:c.aspd,speed:c.spd,
@@ -3455,7 +3460,7 @@ function vkAdd(e){if(!run||run.practice||e.decoy||(typeof tut!=='undefined'&&tut
   const n=save.vk[t],b=VK_BADGES.find(x=>x[0]===n);if(b&&player)addText(player.x,player.y-80,b[1]+' badge · '+(VICE_INFO[t]?VICE_INFO[t][0]:t),C.gold,11,{life:1.8});}
 function vkLine(t){const n=(save.vk&&save.vk[t])|0,got=VK_BADGES.filter(x=>n>=x[0]),nx=VK_BADGES.find(x=>n<x[0]);
   return h('span',{class:'vk'},'Defeated '+n+(got.length?' · '+got[got.length-1][1]+' badge':'')+(nx?' · next at '+nx[0]:' · all badges'));}
-if(SF_DEV)window.__sfDaily={cassFight:()=>mxFightTheme('oldchapel',MXF_CASS),com:()=>comS(),comTick:(ev,a)=>{const r0=run;run=run||{practice:false};comTick(ev,a);run=r0;},bounty:()=>bountyWeek(),bountyDef:()=>bountyDef(),bountyDone:()=>bountyDone(),vk:()=>save.vk||{},today:()=>dailyToday(),def:()=>dailyDef(),s:()=>dailyS(),next:()=>dailyNextStreak(),live:()=>dailyStreakLive(),done:()=>dailyDone(),menu:p=>showBattleMenu(p||['kairos'],'daily'),home:()=>goHome(),
+if(SF_DEV)window.__sfDaily={xp:(ids,n)=>giveXp(ids,n),member:id=>{const m=makeMember(id);return {atk:m.atk,hp:m.maxHp};},cassFight:()=>mxFightTheme('oldchapel',MXF_CASS),com:()=>comS(),comTick:(ev,a)=>{const r0=run;run=run||{practice:false};comTick(ev,a);run=r0;},bounty:()=>bountyWeek(),bountyDef:()=>bountyDef(),bountyDone:()=>bountyDone(),vk:()=>save.vk||{},today:()=>dailyToday(),def:()=>dailyDef(),s:()=>dailyS(),next:()=>dailyNextStreak(),live:()=>dailyStreakLive(),done:()=>dailyDone(),menu:p=>showBattleMenu(p||['kairos'],'daily'),home:()=>goHome(),
   claim:(party,tier)=>{const r0=run;run={stage:'daily',party:party||['kairos'],tier:tier||1,practice:false,found:[]};const o=dailyClaim(true);run=r0;return o;}};
 
 function die(){
@@ -7817,10 +7822,10 @@ function showBattleResult(ok){
   const ups=a?a.ups:[];
   const member=id=>{const u=ups.find(x=>x.id===id),c=CHARS[id],cs=save.chars[id],need=xpNeed(cs.lvl);
     return h('div',{class:'vr-m'+(u&&u.up?' up':''),style:'--cc:'+c.col},portrait(id,54),
-      h('div',{class:'vr-mb'},h('b',null,nameOf(id)),h('span',null,'Lv '+cs.lvl+(u&&u.up?' ↑':'')),
+      h('div',{class:'vr-mb'},h('b',null,nameOf(id)),h('span',null,'Lv '+cs.lvl+(u&&u.up?' ↑':'')+((cs.res|0)?' · R'+cs.res+(u&&u.rup?' ↑':''):'')),
         h('div',{class:'vr-xp'},h('i',{style:'width:'+(cs.lvl<MAX_LVL?Math.round(cs.xp/need*100):100)+'%'})),
         a?h('em',null,'+'+a.xp+' Memories'+(a.mp?' · +'+((a.mp|0)+((rr2&&rr2.mp)|0))+' Mastery':'')):null),
-      u&&u.up?h('span',{class:'vr-lvup'},'Level up!'):null);};
+      u&&u.up?h('span',{class:'vr-lvup'},'Level up!'):u&&u.rup?h('span',{class:'vr-lvup'},'Resonance up!'):null);};
   const tiles=[];
   if(a){tiles.push(tile('memory','+'+a.xp,'Memories each'));if(a.mp)tiles.push(tile('up','+'+a.mp,'Mastery each'));if(a.dust)tiles.push(tile('star','+'+a.dust,'Stardust'));}
   if(rr2){if(rr2.xp)tiles.push(tile('memory','+'+rr2.xp,'Wave Memories'));if(rr2.mp)tiles.push(tile('up','+'+rr2.mp,'Drill Mastery','gold'));if(rr2.dust)tiles.push(tile('star','+'+rr2.dust,'Spark Stardust'));if(rr2.frags&&rr2.frags.length)tiles.push(tile('gem','×'+rr2.frags.length,(d.el?d.el+' ':'')+'Fragments','gold'));if(rr2.boss)tiles.push(tile('skull','+'+rr2.bossDust,rr2.boss+' defeated','gold'));}
@@ -8061,7 +8066,7 @@ function showBuilds(back){
     const cs=save.chars[cid],c=CHARS[cid],fx=memberFx(cid);
     const tabs=h('div',{class:'tabs bv-tabs',onwheel:e=>{const el=e.currentTarget;if(el.scrollWidth>el.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault();}}},...CH_ORDER.map(id=>{const s=save.chars[id],need=xpNeed(s.lvl);
       return h('button',{class:'tab',type:'button','aria-pressed':String(id===cid),onclick:()=>{if(id!==cid)scEnterAt=performance.now();cid=id;sel=null;msg='';savePrefs({buildChar:id});render();}},
-        portrait(id,40),h('span',{class:'nm'},nameOf(id)),h('span',{class:'lv'},'Lv '+s.lvl));}));
+        portrait(id,40),h('span',{class:'nm'},nameOf(id)),h('span',{class:'lv'},'Lv '+s.lvl+((s.res|0)?' · R'+s.res:'')));}));
     const slotCard=s=>{const f=fragById(cs.slots[s]),inf=SLOT_INFO[s],p=placement(cid,s),on=filter===s;
       const pick2=()=>{filter=s;sel=f?f.id:null;msg='';showAll=false;savePrefs({buildSlot:s});render();};
       const head=h('span',{class:'bv-sk'},ico(SLOT_ICON[s]),h('b',null,inf.name),h('span',null,'· '+{sun:'ATK',moon:'DEF',rising:'HP'}[s]),on?h('span',{class:'bv-on'},'Selected'):null);
@@ -8073,11 +8078,18 @@ function showBuilds(back){
           h('span',{class:'chips'},h('span',{class:'chip'},'+'+Math.round(r.slotV*100)+'%'),a?h('span',{class:'chip '+(a.exact?'asp-ex':'asp-on')},ASP_GLYPH[a.name]+' '+a.name):null,fitChip(fitOf(f,cid)))));};
     const fxl=fxLines(fx),need=xpNeed(cs.lvl);
     // Keepsakes: carry Memories to any character, including ones on the bench
+    function resBox(){if(cs.lvl<MAX_LVL)return h('p',{class:'bv-tip',style:'display:block'},'At Lv 20, Memories start filling Resonance ranks: +1% ATK and HP each (up to R10), and an aura from R3.');
+      const R=cs.res|0,nx=RES_TIERS.find(t=>R<t[0]);
+      return h('div',{class:'resbox'},h('div',{class:'rb-top'},h('b',null,'Resonance R'+R+' / '+RES_MAX),h('span',null,'+'+R+'% ATK · +'+R+'% HP')),
+        h('div',{class:'xpbar',style:'height:6px;background:var(--ink-line)'},h('i',{style:'background:#E8C77A;width:'+(R>=RES_MAX?100:Math.round((cs.rxp|0)/RES_NEED*100))+'%'})),
+        h('p',{class:'kb-pv'},R>=RES_MAX?'Fully Resonant. Golden aura.':(cs.rxp|0)+' / '+RES_NEED+' Memories to R'+(R+1)+(nx?' · R'+nx[0]+': '+nx[1]:'')),
+        h('div',{class:'rb-tiers'},...RES_TIERS.map(t=>h('span',{class:'chip'+(R>=t[0]?' on':'')},'R'+t[0]+' · '+t[1]))));}
     function keepBox(){const k=save.keep|0,max=cs.lvl>=MAX_LVL,toNext=max?0:Math.ceil((need-cs.xp)/KEEP_XP),pv=keepPreview(cid,1);
       const use=n=>{const r=useKeepsakes(cid,n);if(!r.used)return;msg=r.used+' Keepsake'+(r.used>1?'s':'')+' used · +'+r.used*KEEP_XP+' Memories'+(r.to>r.from?' · Lv '+r.from+' → '+r.to:'');sfx(r.to>r.from?'bless':'select');render();};
       return h('div',{class:'keepbox'},
         h('div',{class:'kb-top'},ico('memory'),h('b',null,'Keepsakes × '+k),h('span',null,'Each one gives '+nameOf(cid)+' '+KEEP_XP+' Memories.')),
-        max?h('p',{class:'kb-pv'},'Max level.'):k?h('p',{class:'kb-pv'},'Use 1 → Lv '+pv.lvl+(pv.lvl<MAX_LVL?' · '+pv.xp+' / '+xpNeed(pv.lvl):'')+(toNext>1&&toNext<=k?' · '+toNext+' reach Lv '+(cs.lvl+1):'')):h('p',{class:'kb-pv'},'Earn Keepsakes from Meridian quests, Renown ranks and the first Chapter 1 clear.'),
+        max?h('p',{class:'kb-pv'},(cs.res|0)>=RES_MAX?'Max level and max Resonance.':'Max level: Keepsakes go to Resonance ('+KEEP_XP+' each, '+RES_NEED+' per rank).'):k?h('p',{class:'kb-pv'},'Use 1 → Lv '+pv.lvl+(pv.lvl<MAX_LVL?' · '+pv.xp+' / '+xpNeed(pv.lvl):'')+(toNext>1&&toNext<=k?' · '+toNext+' reach Lv '+(cs.lvl+1):'')):h('p',{class:'kb-pv'},'Earn Keepsakes from Meridian quests, Renown ranks and the first Chapter 1 clear.'),
+        max&&k&&(cs.res|0)<RES_MAX?h('div',{class:'row',style:'gap:6px;margin-top:4px'},h('button',{class:'btn small',type:'button',onclick:()=>{const r=useKeepsakes(cid,1);if(r.used){msg='1 Keepsake used · +'+KEEP_XP+' Resonance';sfx('select');render();}}},'Use 1 for Resonance')):null,
         max||!k?null:h('div',{class:'row',style:'gap:6px;margin-top:4px'},
           h('button',{class:'btn small',type:'button',onclick:()=>use(1)},'Use 1'),
           toNext>1&&toNext<=k?h('button',{class:'btn small outline',type:'button',onclick:()=>use(toNext)},'Use '+toNext+' · to Lv '+(cs.lvl+1)):null),
@@ -8092,8 +8104,9 @@ function showBuilds(back){
         slotCard('sun'),slotCard('moon'),slotCard('rising'),setBox,bonusBox)
       :h('div',{class:'form',style:'max-width:none'},
       formHead('Recollection · '+c.name,c.role),
-      h('div',{class:'bigstat'},h('b',null,'Lv '+cs.lvl),h('span',null,cs.lvl>=MAX_LVL?'max level':cs.xp+' / '+need+' Memories')),
+      h('div',{class:'bigstat'},h('b',null,'Lv '+cs.lvl+((cs.res|0)?' · R'+cs.res:'')),h('span',null,cs.lvl>=MAX_LVL?'max level · Resonance below':cs.xp+' / '+need+' Memories')),
       h('div',{class:'xpbar',style:'height:6px;background:var(--ink-line)'},h('i',{style:'background:var(--star-ink);width:'+(cs.lvl<MAX_LVL?Math.round(cs.xp/need*100):100)+'%'})),
+      resBox(),
       keepBox(),
       h('div',{class:'sect'},ico('star'),'Milestones'),
       h('p',{class:'bv-tip'},'Reach the level, then awaken each milestone with Mastery and Stardust.'),
@@ -9504,6 +9517,10 @@ function drawPlayer(){
   if(team.firstClay>0){c.strokeStyle=alpha(C.earth,0.6);c.lineWidth=2;c.setLineDash([3,3]);circ(c,p.x,p.y-4,p.r+18);c.stroke();c.setLineDash([]);}
   if(atk.down&&atk.t>0.2){const k=clamp(atk.t/KITS[p.id].chargeT,0,1);c.strokeStyle=k>=1?C.gold:alpha(C.paper,0.8);c.lineWidth=k>=1?3:2;c.beginPath();c.arc(p.x,p.y-4,p.r+8,-Math.PI/2,-Math.PI/2+TAU*k);c.stroke();}
   if(p.ultT>0){c.strokeStyle=alpha(C.gold,0.4+0.3*Math.sin(T*10));c.lineWidth=2;circ(c,p.x,p.y-4,p.r+16);c.stroke();}
+  {const R=(save.chars[p.id]&&save.chars[p.id].res)|0;if(R>=3){const col=R>=10?C.gold:p.ch.col,k=R>=6?1:0.65,pr=p.r+20+2*Math.sin(T*3);
+    const g=c.createRadialGradient(p.x,p.y+6,2,p.x,p.y+6,pr+6);g.addColorStop(0,alpha(col,0.32*k));g.addColorStop(1,alpha(col,0));c.fillStyle=g;c.beginPath();c.ellipse(p.x,p.y+6,pr+6,(pr+6)*0.5,0,0,TAU);c.fill();
+    c.strokeStyle=alpha(col,(0.5+0.2*Math.sin(T*3))*k);c.lineWidth=R>=10?3:2;c.beginPath();c.ellipse(p.x,p.y+6,pr,pr*0.45,0,0,TAU);c.stroke();
+    if(R>=6&&rand()<(R>=10?0.35:0.18))part(p.x+rr(-10,10),p.y+rr(-2,8),rr(-8,8),-rr(25,55),0.6,col,1.6);}}
   if(team.tailwind>0&&rand()<0.3)part(p.x+rr(-8,8),p.y+rr(-4,8),-p.fx*60,-p.fy*60,0.3,C.air,1.6);
   const blink=p.iframe>0&&p.dodgeT<=0&&!p.dash&&!team.shield&&Math.floor(T*22)%2===0;
   drawCharOutlined(c,p.id,p.x,p.y,{dir:Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side',unarmed:!!(room&&room.m&&room.m.M&&room.m.M.type==='walk'),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
