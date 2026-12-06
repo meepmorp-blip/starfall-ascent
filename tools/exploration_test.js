@@ -104,11 +104,11 @@ const m1=await p.evaluate(()=>window.__mxMurmurs|0);ok(m1===m0+1,'small talk pla
 for(let i=0;i<10;i++){if(await p.evaluate(()=>__sf.st())==='dialog'){await p.keyboard.press('Space');await p.waitForTimeout(80);}}
 // a quest step must not murmur: Matteo starts the main quest
 const m2=await p.evaluate(()=>window.__mxMurmurs|0);await interact('matteo');const m3=await p.evaluate(()=>window.__mxMurmurs|0);
-s=await S();ok(s.mx.q.streets&&m3===m2,'quest dialogue (Matteo starting a quest) has no murmur');
+s=await S();ok(s.mx.q.streets&&m3>m2,'quest dialogue (Matteo starting a quest) murmurs');
 // story dialogue: Chapter 1 Tuesday Errands, Matteo
 await p.keyboard.press('Escape');await p.waitForTimeout(200);
 await p.evaluate(()=>__sf.mission('market',['kairos']));await p.waitForTimeout(900);const m4=await p.evaluate(()=>window.__mxMurmurs|0);
-await interact('matteo');const m5=await p.evaluate(()=>window.__mxMurmurs|0);ok(m5===m4,'Chapter 1 story dialogue has no murmur');
+await interact('matteo');const m5=await p.evaluate(()=>window.__mxMurmurs|0);ok(m5>m4,'Chapter 1 story dialogue murmurs too');
 const npcs=await p.evaluate(()=>__sf.m().npcs.length);ok(npcs>=5,'Chapter 1 market scene still has its people ('+npcs+')');
 await p.evaluate(()=>__sf.mxBegin());await p.waitForTimeout(900);await p.screenshot({path:`out/ex_${tag}_market.png`});
 }catch(e){log.push('CRASH '+String(e.stack).split(String.fromCharCode(10)).slice(0,3).join(' '));}

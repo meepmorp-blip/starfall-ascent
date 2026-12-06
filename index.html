@@ -3467,7 +3467,7 @@ function vkAdd(e){if(!run||run.practice||e.decoy||(typeof tut!=='undefined'&&tut
   const n=save.vk[t],b=VK_BADGES.find(x=>x[0]===n);if(b&&player)addText(player.x,player.y-80,b[1]+' badge · '+(VICE_INFO[t]?VICE_INFO[t][0]:t),C.gold,11,{life:1.8});}
 function vkLine(t){const n=(save.vk&&save.vk[t])|0,got=VK_BADGES.filter(x=>n>=x[0]),nx=VK_BADGES.find(x=>n<x[0]);
   return h('span',{class:'vk'},'Defeated '+n+(got.length?' · '+got[got.length-1][1]+' badge':'')+(nx?' · next at '+nx[0]:' · all badges'));}
-if(SF_DEV)window.__sfDaily={puzzle:o=>showPuzzle(o,ok=>{window.__pz=ok;}),tut:()=>tut,settings:()=>showSettings(goHome),xp:(ids,n)=>giveXp(ids,n),member:id=>{const m=makeMember(id);return {atk:m.atk,hp:m.maxHp};},cassFight:()=>mxFightTheme('oldchapel',MXF_CASS),com:()=>comS(),comTick:(ev,a)=>{const r0=run;run=run||{practice:false};comTick(ev,a);run=r0;},bounty:()=>bountyWeek(),bountyDef:()=>bountyDef(),bountyDone:()=>bountyDone(),vk:()=>save.vk||{},today:()=>dailyToday(),def:()=>dailyDef(),s:()=>dailyS(),next:()=>dailyNextStreak(),live:()=>dailyStreakLive(),done:()=>dailyDone(),menu:p=>showBattleMenu(p||['kairos'],'daily'),home:()=>goHome(),
+if(SF_DEV)window.__sfDaily={dialog:l=>showDialog(l,()=>{window.__dlgDone=1;}),voices:()=>Object.keys(SPK).map(k=>[k,SPK[k].name,(voiceOf(k)||{}).t]),puzzle:o=>showPuzzle(o,ok=>{window.__pz=ok;}),tut:()=>tut,settings:()=>showSettings(goHome),xp:(ids,n)=>giveXp(ids,n),member:id=>{const m=makeMember(id);return {atk:m.atk,hp:m.maxHp};},cassFight:()=>mxFightTheme('oldchapel',MXF_CASS),com:()=>comS(),comTick:(ev,a)=>{const r0=run;run=run||{practice:false};comTick(ev,a);run=r0;},bounty:()=>bountyWeek(),bountyDef:()=>bountyDef(),bountyDone:()=>bountyDone(),vk:()=>save.vk||{},today:()=>dailyToday(),def:()=>dailyDef(),s:()=>dailyS(),next:()=>dailyNextStreak(),live:()=>dailyStreakLive(),done:()=>dailyDone(),menu:p=>showBattleMenu(p||['kairos'],'daily'),home:()=>goHome(),
   claim:(party,tier)=>{const r0=run;run={stage:'daily',party:party||['kairos'],tier:tier||1,practice:false,found:[]};const o=dailyClaim(true);run=r0;return o;}};
 
 function die(){
@@ -3610,7 +3610,7 @@ function cutLine(){
   if(L&&L[0]==='?'){cutChoice(L);return;}
   cut.wait=0;
   if(!L){cut.full='';cut.n=0;cut.more.textContent='';return;}
-  speakerInto(L,cut.who,cut.say,cut.face);
+  speakerInto(L,cut.who,cut.say,cut.face);lineMurmur(L[0]);
   cut.full=L[1];cut.n=reduceMotion?L[1].length:0;cut.say.textContent=reduceMotion?L[1]:'';
   cut.more.textContent=(isTouch?'Tap':'Click / Space')+' · scene '+(cut.pi+1)+' of '+cut.panels.length;
 }
@@ -5583,8 +5583,8 @@ function mxNpcs(d){
       const r=p.say();if(r&&!r.amb){n._then=r.then||null;return r.lines;}
       const off=mxOfferAt(key);if(off){const Q=MX_QUESTS[off];n._then=()=>{mxDiscover(off);mxStart(off);};return typeof Q.offer==='function'?Q.offer():Q.offer;}
       const po=r.amb&&!r.then?mxPostLine(key):null;if(po){n._then=po.then;return po.lines;}
-      if(r.amb&&!r.then&&mxEra()==='fugitive'&&MX_FUG[key]){const F=MX_FUG[key];n._then=null;if(MX_VOICE[key])mxMurmur(MX_VOICE[key]);return F[mxTalked(key)%F.length];}
-      n._then=r.then||null;if(r.amb&&!r.then&&!p.ch&&MX_VOICE[key])mxMurmur(MX_VOICE[key]);return r.lines;};
+      if(r.amb&&!r.then&&mxEra()==='fugitive'&&MX_FUG[key]){const F=MX_FUG[key];n._then=null;return F[mxTalked(key)%F.length];}
+      n._then=r.then||null;return r.lines;};
     n.route=MX_ROUTES[key]||null;n.voice=MX_VOICE[key]||null;if(p.hide)n.hide=p.hide;
     n.talk=()=>{const x=mxS();x.talk[key]=(x.talk[key]|0)+1;const t=n._then;n._then=null;if(t)t();persist();mxTick();};
     n.mkf=()=>{const w=mxNpcWant(key);if(w)return w==='offer'?'!':w==='story'?'!b':'!a';const k=p.mark&&p.mark();if(k)return k;return mxTalkHint(key)||mxPostFresh(key)?'?':null;};return n;});
@@ -6180,18 +6180,33 @@ function mxLivingDraw(c,m){const d=m.M.dist;mxObjDraw(c,m);mxFolderDraw(c,m);
     c.font=`900 8px ${FONT_UI}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#F6EBD2';c.fillText(String(i+1),q.x+6,q.y-18);});}
 // ── murmurs: one short wordless voice sound for small talk. Synthesized like the rest of the game's audio:
 // a voiced source through two vowel formants with a pitch contour. Swap for recorded takes in this one function later.
-const MX_VOICES={child:{f:300,sh:0},woman:{f:215,sh:0},oldwoman:{f:190,sh:1},man:{f:118,sh:0},oldman:{f:100,sh:1}};
+const MX_VOICES={child:{f:330,sh:0},girl:{f:250,sh:0},boy:{f:150,sh:0},woman:{f:215,sh:0},oldwoman:{f:190,sh:1},man:{f:118,sh:0},oldman:{f:100,sh:1}};
+// who sounds like what: the cast by name, Meridian NPCs by their set voice, everyone else guessed from how the game names them
+const CAST_VOICE={kairos:'boy',ines:'girl',bram:'boy',noemi:'girl',theo:'boy',lucan:'boy',cass:'girl',dess:'girl',lark:'woman',crane:'oldman',vane:'oldman',horaios:'oldman',agnes_mom:'woman'};
+const CAST_PITCH={bram:0.84,theo:1.08,lucan:0.94,kairos:1,ines:0.97,noemi:1.04,cass:0.95,dess:1.07};
+const voiceCache={};
+function voiceOf(id){if(id==='n'||id==='th'||id==='?')return null;if(voiceCache[id]!==undefined)return voiceCache[id];
+  const S=SPK[id]||{},nm=(S.name||id||'').toLowerCase();let v=/^kid/.test(id)?'child':CAST_VOICE[S.ch]||CAST_VOICE[id]||null;
+  if(!v){for(const k in MX_VOICE){if(k.split('.')[1]===id){v=MX_VOICE[k];break;}}}
+  if(!v)v=/\b(kid|child|pip|wren|tessa|boy with|little|girl in bed)\b/.test(nm)&&!/mother|woman|father/.test(nm)?'child'
+    :/\b(old woman|grandmother|widow|granny|ottilie|hanne|rosa)\b/.test(nm)?'oldwoman'
+    :/\b(old|elder|grandfather|lamplighter|matteo|ambrose|father|chancellor|horaios)\b/.test(nm)?'oldman'
+    :/\b(woman|mother|nun|nurse|sister|laundress|lady|girl|wife|daughter|aunt|seller|baker)\b/.test(nm)?'woman':'man';
+  let h2=0;for(const c of String(id))h2=(h2*31+c.charCodeAt(0))>>>0;
+  return voiceCache[id]={t:v,k:CAST_PITCH[S.ch||id]||(0.94+(h2%13)/100)};}
+// one murmur per spoken line in dialogue and cutscenes (narration stays silent)
+function lineMurmur(id){const v=voiceOf(id);if(v)mxMurmur(v.t,v.k);}
 const MX_VOWEL={m:[300,900,0.35],o:[480,860,1],a:[720,1180,1],u:[350,700,0.8]};
 const MX_PAT=[[['m',0.2,1,1.2,0]],[['o',0.24,1.18,0.9,0]],[['m',0.12,1.02,0.98,0],['m',0.17,0.96,1.14,0.05]],[['a',0.2,1.08,1.0,0]],[['u',0.16,1,1.22,0],['a',0.14,1.1,0.95,0.03]]];
 let mxLastPat=-1;
-function mxMurmur(type){if(!ac||!sfxBus||vol.sfx<=0)return;const V=MX_VOICES[type];if(!V)return;
+function mxMurmur(type,pk){if(!ac||!sfxBus||vol.sfx<=0)return;const V=MX_VOICES[type];if(!V)return;
   let pi;do{pi=Math.floor(Math.random()*MX_PAT.length);}while(pi===mxLastPat&&MX_PAT.length>1);mxLastPat=pi;
-  const base=V.f*(0.96+Math.random()*0.08);let t=ac.currentTime+0.02;
+  const base=V.f*(pk||1)*(0.96+Math.random()*0.08);let t=ac.currentTime+0.02;
   try{for(const [vw,d,c0,c1,gap] of MX_PAT[pi]){t+=gap;const F=MX_VOWEL[vw],o=ac.createOscillator(),lf=ac.createOscillator(),lg=ac.createGain(),out=ac.createGain();
       o.type='sawtooth';o.frequency.setValueAtTime(base*c0,t);o.frequency.exponentialRampToValueAtTime(base*c1,t+d);
       lf.frequency.value=V.sh?8.5:5.5;lg.gain.value=base*(V.sh?0.035:0.015);lf.connect(lg);lg.connect(o.frequency);
-      const amp=0.055*F[2];out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(amp,t+0.03);out.gain.setValueAtTime(amp,t+d*0.6);out.gain.exponentialRampToValueAtTime(0.0001,t+d);
-      for(const [fq,q,g] of [[F[0],5,1],[F[1],7,0.5]]){const bp=ac.createBiquadFilter(),gg=ac.createGain();bp.type='bandpass';bp.frequency.value=fq*(type==='child'?1.18:type==='man'||type==='oldman'?0.88:1);bp.Q.value=q;gg.gain.value=g;o.connect(bp);bp.connect(gg);gg.connect(out);}
+      const amp=0.12*F[2];out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(amp,t+0.03);out.gain.setValueAtTime(amp,t+d*0.6);out.gain.exponentialRampToValueAtTime(0.0001,t+d);
+      for(const [fq,q,g] of [[F[0],5,1],[F[1],7,0.5]]){const bp=ac.createBiquadFilter(),gg=ac.createGain();bp.type='bandpass';bp.frequency.value=fq*(type==='child'?1.18:type==='girl'?1.08:type==='man'||type==='oldman'?0.88:type==='boy'?0.95:1);bp.Q.value=q;gg.gain.value=g;o.connect(bp);bp.connect(gg);gg.connect(out);}
       out.connect(sfxBus);o.start(t);lf.start(t);o.stop(t+d+0.03);lf.stop(t+d+0.03);t+=d;}
     if(SF_DEV)window.__mxMurmurs=(window.__mxMurmurs|0)+1;}catch(_){}}
 // ═══════════════════════════════════════════ Regional world map and fast travel (World Expansion 01)
@@ -7558,7 +7573,7 @@ function showDialog(lines,done){
   openOverlay(wrap,'mode-dialog');dlg.who=who;dlg.say=say;dlg.face=face;dlg.more=more;renderLine();
 }
 function renderLine(){
-  const L=dlg.lines[dlg.i],s=SPK[L[0]]||SPK.n;
+  const L=dlg.lines[dlg.i],s=SPK[L[0]]||SPK.n;lineMurmur(L[0]);
   dlg.who.textContent=s.name;dlg.who.style.color=`var(--${s.col})`;
   dlg.say.textContent=L[1];dlg.say.className='say'+(L[0]==='n'||L[0]==='th'?' narr':'');
   if(s.ch)dlg.face.replaceChildren(portrait(s.ch,44));

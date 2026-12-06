@@ -57,7 +57,7 @@ for(const id of ['office.motto','office.notice','office.queue','look.ticket','lo
 ok(text.length>=10&&!text.some(t=>SPOIL.test(t)),'no Archive, Window 3, Kairos’s record, Lucas or draft-only lore ('+text.length+' lines)');
 ok(text.some(t=>/YOUR CHART IS YOUR CALLING/.test(t))&&text.some(t=>/Re-charting/.test(t)),'public doctrine only: the motto and the Re-charting notice');
 // ── Misfiled Folders
-const k0=(await S()).keep,mT=await murm();await interact('tobin');ok(await p.evaluate(()=>__sf.fold().st)==='carry'&&await murm()===mT,'Tobin starts Misfiled Folders (no murmur on an activity line)');
+const k0=(await S()).keep,mT=await murm();await interact('tobin');ok(await p.evaluate(()=>__sf.fold().st)==='carry'&&await murm()>mT,'Tobin starts Misfiled Folders (his lines murmur)');
 await p.screenshot({path:`out/off_${mode}_folders.png`});
 for(let k=0;k<4;k++){await p.evaluate(k=>{const f=__sf.fold(),si=f.spots[k],B=__sf.bounds(),pl=__sf.p();pl.x=B[0]+(B[2]-B[0])*window.__sf_folders[si][0];pl.y=B[1]+(B[3]-B[1])*window.__sf_folders[si][1];},k);await p.waitForTimeout(150);}
 ok(await p.evaluate(()=>Object.keys(__sf.fold().got).length)===4,'walking over the four folders picks them up');

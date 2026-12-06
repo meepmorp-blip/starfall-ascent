@@ -63,7 +63,7 @@ for(const id of ['ashlane.posters','ashlane.awnings','ashlane.lamp7','look.cart'
 ok(text.length>=8&&!text.some(t=>SPOIL.test(t)),'no fire, lodging house, Inquisitor, rooftops or Lucas ('+text.length+' lines)'+(text.filter(t=>SPOIL.test(t)).slice(0,2).join(' / ')));
 // ── Odd Things on the Lane
 const k0=(await S()).keep,mT=await murm();const intro=await interact('shopkeep');
-ok(await p.evaluate(()=>__sf.odd().st)==='hunt'&&await murm()===mT,'the shopkeeper starts Odd Things (no murmur on an activity line)');
+ok(await p.evaluate(()=>__sf.odd().st)==='hunt'&&await murm()>mT,'the shopkeeper starts Odd Things (her lines murmur)');
 const odd=await p.evaluate(()=>__sf.odd().ids.slice());ok(odd.length===3&&intro.lines.filter(l=>/^·/.test(l)).length===3,'three clues are given ('+odd.join(',')+')');
 ok(!(intro.lines.some(t=>SPOIL.test(t))),'the clues mention nothing from the story');
 await p.screenshot({path:`out/ash_${mode}_odd.png`});
