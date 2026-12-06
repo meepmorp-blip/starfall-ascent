@@ -34,7 +34,7 @@ const FIGHTS=[
   ['agnes_handmade',2,{bench_used:1},'tower','h_agnes',['spotlight','hothead'],'fight'],
   ['bram_bread',2,{},'tower','h_bram',['devourer','gossip','hothead'],'defense'],
   ['lark_couldnt_save',3,{},'ward','q_naomi',['waxer','deadline','gossip'],'fight'],
-  ['cass_prayer',3,{},'oldchapel','q_cass',['collector','gossip','hothead'],'fight'],
+  ['cass_prayer',3,{},'oldchapel','q_cass',['collector','gossip','hothead','waxer'],'fight'],
   ['dess_experiment',4,{},'annex','q_dess',['devourer','deadline','waxer','gossip'],'fight']];
 const winNow=async()=>{await E(()=>__sf.win());for(let i=0;i<40;i++){await p.waitForTimeout(200);if(await E(()=>__sf.m()&&__sf.m().M.type==='walk'))break;const bt=await p.$('.btn.primary,.res-cont');if(bt&&await bt.isVisible())await bt.click().catch(()=>{});}await p.waitForTimeout(500);};
 const start=async(q,n,flags,d,npcId,lvl)=>{const sv=save(1);sv.story={'oldchapel.found':1,'annex.found':1};sv.mx.q[q]={s:'active',n,at:1};sv.mx.qseen={[q]:1};Object.assign(sv.mx.f,flags);

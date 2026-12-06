@@ -3184,6 +3184,7 @@ function updateRoom(dt){
 function finishRoom(ok,label){
   if(state!=='play')return;
   if(ok&&room&&room.def.bounty&&!(room.bountyE&&room.bountyE.dead))return; // the marked Vice must fall first
+  if(ok&&room&&room.def.kind==='rift'&&rbDef()&&!(room.rbE&&room.rbE.dead)){if(!room.rbE)rbSpawn();return;} // and so must the rift boss
   state='between';betweenT=1.3;
   bigStamp={text:label,col:ok?(label==='APPROVED'?C.gold:C.paper):C.danger,t:0};
   for(const e of enemies)if(!e.dead)burstParts(e.x,e.y,colorOf(e),6);
@@ -3252,7 +3253,7 @@ function riftInit(){
   setBanner(d.name+' · Tier '+['','I','II','III'][run.tier||1],d.ruleText+'  •  Today: '+modText(),4);
 }
 function riftUpdate(dt){
-  bountyUpdate(dt);
+  bountyUpdate(dt);rbUpdate(dt);
   const d=room.def,tier=run.tier||1,got=run.kills-room.k0;
   room.spawnCd-=dt;
   if(d.mech==='xp'){
@@ -3327,6 +3328,7 @@ function riftRewards(ok){
   if(d.mech==='drill'){const mp=[0,4,7,10][tier];giveMp(run.party,mp);out.mp=mp;}
   if(d.mech==='xp'){const xp=Math.round(12.5*room.wave*tier);out.xp=xp;out.ups=giveXp(run.party,xp);}
   if(d.mech==='dust'){const dust=3*tier*room.collected;save.dust+=dust;out.dust=dust;}
+  if(room&&room.rbE&&room.rbE.dead){out.boss=room.rbE.riftBoss;out.bossDust=25*tier;save.dust+=out.bossDust;}
   persist();return out;
 }
 function bossWeekly(){
@@ -3334,6 +3336,35 @@ function bossWeekly(){
   const wk=Math.floor(Date.now()/604800000);save.bossWeek=save.bossWeek||{};
   if(save.bossWeek[run.diff|0]===wk)return false;save.bossWeek[run.diff|0]=wk;gainFrag('star');persist();return true;
 }
+// ═══════════════════════════════════════════ Rift bosses (prototype): Tier II and III end with a boss built on that rift's rule
+const RIFT_BOSS={
+  rift_fire:{name:'The Kindler',type:'hothead',trait:'volatile',sub:'It leaves burning ground wherever it walks.'},
+  rift_water:{name:'The Night Visitor',type:'devourer',trait:'shielded',sub:'It wants the patients. Stand in its way.'},
+  rift_air:{name:'The Overclock',type:'deadline',trait:'hasted',sub:'Every few seconds it calls hasted Vices from the tanks.'},
+  rift_earth:{name:'The Bulwark',type:'laststand',trait:null,sub:'Its shield covers the yard. Stagger it to break through.'},
+  rift_xp:{name:'The Barker',type:'gossip',trait:'hasted',sub:'Wave 5. It keeps shouting more Vices into the market.'},
+  rift_dust:{name:'The Magpie',type:'collector',trait:null,sub:'It eats the sparks before you can catch them.'},
+  rift_mastery:{name:'The Drillmaster',type:'waxer',trait:'shielded',sub:'Skills only. It mends the Vices around it.'}};
+const RB_HP=[0,0,7,10],RB_DMG=[0,0,1.25,1.4];
+function rbDef(){const d=room&&room.def;if(!d||d.kind!=='rift'||d.bounty||(run.tier||1)<2)return null;return RIFT_BOSS[d.baseId||d.id]||null;}
+function rbReady(){const d=room.def,B=rbDef();if(!B||room.rbE)return false;
+  if(d.mech==='xp')return (room.wave|0)>=5;if(d.mech==='dust')return room.collected>=8;
+  return run.kills-room.k0>=Math.ceil(room.budget*0.6);}
+function rbSpawn(){const B=rbDef(),tier=run.tier||1;const e=makeEnemy(B.type,W/2,AY0+56,{elite:B.trait});
+  e.maxHp=e.hp=Math.round(e.hp*RB_HP[tier]);e.r=Math.round(e.r*1.5);if(e.dmg)e.dmg=Math.round(e.dmg*RB_DMG[tier]);e.riftBoss=B.name;e.bounty=true;
+  if(room.def.mech==='water')e.rt=true;
+  enemies.push(e);room.rbE=e;room.rbT=0;setBanner(B.name,B.sub,2.2);shake(6,0.35);sfx('killBig');}
+function rbUpdate(dt){if(!room||!room.def||room.def.kind!=='rift')return;if(rbReady())rbSpawn();const e=room.rbE;if(!e||e.dead||e.spawnT>0)return;
+  room.rbT+=dt;const k=room.def.baseId||room.def.id,tier=run.tier||1;
+  if(k==='rift_fire'&&room.rbT>0.8){room.rbT=0;room.rbN=(room.rbN|0)+1;tels.push({x:e.x,y:e.y,r:30,t:0,dur:1.3,dmg:6+3*tier});}
+  else if((k==='rift_air'&&room.rbT>7)||(k==='rift_xp'&&room.rbT>6)){room.rbT=0;const n=k==='rift_xp'?3:2;
+    for(let i=0;i<n&&aliveCount()<room.cap+4;i++){const a=i/n*TAU,q=makeEnemy(k==='rift_xp'?'gossip':pick(room.def.pool),e.x+Math.cos(a)*40,e.y+Math.sin(a)*40,{elite:k==='rift_air'?'hasted':null});enemies.push(q);}
+    addText(e.x,e.y-40,k==='rift_xp'?'ROLL UP!':'OVERCLOCK',C.fire,11,{life:0.9});}
+  else if(k==='rift_dust'&&sparks.length){let sp=null,bd=1e9;for(const q of sparks){const d2=Math.hypot(q.x-e.x,q.y-e.y);if(d2<bd){bd=d2;sp=q;}}
+    if(bd<e.r+10){sp.got=true;sp.life=0;room.rbN=(room.rbN|0)+1;room.missed=(room.missed|0)+1;addText(sp.x,sp.y-14,'EATEN',C.danger,10,{life:0.8});burstParts(sp.x,sp.y,C.ash,8,80);}
+    else{const v=Math.min(1,110*dt/bd);e.x+=(sp.x-e.x)*v;e.y+=(sp.y-e.y)*v;}}
+  else if(k==='rift_mastery'&&room.rbT>5){room.rbT=0;for(const q of enemies)if(!q.dead&&q!==e&&Math.hypot(q.x-e.x,q.y-e.y)<140){q.hp=Math.min(q.maxHp,q.hp+q.maxHp*0.2);}addText(e.x,e.y-40,'MENDING',C.water,11,{life:0.9});}}
+
 // ═══════════════════════════════════════════ Daily Rift: one seeded rift per day, a twist, a featured Vice, and a streak
 const DAILY_BASES=['rift_fire','rift_water','rift_air','rift_earth','rift_xp','rift_dust'];
 const DAILY_TWISTS=[
@@ -7717,7 +7748,7 @@ function showBattleMenu(party,tab){
         h('span',{class:'seglabel',style:'margin-left:8px'},'Recommended Lv '+TT.rec+' · your party Lv '+avg)),
       h('p',{class:'serpent'},h('b',null,'Today’s rift condition: '),riftMod().t),
       h('div',{class:'choices'},...RIFTS.map(id=>{const d=ROOMS[id];
-        return card(d.drop+' · '+stars(starKey(id,t)),d.name,d.ruleText,(d.el?'Drops '+t+' '+d.el+' Fragment'+(t>1?'s':'')+(t===3?' · best Star-born odds':''):d.mech==='xp'?'Up to '+Math.round(62.5*t)+' Memories':d.mech==='drill'?'+'+[0,4,7,10][t]+' Skill Mastery each':'Up to '+45*t+' Stardust')+' · par '+RIFT_PAR[id]+'s',
+        return card(d.drop+' · '+stars(starKey(id,t)),d.name,d.ruleText,(d.el?'Drops '+t+' '+d.el+' Fragment'+(t>1?'s':'')+(t===3?' · best Star-born odds':''):d.mech==='xp'?'Up to '+Math.round(62.5*t)+' Memories':d.mech==='drill'?'+'+[0,4,7,10][t]+' Skill Mastery each':'Up to '+45*t+' Stardust')+' · par '+RIFT_PAR[id]+'s'+(t>=2&&RIFT_BOSS[id]?' · Boss: '+RIFT_BOSS[id].name:''),
           ()=>startBattle(party,id,0,{tier:t}),d.theme);})));
   } else if(tab==='boss'){
     const df=battleSel.diff,wk=Math.floor(Date.now()/604800000),done=save.bossWeek&&save.bossWeek[df]===wk;
@@ -7792,7 +7823,7 @@ function showBattleResult(ok){
       u&&u.up?h('span',{class:'vr-lvup'},'Level up!'):null);};
   const tiles=[];
   if(a){tiles.push(tile('memory','+'+a.xp,'Memories each'));if(a.mp)tiles.push(tile('up','+'+a.mp,'Mastery each'));if(a.dust)tiles.push(tile('star','+'+a.dust,'Stardust'));}
-  if(rr2){if(rr2.xp)tiles.push(tile('memory','+'+rr2.xp,'Wave Memories'));if(rr2.mp)tiles.push(tile('up','+'+rr2.mp,'Drill Mastery','gold'));if(rr2.dust)tiles.push(tile('star','+'+rr2.dust,'Spark Stardust'));if(rr2.frags&&rr2.frags.length)tiles.push(tile('gem','×'+rr2.frags.length,(d.el?d.el+' ':'')+'Fragments','gold'));}
+  if(rr2){if(rr2.xp)tiles.push(tile('memory','+'+rr2.xp,'Wave Memories'));if(rr2.mp)tiles.push(tile('up','+'+rr2.mp,'Drill Mastery','gold'));if(rr2.dust)tiles.push(tile('star','+'+rr2.dust,'Spark Stardust'));if(rr2.frags&&rr2.frags.length)tiles.push(tile('gem','×'+rr2.frags.length,(d.el?d.el+' ':'')+'Fragments','gold'));if(rr2.boss)tiles.push(tile('skull','+'+rr2.bossDust,rr2.boss+' defeated','gold'));}
   if(st&&st.bonus)tiles.push(tile('star','+'+st.bonus,'First-time stars','gold'));
   if(found.length)tiles.push(tile('gem','×'+found.length,'Star Fragments','gold'));
   if(run.weekly)tiles.push(tile('gem','★','Weekly Star-born','gold'));
@@ -8313,6 +8344,7 @@ function guidePage(tab){
     h('div',{class:'gcards'},...Object.values(ELITE_INFO).map(v=>gcard('!',v[0],v[1]))),
     gtip('Kill order: Waxer (the healer) first, then Collector (it steals Pneuma), then the rest.')];
   if(tab==='runs')return [h('h2',null,'Modes and runs'),
+    gtip('Rifts at Tier II and III end with a boss: the Kindler (Fire), the Night Visitor (Water), the Overclock (Air), the Bulwark (Earth), the Barker (Market Waves), the Magpie (Festival Sparks) and the Drillmaster (Drills). The rift only clears once it falls, and it pays extra Stardust. The Daily Rift has them too.','Rift bosses'),
     h('div',{class:'gcards'},
       gcard('book','Story','Chapter 1 · The Minute Meridian Held Its Breath. About 40 minutes, the cast grows to eight, saved at every scene. Missions give Memories and Stardust.'),
       gcard('atk','Battle','Pick any 3 characters. Rifts drop one kind of reward each (Fire, Water, Air or Earth Fragments, Memories or Stardust) in 3 tiers, with stars for clearing fast without anyone going down. Horaios has Normal, Hard and Nightmare. Practice lets you try anything without rewards.'),
@@ -10726,6 +10758,9 @@ function drawHUD(){
   if(boss&&!boss.dead){const bw=Math.min(sw*0.42,420),bx=sw/2-bw/2,by=safe.t+44;
     ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(bx-2,by-2,bw+4,10);ctx.fillStyle=alpha(C.paper,0.12);ctx.fillRect(bx,by,bw,6);
     ctx.fillStyle=C.moon;ctx.fillRect(bx,by,bw*boss.hp/boss.maxHp,6);ctx.fillStyle='#0B0C12';ctx.fillRect(bx+bw*0.5-1,by,2,6);}
+  {const rb=room&&(room.rbE||room.bountyE||(room.m&&room.m.bossE));if(rb&&!rb.dead&&!boss){const bw=Math.min(sw*0.42,420),bx=sw/2-bw/2,by=safe.t+46;
+    ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(bx-2,by-2,bw+4,10);ctx.fillStyle=alpha(C.paper,0.12);ctx.fillRect(bx,by,bw,6);ctx.fillStyle=C.danger;ctx.fillRect(bx,by,bw*Math.max(0,rb.hp)/rb.maxHp,6);
+    ctx.font=`800 9px ${FONT_UI}`;ctx.fillStyle=C.paper;ctx.fillText((rb.riftBoss||(room.m&&room.m.bossE===rb?'The Hoarder':'Bounty')).toUpperCase(),sw/2,by+18);}}
   let bx2=sw-safe.r-56;ctx.textAlign='right';
   for(const k of ['jupiter','mars','venus','mercury','saturn','uranus','neptune']){const l=run.bl[k];if(!l)continue;const b=BL[k];
     ctx.font=`600 9px ${FONT_UI}`;ctx.fillStyle=C[b.col];ctx.fillText('●'.repeat(l)+'○'.repeat(3-l),bx2,safe.t+30);
