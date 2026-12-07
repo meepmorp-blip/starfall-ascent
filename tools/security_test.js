@@ -14,7 +14,7 @@ for(const q of ['','?debug','?debug=1','?x=1&debug']){
   const g=await globals();const host=await p.evaluate(()=>location.hostname);
   ok(host==='starfall.test'&&g.length===0,'published host'+(q?' with '+q:'')+': no developer globals ('+(g.join(',')||'none')+')');}
 // the game itself still runs on the published host
-ok(await p.evaluate(()=>!!document.querySelector('.tm-menu')),'published host: the main menu still loads');
+ok(await p.evaluate(()=>!!document.querySelector('.title-screen')),'published host: the title screen loads');
 // the daily-date override is ignored on the published host
 await p.evaluate(()=>{window.__mxDay='1999-01-01';});ok(await p.evaluate(()=>typeof window.__sf==='undefined'),'setting the old date override does nothing visible');
 }catch(e){log.push('CRASH '+String(e.stack).split('\n').slice(0,3).join(' '));}

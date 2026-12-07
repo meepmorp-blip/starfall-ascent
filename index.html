@@ -298,6 +298,18 @@ html{background:var(--void);min-height:100lvh}
 .dl-streak{border:1.5px solid #C9A25A;border-radius:10px;padding:8px 12px;margin:0 0 8px;display:flex;flex-direction:column;gap:4px;background:rgba(201,162,90,.08)}.dl-streak>b{font:900 16px var(--f-ui);color:#E8C77A}.dl-streak>span{font:600 12px var(--f-form);color:var(--ink-soft)}
 .dl-week{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.dl-day{width:38px;height:42px;border:1.5px solid var(--ink-line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 11px var(--f-ui);color:var(--ink-soft)}.dl-day i{font-style:normal;font-size:13px;min-height:16px}.dl-day.on{border-color:#C9A25A;color:#E8C77A;background:rgba(201,162,90,.15)}.dl-day.ms{border-style:dashed}
 .resbox{border:1.5px solid #C9A25A;border-radius:8px;padding:8px 10px;margin:6px 0;background:rgba(201,162,90,.08)}.rb-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}.rb-top b{color:#E8C77A;font:900 13px var(--f-ui)}.rb-top span{font:700 12px var(--f-form)}.rb-tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rb-tiers .chip.on{border-color:#C9A25A;color:#E8C77A}
+.film-wrap .film-sub{max-width:560px;padding:8px 12px}.film-wrap .film-sub .say{font-size:15px;margin:0}.film-wrap .film-sub .face{display:none}
+.title-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12vh 16px 7vh;cursor:pointer;user-select:none;-webkit-user-select:none;background:transparent}
+.tt-logo{text-align:center}.tt-logo h1{font:700 clamp(54px,11vw,120px)/1 var(--f-display);color:#F6D98A;letter-spacing:.04em;text-shadow:0 0 28px rgba(255,200,110,.55),0 4px 0 #3A2A14;margin:0}
+.tt-logo .sub{font:600 clamp(16px,3vw,26px) var(--f-display);letter-spacing:.5em;color:#9FD39A;margin:10px 0 0;text-transform:uppercase}
+.tt-go{text-align:center}.tt-tap{font:800 clamp(16px,2.6vw,22px) var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:#FFF3D6;margin:0;animation:ttPulse 2.2s ease-in-out infinite;text-shadow:0 0 14px rgba(255,220,150,.6)}
+.tt-where{font:600 13px var(--f-form);color:rgba(246,235,210,.7);margin:8px 0 0}
+@keyframes ttPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tt-tap{animation:none}}
+.tt-corner{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px}
+.tt-btn{font:800 12px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#F6EBD2;background:rgba(10,10,14,.55);border:1.5px solid rgba(246,235,210,.45);border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.tt-foot{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:16px;font:700 10px var(--f-ui);letter-spacing:.2em;color:rgba(246,235,210,.4);margin:0;text-transform:uppercase}
+.tt-warn{position:fixed;bottom:40px;left:16px;right:16px;text-align:center;color:#FFB27A;font-weight:700}
 .dl-com{border:1.5px solid var(--ink-line);border-radius:10px;padding:8px 12px;margin:10px 0 0;display:flex;flex-direction:column;gap:6px;background:rgba(10,10,14,.5)}.dl-com>b{font:900 14px var(--f-ui);color:#E8C77A}
 .dl-ci{position:relative;display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.05);font:600 12px var(--f-form);color:#EDE3CC;overflow:hidden}.dl-ci em{font-style:normal;font-weight:800;white-space:nowrap}.dl-ci i{position:absolute;left:0;bottom:0;height:3px;background:#C9A25A}.dl-ci.on{color:#9FD39A}
 .vk{display:block;margin-top:4px;font:700 11px var(--f-form);color:#C9A25A}
@@ -2800,6 +2812,7 @@ function doDodge(){
   for(let i=0;i<7;i++)part(p.x,p.y,-dx*rr(40,130)+rr(-30,30),-dy*rr(40,130)+rr(-30,30),0.35,C.paper,2);
 }
 function castSkill(s){
+  if(cloakMode()){addText(player.x,player.y-30,'He has nothing left but this.',C.ash,10);sfx('nope');return;}
   if(missionAction())return;
   const p=player,info=p.ch.kit[s];
   if(p.cd[s]>0){addText(p.x,p.y-30,info.name+' ready in '+Math.ceil(p.cd[s])+'s',C.ash,10);sfx('nope');return;}
@@ -2814,6 +2827,7 @@ function castSkill(s){
   } else {p.lastSkill=s;p.lastSkillT=T;}
 }
 function castUlt(){
+  if(cloakMode()){addText(player.x,player.y-30,'Not yet. Wait for the last second.',C.ash,10);sfx('nope');return;}
   if(missionAction()||lossUlt())return;
   const p=player,info=p.ch.kit.ult;
   if(p.ultT>0) return;
@@ -2863,9 +2877,9 @@ function updatePlayer(dt){
   p.iframe-=dt;p.dodgeCd-=dt;p.flash-=dt;p.atkCd-=dt;
   if(atk.down) atk.t+=dt;
   if(atk.released){atk.released=false;const held=atk.t;atk.t=0;
-    if(held>=kit.chargeT){if(missionNoAtk(p)){}else if(p.atkCd<=0.05&&!p.dash){kit.hold(p);if(tut)tut.hold++;}else p.tapBuf=0.2;}
+    if(held>=kit.chargeT){if(missionNoAtk(p)){}else if(p.atkCd<=0.05&&!p.dash){(cloakMode()?cloakOrb(p):kit.hold(p));if(tut)tut.hold++;}else p.tapBuf=0.2;}
     else p.tapBuf=0.22;}
-  if(p.tapBuf>0){p.tapBuf-=dt;if(missionNoAtk(p))p.tapBuf=0;else if(p.atkCd<=0&&!p.dash){p.tapBuf=0;kit.tap(p);}}
+  if(p.tapBuf>0){p.tapBuf-=dt;if(missionNoAtk(p))p.tapBuf=0;else if(p.atkCd<=0&&!p.dash){p.tapBuf=0;cloakMode()?cloakOrb(p):kit.tap(p);}}
   let spd=effSpeed(p);if(atk.down&&atk.t>0.2)spd*=0.6;if(p.counterT>0)spd*=0.5;
   if(p.dash){
     const D=p.dash;D.t-=dt;p.x+=D.vx*dt;p.y+=D.vy*dt;
@@ -3577,6 +3591,83 @@ function speakerInto(L,who,say,face){
   else face.replaceChildren();
   face.hidden=L[0]==='n';
 }
+// ═══════════════════════════════════════════ Film: animated, timed story scenes drawn in-engine (no panels, no taps needed)
+// A shot: {bg, tint, dur, clock:[fromSec,toSec] (seconds after 10 PM), glitch:[[t,backSec]], cap, crowd:{n,mode,dir}, fireworks, rifts:[{x,y,t0,len}],
+//          vices:[{type,x,y,t0,tx,ty,sp}], cloak:{x,y,face,path:[[t,x,y]],baby}, lines:[[t,spk,text]], shake:[t...]}
+let film=null;
+const FILM_CROWD_COLS=['#5A7FB0','#B5835A','#A0607A','#6A8A55','#C9A25A','#7A6A8A','#C96F4A','#4A6A7A','#8A5A4A','#5A6A3A'];
+function filmClockText(sec){const t=22*3600+Math.max(0,Math.floor(sec)),h=Math.floor(t/3600)%24,m=Math.floor(t/60)%60,ss=t%60,z=n=>(n<10?'0':'')+n,h12=h%12||12;
+  return h12+':'+z(m)+(ss||sec%60?':'+z(ss):'')+' '+(h>=12&&h<24?'PM':'AM');}
+function playFilm(shots,done){
+  if(film)endFilm(true);state='cutscene';
+  const cv2=h('canvas',{class:'cut-cv'}),who=h('div',{class:'who'}),say=h('p',{class:'say'}),face=h('div',{class:'face'}),cap=h('div',{class:'cut-cap'});
+  const skip=h('button',{class:'skip',type:'button',onclick:e=>{e.stopPropagation();endFilm();}},'Skip scene');
+  const box=h('div',{class:'dlg cut-dlg film-sub'},h('div',{class:'dlg-top'},who,h('div',{class:'cut-btns'},skip)),h('div',{class:'dlg-body'},face,say));box.hidden=true;
+  const wrap=h('div',{class:'cut-wrap film-wrap'},h('div',{class:'cut-stage'},cv2,cap),box);
+  openOverlay(wrap,'mode-cut');
+  film={shots,si:-1,t:0,done,cv:cv2,who,say,face,cap,box,raf:0,last:performance.now(),li:0,agents:[],fw:[]};
+  filmNextShot();
+  const loop=now=>{if(!film)return;const dt=Math.min(0.1,(now-film.last)/1000);film.last=now;film.t+=dt;
+    const S=film.shots[film.si];
+    while(S.lines&&film.li<S.lines.length&&film.t>=S.lines[film.li][0]){const L=S.lines[film.li++];speakerInto([L[1],L[2]],film.who,film.say,film.face);film.say.textContent=L[2];film.box.hidden=false;lineMurmur(L[1]);}
+    if(S.shake)for(const st of S.shake)if(film.t>=st&&film.t-dt<st){film.shk=0.6;sfx('break');}
+    if(film.shk>0)film.shk-=dt;
+    if(film.t>=S.dur){filmNextShot();if(!film)return;}
+    drawFilm(dt);film.raf=requestAnimationFrame(loop);};
+  film.raf=requestAnimationFrame(loop);
+}
+function filmNextShot(){film.si++;if(film.si>=film.shots.length){endFilm();return;}
+  const S=film.shots[film.si];film.t=0;film.li=0;film.box.hidden=true;film.cap.textContent=S.cap||'';film.shk=0;film.fw=[];
+  if(S.mus)playMusic(S.mus);
+  const R=mulberry(77+film.si*13),C0=S.crowd||{n:0};film.agents=[];
+  for(let i=0;i<(C0.n|0);i++)film.agents.push({x:R()*W,y:H*(0.6+R()*0.3),sp:(C0.mode==='flee'?70+R()*70:8+R()*14)*(C0.mode==='flee'?(C0.dir||1):(R()<0.5?-1:1)),col:FILM_CROWD_COLS[i%FILM_CROWD_COLS.length],ph:R()*6,up:R()<0.35&&C0.mode==='flee',hat:R()<0.25?'#3A2A22':null});}
+function endFilm(silent){const f=film;if(!f)return;film=null;cancelAnimationFrame(f.raf);if(silent)return;closeOverlay();if(f.done)f.done();}
+function filmVice(g,type,x,y,face,t){const keep=ctx,kp=player;
+  try{ctx=g;if(!player)player={x:x+40*face,y};drawEnemyBody({type,x,y,r:13,dx:face,dy:0,seed:(x|0)%7+1,flash:0,hitT:0,spawnT:0,slowT:0,hp:1,maxHp:1,fa:Math.PI/2,beat:1,vx:face*30,vy:0,face,t,st:'move',stT:0,aim:0,dead:false});}
+  catch(e){}finally{ctx=keep;player=kp;}}
+function drawFilm(dt){const f=film,S=f.shots[f.si],t=f.t;
+  const cv2=f.cv,r=cv2.getBoundingClientRect(),k=Math.min(2,window.devicePixelRatio||1),cw=Math.max(2,Math.round(r.width*k)),chh=Math.max(2,Math.round(r.height*k));
+  if(cv2.width!==cw||cv2.height!==chh){cv2.width=cw;cv2.height=chh;}
+  const g=cv2.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#07070B';g.fillRect(0,0,cw,chh);
+  const zoom=1.12*(1+(S.push||0.06)*Math.min(1,t/S.dur)),sc=Math.max(cw/W,chh/H)*zoom,fx=(S.focus?S.focus[0]:0.5)*W,fy=(S.focus?S.focus[1]:0.55)*H;
+  let sx=0,sy=0;if(f.shk>0){sx=rr(-7,7)*f.shk;sy=rr(-7,7)*f.shk;}
+  g.setTransform(sc,0,0,sc,cw/2-fx*sc+sx,chh*0.5-fy*sc+sy);g.imageSmoothingEnabled=false;
+  g.drawImage(cutBg(S.bg||'black'),0,0,W,H);
+  const fz=S.tint==='frozen';if(fz)frozenTint(g);
+  if(S.tint==='night'||S.tint==='eve'){g.fillStyle=S.tint==='eve'?'rgba(14,16,46,0.38)':'rgba(10,14,40,0.5)';g.fillRect(0,0,W,H);}
+  // festival lanterns (New Year's Eve)
+  if(S.lanterns){for(let i=0;i<14;i++){const x=W*(0.04+i*0.07),y=H*0.18+Math.sin(i*1.7)*10,sw2=Math.sin(t*1.5+i)*2;g.strokeStyle='rgba(60,40,30,0.8)';g.lineWidth=1;g.beginPath();g.moveTo(x-W*0.035,y-6);g.lineTo(x+sw2,y);g.lineTo(x+W*0.035,y-6);g.stroke();
+    const gl=g.createRadialGradient(x+sw2,y+6,1,x+sw2,y+6,16);gl.addColorStop(0,'rgba(255,190,90,0.55)');gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(x-16,y-10,32,32);g.fillStyle=i%2?'#E0603A':'#E8B34A';g.fillRect(x+sw2-3,y+2,6,8);}}
+  // rifts tearing open in the sky
+  for(const R0 of (S.rifts||[])){const p0=clamp((t-R0.t0)/1.6,0,1);if(p0<=0)continue;const L=R0.len*p0,pulse=fz?0.9:0.6+0.4*Math.sin(t*9+R0.x*10);
+    g.save();g.strokeStyle='rgba(255,120,210,'+pulse+')';g.lineWidth=3.5;g.shadowColor='#FF79C8';g.shadowBlur=16;g.beginPath();
+    const x0=R0.x*W,y0=R0.y*H,n=7;for(let i=0;i<=n;i++){const xx=x0+(i/n-0.5)*L*W,yy=y0+((i*37)%5-2)*4*p0;i?g.lineTo(xx,yy):g.moveTo(xx,yy);}g.stroke();g.lineWidth=1.2;g.strokeStyle='rgba(255,240,250,'+pulse+')';g.stroke();g.restore();}
+  // fireworks
+  if(S.fireworks&&!fz){if(rand()<dt*1.6)f.fw.push({x:W*(0.15+rand()*0.7),y:H*(0.1+rand()*0.2),t:0,col:pick(['#FFD36B','#7FD8FF','#FF8FB8','#B8FF9A'])});
+    for(const w of f.fw){w.t+=dt;const a=clamp(1-w.t/1.4,0,1),rad=w.t*70;for(let i=0;i<14;i++){const an=i/14*TAU;g.fillStyle=alpha(w.col,a);g.fillRect(w.x+Math.cos(an)*rad,w.y+Math.sin(an)*rad*0.8+w.t*w.t*14,2,2);}}
+    f.fw=f.fw.filter(w=>w.t<1.4);}
+  // the crowd
+  const tt=fz?0:t;
+  for(const a of f.agents){if(!fz){a.x+=a.sp*dt;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;}
+    drawNPC(g,a.x,a.y+(S.crowd.mode==='flee'?Math.abs(Math.sin(tt*9+a.ph))*-2:0),{col:a.col,face:a.sp>0?1:-1,moving:Math.abs(a.sp)>12&&!fz,up:a.up,hat:a.hat,frozen:fz});}
+  // Vices pouring out and running down the street
+  for(const V of (S.vices||[])){const lt=t-V.t0;if(lt<0)continue;const d=Math.min(1,lt*(V.sp||0.35)),x=(V.x+(V.tx-V.x)*d)*W,y=(V.y+(V.ty-V.y)*d)*H-(lt<0.6?(0.6-lt)*60:0);
+    filmVice(g,V.type,x,y,V.tx>V.x?1:-1,fz?0:t);}
+  // the man in the black cloak (the point of view of the whole night)
+  if(S.cloak){const Cc=S.cloak;let x=Cc.x,y=Cc.y,mv=false;if(Cc.path){const P=Cc.path;for(let i=1;i<P.length;i++){if(t<=P[i][0]){const q=clamp((t-P[i-1][0])/(P[i][0]-P[i-1][0]),0,1);x=P[i-1][1]+(P[i][1]-P[i-1][1])*q;y=P[i-1][2]+(P[i][2]-P[i-1][2])*q;mv=q>0&&q<1;break;}x=P[i][1];y=P[i][2];}}
+    drawCloak(g,x*W,y*H,Cc.face||1,fz?0:t,{moving:mv&&!fz});
+    if(Cc.baby){const X=x*W+(Cc.face||1)*6,Y=y*H-14;g.fillStyle='#24160C';ell(g,X,Y,7,4.5);g.fill();g.fillStyle=fz?'#B8C2D6':'#EFE6D2';ell(g,X,Y,6,3.6);g.fill();g.fillStyle=fz?'#AEB8CC':'#E8C39E';circ(g,X+4,Y-1,2.4);g.fill();}}
+  if(S.fire&&!fz){const gr=g.createLinearGradient(0,H,0,H*0.25);gr.addColorStop(0,'rgba(255,90,30,0.3)');gr.addColorStop(1,'rgba(255,90,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    for(let i=0;i<40;i++){const x=(i*131+t*24+Math.sin(t*2+i)*14)%W,y=H-((i*71+t*90)%H);g.fillStyle=i%3?'rgba(255,170,70,0.9)':'rgba(255,230,150,0.9)';g.fillRect(x,y,2,2);}}
+  g.setTransform(1,0,0,1,0,0);
+  // the clock: the whole night counts down to midnight
+  if(S.clock){let sec=S.clock[0]+(S.clock[1]-S.clock[0])*clamp(t/S.dur,0,1);for(const G of (S.glitch||[]))if(t>=G[0]&&t<G[0]+0.5)sec-=G[1];
+    const txt=filmClockText(sec),gl=(S.glitch||[]).some(G=>t>=G[0]&&t<G[0]+0.5),fs=Math.round(Math.min(cw,chh)*0.06);
+    g.font='800 '+fs+'px '+FONT_UI;g.textAlign='right';g.textBaseline='top';const X=cw-fs*0.6,Y=fs*0.5;
+    g.fillStyle='rgba(0,0,0,0.55)';const tw=g.measureText(txt).width;g.fillRect(X-tw-fs*0.4,Y-fs*0.2,tw+fs*0.8,fs*1.4);
+    g.fillStyle=gl?(Math.floor(t*20)%2?'#FF79C8':'#FFFFFF'):'#F3E6C8';g.fillText(txt,X+(gl?rr(-4,4):0),Y);
+    g.font='700 '+Math.round(fs*0.32)+'px '+FONT_UI;g.fillStyle='rgba(243,230,200,0.7)';g.fillText('NEW YEAR’S EVE',X,Y+fs*1.02);}
+}
 function playCutscene(panels,done){
   if(cut)endCut(true);
   state='cutscene';
@@ -3737,6 +3828,16 @@ function initMission(def){
   }
 }
 const mis=()=>room&&room.m;
+const cloakMode=()=>{const m=room&&room.m;return !!(m&&m.M&&m.M.disguise==='cloak');};
+function cloakOrb(p){const tg=nearestTarget(p.x,p.y,300,null);p.atkCd=0.42;if(!tg){addText(p.x,p.y-30,'No one close',C.ash,9,{life:0.5});return;}
+  const m=room.m;m.orbs=m.orbs||[];m.orbs.push({e:tg,t:0,x:tg.x,y:tg.y});p.face=tg.x<p.x?-1:1;sfx('skill');
+  burstParts(p.x+p.face*8,p.y-14,'#2E5A8A',6,60);}
+function cloakOrbsUpdate(m,dt){if(!m.orbs)return;for(const o of m.orbs){o.t+=dt;if(!o.e.dead){o.x=o.e.x;o.y=o.e.y;}
+    if(!o.hit&&o.t>=0.28){o.hit=1;if(!o.e.dead)playerHit(o.e,Math.max(o.e.hp,o.e.maxHp)*3+999,{src:player,col:'#4A86C8'});burstParts(o.x,o.y-6,'#2E5A8A',16,140);burstParts(o.x,o.y-6,'#9FD0FF',8,90);shake(2,0.08);}}
+  m.orbs=m.orbs.filter(o=>o.t<0.5);}
+function drawCloakOrbs(c){const m=room&&room.m;if(!m||!m.orbs)return;for(const o of m.orbs){const k=clamp(o.t/0.28,0,1),fade=o.t>0.28?clamp(1-(o.t-0.28)/0.22,0,1):1,r=(4+k*13)*(o.t>0.28?1+(o.t-0.28)*3:1);
+    const gl=c.createRadialGradient(o.x,o.y-8,1,o.x,o.y-8,r*1.6);gl.addColorStop(0,'rgba(20,40,80,'+0.9*fade+')');gl.addColorStop(0.6,'rgba(46,90,138,'+0.6*fade+')');gl.addColorStop(1,'rgba(159,208,255,0)');
+    c.fillStyle=gl;circ(c,o.x,o.y-8,r*1.6);c.fill();c.strokeStyle='rgba(159,208,255,'+0.8*fade+')';c.lineWidth=1.5;c.beginPath();c.arc(o.x,o.y-8,r,T*8,T*8+Math.PI*1.3);c.stroke();}}
 // The Hoarder: a big Collector that ends Cassie's Old Chapel fight. Story: fair. Battle → Trials: hard.
 const HOARDER_STORY={at:8,hp:6,trait:'shielded',dmg:1.15};
 const HOARDER_HARD={at:12,hp:12,trait:'hasted',dmg:1.4};
@@ -4400,6 +4501,8 @@ addMission('hesper_now',{type:'walk',name:'The Other Boy',place:'St. Hesper’s 
     {id:'board',spot:1,obj:1,fx:0.55,fy:0.7,lines:[['n','A loose floorboard. Under it, a tin. Under the lid: three marbles, a bread crust gone to stone, and a paper clock with hands drawn in pencil.'],['n','The hands point to nine.'],['lucan','“Inspection’s over at nine.” Who used to say that?']],on:F=>{F.lucas_frag=(F.lucas_frag|0)+1;ch1HesperFrag(F);}},
     {id:'saucer',spot:1,obj:1,fx:0.78,fy:0.36,lines:[['n','By the kitchen door, a chipped saucer. Still there, eleven years on. Somebody still fills it.'],['lucan','There wasn’t a cat. There was never a cat.'],['lucan','So who was it for?']],on:F=>{F.lucas_frag=(F.lucas_frag|0)+1;ch1HesperFrag(F);}},
     {id:'stairs',spot:1,fx:0.9,fy:0.12,need:1,label:'Roof stairs',lines:[['n','The roof stairs. Above, something scrapes across the slates. A smell like old smoke.'],['lucan','The Vices came here the night after the fire. Agathe said so.'],['lucan','They came back.']]}]});
+addMission('cloak_hold',{type:'fight',name:'Midnight',place:'St. Hesper’s Orphanage · New Year’s Eve',theme:'orphanage',party:['kairos'],lvl:2,kills:999,max:6,hold:30,disguise:'cloak',noFail:1,
+  pool:['gossip','hothead','gossip','deadline','gossip'],brief:'Thirty seconds to midnight. Keep them away from the child.'});
 addMission('lucas_alone',{type:'fight',name:'Forgotten Memory',place:'St. Hesper’s · the roof',theme:'orphanage',party:['lucan'],lvl:2,kills:20,max:4,
   pool:['collector','gossip','gossip'],memory:['Bread, still warm. Someone laughing with his mouth full.','Someone counting to sixty under a blanket. Out loud. For him.','Smoke. A hand that won’t let go.'],
   brief:'A Vice that carries pieces of you. Stay at range. Every memory it drops makes you stronger.'});
@@ -4616,7 +4719,12 @@ function missionExtra(m,dt){
       return true;}
     const got=run.kills-m.k0;
     if(M.tanky)for(const e of enemies)if(!e.tk){e.tk=1;if(!e.eliteBoss){e.hp=e.maxHp=Math.round(e.maxHp*M.tanky);}}
+    if(M.disguise==='cloak'){cloakOrbsUpdate(m,dt);for(const mm of team.members){if(mm.hp<mm.maxHp*0.2)mm.hp=mm.maxHp*0.2;}team.pn=0;}
     if(M.hold){m.holdT=(m.holdT||0)+dt;
+      if(M.disguise==='cloak'&&m.holdT>=M.hold&&!m.ulted){m.ulted=1;slowReal=1.2;shake(10,0.6);sfx('ult');team.timeStop=3;
+        ring(player.x,player.y,420,C.moon,1.2);addText(player.x,player.y-40,'11:59:59',C.moon,16,{life:1.6});
+        setTimeout(()=>{if(state==='play'&&room&&room.m===m)finishRoom(true,'TIME STOPS');},1400);return true;}
+      if(m.ulted)return true;
       if(M.elite&&!m.eliteE&&m.holdT>=M.elite.at){const E=M.elite,e=spawnEdge(E.type,{elite:E.trait});e.maxHp=e.hp=Math.round(e.maxHp*E.hp);e.r=Math.round(e.r*1.25);e.tk=1;e.eliteBoss=1;enemies.push(e);m.eliteE=e;setBanner('An elite Vice','A tougher one steps out of the rift. Bring it down together.',1.8);}
       if(m.holdT>=M.hold){finishRoom(true,'HELD');return true;}}
     if(M.boss&&!m.bossE&&got>=M.boss.at)hoarderSpawn(m,M.boss);
@@ -4704,6 +4812,7 @@ function extraSub(m){
     const hint=M.hint?M.hint(m):(ln&&!ln.done&&d===need.length-1&&M.lastHint?M.lastHint:'');
     return (M.count===false?'':'Done '+d+' / '+need.length+' · ')+(hint?hint+' · ':'')+(isTouch?'walk up and tap ⚔':'walk up and press F');}
   if(M.cass){const e=m.foe;return 'Sister Cassie '+Math.max(0,Math.ceil(e.hp/e.maxHp*100))+'% · don’t stand still';}
+  if(M.type==='fight'&&M.hold&&M.disguise==='cloak')return filmClockText(7170+Math.min(M.hold-1,Math.floor(m.holdT||0)))+' · hold them off until midnight';
   if(M.type==='fight'&&M.hold)return 'Hold the square · '+Math.max(0,Math.ceil(M.hold-(m.holdT||0)))+'s · Vices '+(run.kills-m.k0);
   if(M.type==='fight')return 'Vices '+Math.min(M.kills,run.kills-m.k0)+' / '+M.kills;
   return '';
@@ -6473,25 +6582,37 @@ const CAMPB='roof';
 const KID={scale:1.15,unarmed:1};
 Object.assign(SPK,{cloak:{name:'The man in the black cloak',col:'ash'},woman:{name:'Woman',col:'paper'},man2:{name:'Man',col:'paper'},soldier:{name:'Garrison soldier',col:'earth'},
   matron:{name:'Sister Agathe',col:'paper'},crane:{name:'Chancellor Augustin Crane',col:'ash'},kidl:{name:'Lucas (age 9)',col:'water',ch:'lucan'},kidk:{name:'Kairos (age 9)',col:'water',ch:'kairos'}});
+
+// the cold open: New Year's Eve, twenty years ago, from the point of view of the man in the black cloak
+const FILM_COLD=[
+  {bg:'plaza',tint:'eve',dur:11,lanterns:1,fireworks:1,clock:[0,95],glitch:[[6,40]],shake:[7],mus:'market',focus:[0.55,0.55],
+   cap:'Meridian · New Year’s Eve · Twenty years ago',crowd:{n:14,mode:'stroll'},
+   rifts:[{x:0.62,y:0.22,t0:7,len:0.12}],cloak:{x:0.86,y:0.64,face:-1},
+   lines:[[0.6,'woman','Two hours to midnight! Get the little ones a lantern!'],[3.4,'man2','Let this year go out with the fireworks. Good riddance.'],
+     [6.2,'man2','…Did the clock just jump back?'],[8.6,'cloak','It’s starting early.']]},
+  {bg:'market',tint:'night',dur:13,fire:1,clock:[3600,3655],glitch:[[5,25]],shake:[0.4,4,8.2],mus:'disaster',focus:[0.5,0.55],
+   cap:'11:00 PM · The Market Ring',crowd:{n:16,mode:'flee',dir:1},
+   rifts:[{x:0.22,y:0.28,t0:0,len:0.16},{x:0.5,y:0.24,t0:1.2,len:0.2},{x:0.78,y:0.3,t0:3,len:0.14}],
+   vices:[{type:'hothead',x:0.2,y:0.2,t0:0.8,tx:0.6,ty:0.72,sp:0.3},{type:'gossip',x:0.5,y:0.14,t0:2,tx:0.85,ty:0.66,sp:0.4},{type:'gossip',x:0.5,y:0.14,t0:2.6,tx:0.3,ty:0.78,sp:0.35},
+     {type:'deadline',x:0.78,y:0.22,t0:4.4,tx:0.7,ty:0.7,sp:0.2},{type:'waxer',x:0.2,y:0.2,t0:6,tx:0.45,ty:0.74,sp:0.3},{type:'spotlight',x:0.78,y:0.22,t0:7.4,tx:0.9,ty:0.6,sp:0.28}],
+   cloak:{x:0.08,y:0.62,face:1,path:[[0,0.04,0.62],[13,0.26,0.6]]},
+   lines:[[0.5,'soldier','Rift over the Market Ring! Another over the harbor! Gods, there’s too many of them!'],[3.6,'woman','Where’s my son? Has anyone seen my son?!'],
+     [6.4,'soldier','Hold the line! Get the families behind the fountain!'],[9.4,'cloak','One more hour. Hold on.']]},
+  {bg:'orphanage',tint:'night',dur:11,fire:1,clock:[7080,7170],shake:[6.5],mus:'tense',focus:[0.45,0.6],
+   cap:'St. Hesper’s Orphanage · 11:58 PM',
+   rifts:[{x:0.7,y:0.2,t0:0,len:0.18}],
+   vices:[{type:'gossip',x:0.72,y:0.22,t0:5.6,tx:0.62,ty:0.7,sp:0.45},{type:'hothead',x:0.72,y:0.22,t0:6.4,tx:0.7,ty:0.74,sp:0.4},{type:'gossip',x:0.72,y:0.22,t0:7.2,tx:0.58,ty:0.78,sp:0.4}],
+   cloak:{x:0.2,y:0.72,face:1,baby:1,path:[[0,0.16,0.74],[6,0.42,0.72],[11,0.44,0.72]]},
+   lines:[[0.5,'n','In the middle of the panic, one man is walking. Not running. Walking.'],[3.2,'cloak','Almost there. Just a little longer.'],
+     [6.6,'cloak','No. Not this close.'],[8.8,'cloak','Ninety seconds. Stay behind me.']]}];
 const CH1_SEQ=[
   // ═════════ ACT I · AN ORDINARY TUESDAY
   // ───────── COLD OPEN: the disaster
-  {sc:'Cold open · The Night the Sky Broke',cut:[
-    pn('night',[['npc',0.3,0.7,1,{col:'#5A7FB0',up:1}],['npc',0.5,0.72,-1,{col:'#B5835A'}],['npc',0.7,0.68,-1,{col:'#A0607A',up:1}]],[
-      ['woman','The sky! Look at the sky!'],
-      ['man2','Get inside! Everybody get inside!'],
-      ['soldier','Rift over the Market Ring! Another over the harbor! Another— gods, there’s too many of them!'],
-      ['woman','Where’s my son? Has anyone seen my son?!']],{fire:1,crack:1,fx:'shake',mus:'disaster',cap:'Meridian. Twenty years ago. 11:52 PM.'}),
-    pn('market',[['npc',0.32,0.7,1,{col:'#5A6A3A'}],['npc',0.46,0.7,1,{col:'#5A6A3A'}],['npc',0.72,0.66,-1,{col:'#C96F4A',up:1}]],[
-      ['soldier','Hold the line! Get the families behind the fountain!'],
-      ['soldier','They’re not stopping. Why aren’t they stopping?!'],
-      ['n','Shapes of smoke and ash pour out of the cracks in the sky. Vices. Hundreds of them.']],{...NIGHT,fire:1,crack:1,fx:'shake',mus:'disaster',cap:'11:55 PM.'}),
-    pn('orphanage',[['cloak',0.38,0.7,1,{moving:1}],['baby',0.42,0.66,1]],[
-      ['n','In the middle of the panic, one man is walking. Not running. Walking.'],
-      ['n','A black cloak. A hood. In his arms, a bundle that doesn’t cry.'],
-      ['cloak','Almost there. Just a little longer.']],{...NIGHT,fire:1,crack:1,mus:'tense',cap:'St. Hesper’s Orphanage. 11:58 PM.'}),
+  {sc:'Cold open · The Night the Sky Broke',fn:nx=>playFilm(FILM_COLD,nx)},
+  {mission:'cloak_hold'},
+  {cut:[
     pn('orphanage',[['clock',0.5,0.48,1,{scale:1.25}],['cloak',0.45,0.72,1],['baby',0.53,0.76,1]],[
-      ['n','The clock above the orphanage gate ticks to 11:59.'],
+      ['n','One second before midnight, the man lets go of everything he has left.'],
       ['n','And everything stops.'],
       ['n','The rain hangs in the air like glass beads. The fire freezes mid-flicker. Every person in Meridian stops mid-scream.'],
       ['n','Only the man in the cloak keeps moving.'],
@@ -6502,7 +6623,10 @@ const CH1_SEQ=[
       ['n','He kneels and sets the baby down on the steps, very gently.'],
       ['cloak','I’m sorry. You’ll have to do this part without me.'],
       ['cloak','Don’t drink the water.'],
-      ['cloak','And this time… finish it.']],{...FROZEN,fire:1,crack:1,focus:[0.5,0.62],zoom:0.15}),
+      ['cloak','And this time… finish it.'],
+      ['n','The baby has gone quiet. It is looking at him.'],
+      ['cloak','Last time I was one second late. Not tonight.'],
+      ['cloak','Find me before they do.']],{...FROZEN,fire:1,crack:1,focus:[0.5,0.62],zoom:0.15}),
     pn('orphanage',[['cloak',0.46,0.72,1,{fade:1}],['baby',0.54,0.76,1]],[
       ['n','Then he is gone. Not walking away. Just… gone, like a word rubbed out of a page.']],{...FROZEN,fire:1,crack:1,focus:[0.5,0.62]}),
     pn('orphanage',[['npc',0.5,0.7,-1,{col:NUNC}],['baby',0.58,0.76,1]],[
@@ -7637,9 +7761,9 @@ function showPause(){
         it('Guide','How everything works',()=>showGuide(showPause)),
         it(mode==='story2'?'Main menu':mode==='explore'?'Leave the city':'Quit',mode==='story2'?'Saved at this scene':mode==='explore'?'Your progress is saved':'Back to home',()=>{unpause();if(mode==='story2'&&typeof sq!=='undefined')sq=null;if(mode==='explore')showMeridian();else goHome();}))),
     h('div',{class:'pz-right'},
-      h('div',{class:'pz-sect'},'Party'),
+      ...(cloakMode()?[h('div',{class:'pz-sect'},'Black Cloak'),h('p',{class:'ss-info',style:'margin:0 0 6px'},'Thirty seconds to midnight. Keep them away from the child.')]:[h('div',{class:'pz-sect'},'Party'),
       h('div',{class:'pz-party'},...team.members.map(mem)),
-      h('div',{class:'pz-chips'},h('span',null,h('i',null,'ATK SPD'),effAspd(player).toFixed(2)+'/s'),h('span',null,h('i',null,'Blessings'),blessSummary()||'None')),
+      h('div',{class:'pz-chips'},h('span',null,h('i',null,'ATK SPD'),effAspd(player).toFixed(2)+'/s'),h('span',null,h('i',null,'Blessings'),blessSummary()||'None'))]),
       h('div',{class:'pz-sect'},'Settings'),
       settingsPanel(),
       h('div',{class:'pz-sect'},'Today’s Commissions'),comBox(true),
@@ -7651,13 +7775,29 @@ function openWorldActivity(tab,d){battleFrom={d};state='panel';showPartySelect('
 function backToWorld(){const d=battleFrom&&battleFrom.d;battleFrom=null;closeOverlay();if(!d){goHome();return;}mxS().at=d;persist();mxBegin(true);}
 const worldBack=()=>battleFrom?backToWorld():goHome();
 const worldBackLabel=()=>battleFrom?'Back to '+MX_DISTRICTS[battleFrom.d].name:'Home';
+// ═══ Title screen: tap to start. First-time players go straight into the story; everyone else picks up where they left off.
+function continueInfo(){const sc=ch1Scene();if(sc===99)return {t:'Continue',s:'Meridian · '+((MX_DISTRICTS[mxS().at]||{}).name||'the Market Ring')};
+  if(!save.ch1b)return {t:'Begin',s:'Chapter 1 · New Year’s Eve, twenty years ago'};return {t:'Continue',s:'Chapter 1 · '+ch1Label(save.ch1b.i|0)};}
+function continueGame(){ensureAudio();const sc=ch1Scene();if(sc===99){mxBegin();return;}startCh1(!save.ch1b);}
+function showTitle(){battleFrom=null;state='title';room=null;boss=null;paused=false;playMusic('title');
+  const ci=continueInfo();
+  const corner=h('div',{class:'tt-corner'},
+    h('button',{class:'tt-btn',type:'button','aria-label':'Settings',onclick:e=>{e.stopPropagation();showSettings(showTitle);}},'Settings'),
+    h('button',{class:'tt-btn',type:'button','aria-label':'Menu',onclick:e=>{e.stopPropagation();goHome();}},'Menu'));
+  const card=h('div',{class:'title-screen',role:'button',tabindex:'0','aria-label':'Tap to start',onclick:()=>{sfx('confirm');continueGame();},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sfx('confirm');continueGame();}}},
+    h('div',{class:'tt-logo'},h('h1',null,'Starfall'),h('p',{class:'sub'},'The Ascent')),
+    h('div',{class:'tt-go'},h('p',{class:'tt-tap'},isTouch?'Tap to start':'Click to start'),h('p',{class:'tt-where'},ci.t+' · '+ci.s)),
+    corner,h('p',{class:'tt-foot'},'Prototype build'),
+    saveWarn?h('p',{class:'hint tt-warn',role:'alert'},'⚠ '+saveWarn):null);
+  openOverlay(card,'mode-title');}
 function goHome(){battleFrom=null;
   state='title';room=null;boss=null;paused=false;playMusic('title');
   const it=(label,sub,go,cls)=>h('button',{class:'tm-item'+(cls||''),type:'button',onclick:()=>{ensureAudio();go();}},h('span',{class:'tm-l'},label),h('span',{class:'tm-s'},sub));
   const card=h('div',{class:'title-card tm'},
     h('div',{class:'tm-logo'},h('h1',null,'Starfall'),h('p',{class:'sub'},'The Ascent')),
     h('nav',{class:'tm-menu','aria-label':'Main menu'},
-      it('Story','Chapter 1',showStoryStart,' primary'),
+      (()=>{const ci=continueInfo();return it(ci.t,ci.s,continueGame,' primary tm-cont');})(),
+      it('Story','Chapter 1',showStoryStart),
       it('Meridian','Explore the city',()=>showMeridian(),save.mx?'':' guide-new'),
       it('Battle',(dailyDone()?'Rifts · Horaios · Trials':'Daily Rift ready'+(dailyStreakLive()?' · 🔥 '+dailyStreakLive():''))+' · Commissions '+comS().list.filter(o=>o.done).length+'/3',()=>showPartySelect('battle'),dailyDone()?'':' guide-new'),
       it('Builds','Fragments · Skills',()=>showBuilds(goHome)),
@@ -7668,6 +7808,7 @@ function goHome(){battleFrom=null;
     !saveWarn&&backupDue()?h('p',{class:'hint bk-remind'},'It has been a while since your last backup. ',
       h('button',{class:'btn outline',type:'button',style:'padding:2px 10px;margin:0 4px',onclick:()=>showBackup(goHome)},'Back up'),
       h('button',{class:'btn ghost',type:'button',style:'padding:2px 10px',onclick:e=>{savePrefs({backupSnooze:Date.now()+3*864e5});e.target.closest('.bk-remind').remove();}},'Later')):null,
+    h('div',{class:'row',style:'justify-content:center;margin-top:6px'},h('button',{class:'btn ghost small',type:'button',onclick:()=>showTitle()},'Title screen')),
     h('p',{class:'tm-foot'},'Prototype build'));
   openOverlay(card,'mode-title');
 }
@@ -9537,6 +9678,19 @@ function drawCharIdle(g,id,x,y,o){
   if(nod){band(hs,ws,ux,br,false);band(-60,hs,ux,br+nod,true);}else band(-60,ws,ux,br,true);
   if(P&&A.fx)A.fx(g,P,br);
   ACT=null;UNARMED=false;SW=HX=HY=0;g.restore();}
+// Pixel sprites from art/sprites/<id>/ (made from the character sheets); hand-drawn LOOKS are the fallback until loaded or if missing.
+const SPRITES={},SPRITE_IDS=['kairos','lucan','cass','dess','ines','bram','noemi','theo'];
+const SPRITE_ANIMS={idle:4,walk:6,attack:4,front:1,back:1},SPR_FW=64,SPR_FH=68,SPR_H=30;
+for(const id of SPRITE_IDS){const s=SPRITES[id]={};for(const a in SPRITE_ANIMS){const im=new Image();im.onload=()=>{s[a]=im;};im.src='art/sprites/'+id+'/'+a+'.png';}}
+function drawSprite(g,id,o,mv,t){
+  const s=SPRITES[id];if(!s||!s.idle||!s.walk||!s.attack)return false;
+  let a='idle',f=Math.floor(t*4)%4;
+  if(CHDIR==='front'&&s.front){a='front';f=0;}else if(CHDIR==='back'&&s.back){a='back';f=0;}
+  else if(o.lunge){a='attack';f=Math.min(3,Math.floor(o.lunge*4));}
+  else if(mv){a='walk';f=Math.floor(t*10)%6;}
+  const k=SPR_H/64;g.drawImage(s[a],f*SPR_FW,0,SPR_FW,SPR_FH,-SPR_FW*k/2,10-(SPR_FH-2)*k,SPR_FW*k,SPR_FH*k);
+  return true;
+}
 function drawChar(g,id,x,y,o){
   const face=o.face||1,mv=!!o.moving,t=o.t??T;
   const step=mv?Math.sin(t*16):0,bob=mv?Math.abs(Math.sin(t*16))*1.2:Math.sin(t*2.5)*0.4;
@@ -9554,8 +9708,8 @@ function drawChar(g,id,x,y,o){
   g.scale(face,1);
   if(o.lunge){g.scale(1+o.lunge*0.08,1-o.lunge*0.08);}
   UNARMED=!!o.unarmed;CHDIR=o.dir||'side';
-  (LOOKS[id]||LOOKS.kairos)(g,step);
-  if(LOOKS_X[id])LOOKS_X[id](g,step);
+  if(!drawSprite(g,id,o,mv,t)){(LOOKS[id]||LOOKS.kairos)(g,step);
+  if(LOOKS_X[id])LOOKS_X[id](g,step);}
   UNARMED=false;CHDIR='side';
   if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}
   g.restore();
@@ -9580,6 +9734,7 @@ function drawPlayer(){
     if(R>=6&&rand()<(R>=10?0.35:0.18))part(p.x+rr(-10,10),p.y+rr(-2,8),rr(-8,8),-rr(25,55),0.6,col,1.6);}}
   if(team.tailwind>0&&rand()<0.3)part(p.x+rr(-8,8),p.y+rr(-4,8),-p.fx*60,-p.fy*60,0.3,C.air,1.6);
   const blink=p.iframe>0&&p.dodgeT<=0&&!p.dash&&!team.shield&&Math.floor(T*22)%2===0;
+  if(cloakMode()){drawCloakOrbs(c);drawCloak(c,p.x,p.y,p.face||1,T,{moving:p.moving&&p.dodgeT<=0});}else
   drawCharOutlined(c,p.id,p.x,p.y,{dir:Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side',unarmed:!!(room&&room.m&&room.m.M&&room.m.M.type==='walk'),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
     hurt:p.flash>0?clamp(p.flash/0.15,0,1):0,roll:p.dodgeT>0?1-p.dodgeT/0.17:0,pop:clamp(1-(T-(p.swapAt??-9))/0.22,0,1)});
 }
@@ -10797,7 +10952,7 @@ function bar(x,y,w,hh,k,col,label,val){
 const STATUS_MAX=4;
 function drawHUD(){
   const p=player,x=safe.l+14,y=safe.t+12,w=clamp(sw*0.2,130,190),kit=KITS[p.id];
-  bar(x,y,w,13,p.hp/p.maxHp,C.hp,nameOf(p.id).toUpperCase(),Math.ceil(p.hp)+'/'+p.maxHp);
+  bar(x,y,w,13,p.hp/p.maxHp,C.hp,cloakMode()?'BLACK CLOAK':nameOf(p.id).toUpperCase(),Math.ceil(p.hp)+'/'+p.maxHp);
   if(team.shield){const s=team.shield;ctx.fillStyle=s.carry?C.gold:C.earth;ctx.fillRect(x+4,y+13,(w-8)*clamp(s.hp/p.maxHp,0,1),2.5);}
   const full=team.pn>=team.maxPn;
   bar(x,y+20,w,10,team.pn/team.maxPn,full?(Math.floor(T*4)%2?C.gold:'#FFF3C4'):C.gold,full?'ULT READY':'PNEUMA',String(Math.floor(team.pn)));
@@ -10857,6 +11012,7 @@ function drawHUD(){
     ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(sw/2-tw/2,ty-13,tw,26);ctx.fillStyle=C.paper;ctx.fillText(tip,sw/2,ty,sw-56);}
 }
 function drawPortraits(){
+  if(cloakMode())return;
   for(let i=0;i<team.members.length;i++){
     const m=team.members[i],p=ports[i],act=i===team.ai;
     ctx.fillStyle=act?'rgba(0,0,0,0.7)':'rgba(0,0,0,0.5)';circ(ctx,p.x,p.y,p.r);ctx.fill();
@@ -10992,7 +11148,7 @@ overlay.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;con
 // ═══════════════════════════════════════════ boot
 {const pr=loadPrefs();if(!pr.firstPlayAt)savePrefs({firstPlayAt:Date.now()});}requestPersistentStorage();snapshotSave(false);ch1MigrateSave(false);
 resize();
-goHome();
+if(SF_DEV&&!/[?&]title/.test(location.search))goHome();else showTitle();
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 })();
 </script>

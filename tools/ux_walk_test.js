@@ -61,7 +61,7 @@ await backBtn();ok(await titleShown(),'Builds → Back returns to the title');
 await tap(btn('Guide'));let gt=0;for(const t of ['Controls','Combat','Team','Characters','Vices','Runs','Builds','Start here']){if(await tap(btn(t,'#overlay .gtab, #overlay nav button, #overlay button')).then(()=>1))gt++;}
 ok(errs.length===errs0,'Guide: '+gt+' tabs opened, no errors');await backBtn();ok(await titleShown(),'Guide → Back returns to the title');
 // 3. Meridian menu → Journal tabs ×2 → Back → Renown claim → Back
-await tap(btn('Meridian'));await tap(btn('Journal'));for(let r=0;r<2;r++)for(const t of ['Stories','Records','Map','Quests'])await tap(btn(t,'#overlay .mx-tabs button, #overlay button'));
+await tap(p.locator('.tm-item:visible',{has:p.locator('.tm-l',{hasText:/^Meridian$/})}).first());await tap(btn('Journal'));for(let r=0;r<2;r++)for(const t of ['Stories','Records','Map','Quests'])await tap(btn(t,'#overlay .mx-tabs button, #overlay button'));
 ok(errs.length===errs0,'Journal: tabs switched back and forth, no errors');await backBtn();ok(/World map/.test(await E(()=>document.getElementById('overlay').textContent)),'Journal → Back returns to the Meridian menu');
 await tap(btn('Renown'));const d0=await E(()=>__sf.save().dust);const claim=p.locator('#overlay .mx-rank.ready button').first();
 if(await claim.count()){await tap(claim);const d1=await E(()=>__sf.save().dust);const fb=await E(()=>document.getElementById('overlay').textContent);
@@ -87,7 +87,7 @@ ok(await E(()=>__sf.st())==='play'&&await E(()=>document.getElementById('overlay
 // 6. repeated menu round-trips from the title: no listeners or nodes pile up
 const cdp=await ctx.newCDPSession(p);await p.goto(url);await p.waitForTimeout(500);await cdp.send('Performance.enable');
 const met=async()=>{await cdp.send('HeapProfiler.collectGarbage').catch(()=>{});const m=(await cdp.send('Performance.getMetrics')).metrics;const g=k=>(m.find(x=>x.name===k)||{}).value;return [g('JSEventListeners'),g('Nodes')];};
-const m0=await met();for(let i=0;i<6;i++){for(const t of ['Builds','Guide','Meridian','Battle']){await tap(btn(t));await backBtn();}}const m1=await met();
+const m0=await met();for(let i=0;i<6;i++){for(const t of ['Builds','Guide','Meridian','Battle']){await tap(p.locator('.tm-item:visible',{has:p.locator('.tm-l',{hasText:new RegExp('^'+t+'$')})}).first());await backBtn();}}const m1=await met();
 ok(m1[0]-m0[0]<30&&m1[1]-m0[1]<400,'24 menu round-trips: listeners '+m0[0]+' → '+m1[0]+', DOM nodes '+m0[1]+' → '+m1[1]);
 ok(await titleShown(),'…and the title menu is still there and working');
 }catch(e){log.push('CRASH '+String(e.stack).split(String.fromCharCode(10)).slice(0,3).join(' '));}
