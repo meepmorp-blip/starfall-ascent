@@ -8736,8 +8736,9 @@ function tick(rdt){
 function figLegs(g,step,pants,boots,w){w=w||1;
   g.fillStyle=pants;g.fillRect(-4.4*w,3+step,3.6*w,7);g.fillRect(1*w,3-step,3.6*w,7);
   g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(-4.4*w,3+step,1.2*w,7);g.fillRect(1*w,3-step,1.2*w,7);
-  g.fillStyle=boots;g.fillRect(-4.9*w,9.2+step,4.6*w,2.6);g.fillRect(0.6*w,9.2-step,4.6*w,2.6);
-  g.fillStyle='rgba(255,255,255,0.18)';g.fillRect(-4.6*w,9.3+step,3.2*w,0.7);g.fillRect(0.9*w,9.3-step,3.2*w,0.7);
+  g.fillStyle=boots;g.fillRect(-5*w,7.6+step,4.8*w,4.2);g.fillRect(0.5*w,7.6-step,4.8*w,4.2);g.fillRect(-5.6*w,10+step,5.4*w,1.8);g.fillRect(0.4*w,10-step,5.4*w,1.8);
+  g.fillStyle='rgba(255,255,255,0.2)';g.fillRect(-5*w,7.6+step,4.8*w,0.8);g.fillRect(0.5*w,7.6-step,4.8*w,0.8);g.fillStyle='rgba(0,0,0,0.3)';g.fillRect(-5*w,9.2+step,4.8*w,0.9);g.fillRect(0.5*w,9.2-step,4.8*w,0.9);
+  g.fillStyle='#BCB6A8';g.fillRect(-3.2*w,9.1+step,1.1,1.1);g.fillRect(2.4*w,9.1-step,1.1,1.1);
   g.fillStyle='rgba(0,0,0,0.45)';g.fillRect(-4.9*w,11.2+step,4.6*w,0.7);g.fillRect(0.6*w,11.2-step,4.6*w,0.7);}
 // a soft curved lock of hair: base at (x,y), pointing along angle a, rounded instead of a spike
 function hLock(g,x,y,a,l,w){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-w,0.6);g.quadraticCurveTo(-w*0.9,-l*0.75,w*0.5+SW*0.15,-l);g.quadraticCurveTo(w*0.2,-l*0.5,w,0.6);g.closePath();g.fill();g.restore();}
@@ -8756,18 +8757,18 @@ function femHead(g,skin,sh,r){r=r||6.2;
   g.fillStyle=skin;g.fillRect(-1.8,-8,3.6,2.6);g.fillStyle=sh;g.fillRect(-1.8,-8,3.6,1);
   g.fillStyle=skin;circ(g,0,-13,r);g.fill();femJaw(g,-13,r,sh);
   g.fillStyle=skin;circ(g,-r*0.72,-12.4,1.5);g.fill();g.fillStyle=sh;circ(g,-r*0.72,-12.2,0.7);g.fill();}
-function femEye(g,x){x=x||2.7;const x2=x-3.4;
+function femEye(g,x){x=x||2.7;const x2=x-4.4;
   g.fillStyle='rgba(225,120,110,0.38)';g.fillRect(x+0.2,-10.4,1.8,1);g.fillRect(x2-0.6,-10.4,1.6,1);
-  g.fillStyle='#14101A';g.fillRect(x,-12.8,1.5,2);g.fillRect(x2,-12.8,1.3,2);
-  g.fillStyle='#FFFFFF';g.fillRect(x+0.7,-12.8,0.6,0.6);g.fillRect(x2+0.6,-12.8,0.5,0.5);
-  g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(x-0.2,-14.1,1.9,0.6);g.fillRect(x2-0.3,-14.1,1.7,0.6);
-  femMouth(g,x2+1.6,-9.5);}
-function figEye(g,x){x=x||2.7;const x2=x-3.4;
+  g.fillStyle='#14101A';g.fillRect(x,-13,1.4,2.4);g.fillRect(x2,-13,1.4,2.4);if(EYEC){g.fillStyle=EYEC;g.fillRect(x,-11.7,1.4,1.1);g.fillRect(x2,-11.7,1.4,1.1);}
+  g.fillStyle='#FFFFFF';g.fillRect(x+0.7,-12.8,0.7,0.7);g.fillRect(x2+0.6,-12.8,0.6,0.6);g.fillStyle='rgba(255,255,255,0.6)';g.fillRect(x+0.2,-11.2,0.4,0.4);
+  g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(x-0.2,-14.1,1.8,0.6);g.fillRect(x2-0.2,-14.1,1.8,0.6);
+  femMouth(g,x2+2.2,-9.3);}
+function figEye(g,x){x=x||2.7;const x2=x-4.4;
   g.fillStyle='rgba(225,120,110,0.38)';g.fillRect(x+0.2,-10.4,1.8,1);g.fillRect(x2-0.6,-10.4,1.6,1);
-  g.fillStyle='#14101A';g.fillRect(x,-12.8,1.5,2);g.fillRect(x2,-12.8,1.3,2);
-  g.fillStyle='#FFFFFF';g.fillRect(x+0.7,-12.8,0.6,0.6);g.fillRect(x2+0.6,-12.8,0.5,0.5);
-  g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(x-0.2,-14.1,1.9,0.6);g.fillRect(x2-0.3,-14.1,1.7,0.6);
-  g.fillStyle='rgba(190,100,100,0.8)';g.fillRect(x2+1.6,-9.2,1.1,0.45);}
+  g.fillStyle='#14101A';g.fillRect(x,-13,1.4,2.4);g.fillRect(x2,-13,1.4,2.4);if(EYEC){g.fillStyle=EYEC;g.fillRect(x,-11.7,1.4,1.1);g.fillRect(x2,-11.7,1.4,1.1);}
+  g.fillStyle='#FFFFFF';g.fillRect(x+0.7,-12.8,0.7,0.7);g.fillRect(x2+0.6,-12.8,0.6,0.6);g.fillStyle='rgba(255,255,255,0.6)';g.fillRect(x+0.2,-11.2,0.4,0.4);
+  g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(x-0.2,-14.1,1.8,0.6);g.fillRect(x2-0.2,-14.1,1.8,0.6);
+  g.fillStyle='rgba(190,100,100,0.8)';g.fillRect(x2+2.2,-9.2,1.1,0.45);}
 // ═══ Kairos: errand runner in navy and violet, a starry violet scarf, a small clock medallion on his belt.
 // Palette (kept identical across all four views)
 const KP={hair:'#1A1A30',hairHi:'#3A3A6E',skin:'#B07A52',skinSh:'#8A5A38',coat:'#2A2440',coatHi:'#3E3460',violet:'#4E3E86',violetHi:'#6A58A8',
@@ -8934,7 +8935,7 @@ function naomiFront(g,step){
   // head straight on
   g.fillStyle=NP.skin;g.fillRect(-1.8,-8,3.6,2.6);circ(g,0,-13,6.2);g.fill();femJaw(g,-13,6.2,NP.skinSh);
   nHair(g,'front');nBow(g,5.4,-16.6);
-  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.4,1.4,1.9);g.fillStyle='rgba(40,70,55,0.75)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(20,16,26,0.7)';g.fillRect(ex-0.2,-13.6,1.8,0.5);}
+  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.4,1.4,1);}g.fillStyle='rgba(40,70,55,0.75)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(20,16,26,0.7)';g.fillRect(ex-0.2,-13.6,1.8,0.5);}
   g.fillStyle='rgba(225,120,110,0.4)';g.fillRect(-4.6,-10.2,1.6,0.9);g.fillRect(3.2,-10.2,1.6,0.9);
   femMouth(g,-0.55,-9.3);}
 function naomiBack(g,step){
@@ -9027,7 +9028,7 @@ function theoFront(g,step){
   g.fillStyle=TP.coat;for(const sx of [-1,1]){g.beginPath();g.moveTo(sx*1.6,-8.4);g.lineTo(sx*5.4,-8.6);g.lineTo(sx*3.2,-4.8);g.closePath();g.fill();}
   g.fillStyle=TP.skin;g.fillRect(-1.8,-8,3.6,2.6);circ(g,0,-13,6.2);g.fill();g.fillStyle='rgba(0,0,0,0.12)';g.beginPath();g.arc(0,-13,6.2,Math.PI*0.15,Math.PI*0.85);g.closePath();g.fill();
   tHair(g,'front');tGoggles(g,'front');
-  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.4,1.4,1.9);g.fillStyle='rgba(60,80,140,0.75)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(120,80,110,0.3)';g.fillRect(ex-0.2,-10.2,1.8,0.5);}
+  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.4,1.4,1);}g.fillStyle='rgba(60,80,140,0.75)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(120,80,110,0.3)';g.fillRect(ex-0.2,-10.2,1.8,0.5);}
   tFreckles(g,[-4.8,3.4]);g.fillStyle='rgba(190,100,100,0.8)';g.fillRect(-0.55,-9.2,1.1,0.45);g.fillRect(0.8,-9.8,0.6,0.5);}
 function theoBack(g,step){
   tLegs(g,step);
@@ -9119,7 +9120,7 @@ function lucasFront(g,step){
   g.fillStyle='#24160C';circ(g,0,-7,1);g.fill();g.fillStyle=LP.blue;circ(g,0,-7,0.7);g.fill();
   g.fillStyle=LP.skin;g.fillRect(-1.8,-8.6,3.6,1.2);circ(g,0,-13,6.2);g.fill();g.fillStyle='rgba(0,0,0,0.12)';g.beginPath();g.arc(0,-13,6.2,Math.PI*0.15,Math.PI*0.85);g.closePath();g.fill();
   lHair(g,'front');
-  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.4,1.4,1.9);g.fillStyle='rgba(110,150,200,0.85)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(20,16,26,0.7)';g.fillRect(ex-0.2,-13.6,1.8,0.5);}
+  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.4,1.4,1);}g.fillStyle='rgba(110,150,200,0.85)';g.fillRect(ex,-11.1,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);g.fillStyle='rgba(20,16,26,0.7)';g.fillRect(ex-0.2,-13.6,1.8,0.5);}
   g.fillStyle='rgba(190,100,100,0.8)';g.fillRect(-0.55,-9.2,1.1,0.45);}
 function lucasBack(g,step){
   lLegs(g,step);
@@ -9257,7 +9258,7 @@ function dHair(g,mode){g.fillStyle=DP.hair;
   g.fillStyle=DP.hair;g.beginPath();g.moveTo(0.4,-20.6);g.quadraticCurveTo(1+SW*0.3,-24.2,3.4+SW*0.6,-23.6);g.quadraticCurveTo(1.6+SW*0.3,-23,1.8,-20.6);g.closePath();g.fill();}
 function dBow(g,x,y){g.fillStyle='#24160C';g.fillRect(x-2.2,y-1.2,4.4,2.4);g.fillStyle=DP.pink;g.fillRect(x-1.9,y-0.9,1.5,1.8);g.fillRect(x+0.4,y-0.9,1.5,1.8);g.fillStyle=DP.pinkHi;g.fillRect(x-0.4,y-0.6,0.8,1.2);}
 function dSleeve(g,x,y){g.fillStyle=DP.coat;g.fillRect(x,y,2.9,5);g.fillStyle=DP.coatSh;g.fillRect(x,y,0.7,5);g.fillStyle=DP.pink;g.fillRect(x-0.2,y+4.2,3.3,1.1);g.fillStyle=DP.skin;g.fillRect(x+0.3,y+5.3,2.4,2.2);}
-function dGlassSide(g,frameOnly){const gy=-12.2-(ACT?ACT.gl:0);g.strokeStyle=DP.frame;g.lineWidth=0.55;circ(g,3.5,gy,1.9);g.stroke();if(!frameOnly){g.fillStyle=DP.lens;circ(g,3.5,gy,1.6);g.fill();}g.fillStyle=DP.frame;g.fillRect(-1,gy-0.4,2.6,0.4);}
+function dGlassSide(g,frameOnly){const gy=-12.2-(ACT?ACT.gl:0);g.strokeStyle=DP.frame;g.lineWidth=0.55;for(const lx of [3.5,-0.9]){circ(g,lx,gy,1.85);g.stroke();if(!frameOnly){g.fillStyle=DP.lens;circ(g,lx,gy,1.55);g.fill();}}g.fillStyle=DP.frame;g.fillRect(0.9,gy-0.4,0.8,0.4);g.fillRect(-5.4,gy-0.6,2.7,0.4);}
 function dessSide(g,step){
   // low tail of the coat behind
   g.fillStyle=DP.coatSh;g.beginPath();g.moveTo(-6.6,0);g.lineTo(-9+SW*0.4,8.8);g.lineTo(-6,8.4);g.closePath();g.fill();
@@ -9303,7 +9304,7 @@ function dessFront(g,step){
   // head straight on
   g.fillStyle=DP.skin;g.fillRect(-1.8,-8.4,3.6,1.2);circ(g,0,-13,6.2);g.fill();femJaw(g,-13,6.2,DP.skinSh);
   dHair(g,'front');dBow(g,5.6,-16.4);
-  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.4,1.4,1.8);g.fillStyle='rgba(60,100,80,0.8)';g.fillRect(ex,-11.2,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);
+  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.4,1.4,1);}g.fillStyle='rgba(60,100,80,0.8)';g.fillRect(ex,-11.2,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.4,0.6,0.6);
     g.strokeStyle=DP.frame;g.lineWidth=0.5;circ(g,ex+0.7,-11.6,1.85);g.stroke();g.fillStyle=DP.lens;circ(g,ex+0.7,-11.6,1.6);g.fill();}
   g.fillStyle=DP.frame;g.fillRect(-0.6,-11.9,1.2,0.4);
   g.fillStyle='rgba(225,120,120,0.42)';g.fillRect(-4.8,-9.6,1.6,0.8);g.fillRect(3.2,-9.6,1.6,0.8);
@@ -9355,7 +9356,7 @@ function inesFront(g,step){iRifle(g,5.6,2,0.22);iCape(g,false);iLegs(g,step);
   g.fillStyle=IP.skin;g.fillRect(-1.8,-8.4,3.6,1.2);circ(g,0,-13,6.2);g.fill();femJaw(g,-13,6.2,IP.skinSh);
   g.fillStyle=IP.navy;rrect(g,-6.8,-9.6,13.6,4,2);g.fill();g.fillStyle=IP.navySh;g.fillRect(-6.4,-7,12.8,0.8);g.fillStyle=IP.navyHi;g.fillRect(-5,-9.2,8,0.7);
   iHairFront(g);
-  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,1.9);g.fillStyle='rgba(60,70,110,0.85)';g.fillRect(ex,-11.3,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.6,0.6,0.6);g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(ex-0.2,-13.8,1.8,0.5);}
+  for(const ex of [-3.2,1.8]){g.fillStyle='#14101A';g.fillRect(ex,-12.8,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.6,1.4,1);}g.fillStyle='rgba(60,70,110,0.85)';g.fillRect(ex,-11.3,1.4,0.6);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.6,0.6,0.6);g.fillStyle='rgba(20,16,26,0.75)';g.fillRect(ex-0.2,-13.8,1.8,0.5);}
   g.fillStyle='rgba(225,120,110,0.35)';g.fillRect(-4.8,-10.6,1.6,0.8);g.fillRect(3.2,-10.6,1.6,0.8);}
 function inesBack(g,step){iLegs(g,step);
   g.fillStyle=IP.top;rrect(g,-6.6,-7.4,13.2,12.6,3.2);g.fill();
@@ -9391,7 +9392,7 @@ function bramFront(g,step){bBody(g,step,false);
   g.beginPath();g.moveTo(-7,-15.4);g.lineTo(-5,-12.6);g.lineTo(-3,-14.6);g.lineTo(-1,-12.4);g.lineTo(1,-14.6);g.lineTo(3,-12.6);g.lineTo(5,-14.6);g.lineTo(7,-12.8);g.lineTo(7,-16.6);g.lineTo(-7,-16.6);g.closePath();g.fill();
   for(const [x,y,a,l] of [[-4.6,-20.8,-0.6,2],[-0.6,-22,0,2.1],[3.6,-21,0.6,2],[-7.2,-16,-1.4,1.8],[7.2,-16,1.4,1.8]])hLock(g,x,y,a,l,1.6);
   g.fillStyle=BP.hairHi;g.fillRect(-3.6,-20.4,3,0.9);g.fillRect(1.6,-19.6,3,0.8);
-  for(const ex of [-3.4,2]){g.fillStyle='#14101A';g.fillRect(ex,-12.6,1.4,1.8);g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.6,0.6,0.6);g.fillStyle='rgba(60,30,20,0.75)';g.fillRect(ex-0.2,-14,1.8,0.6);}
+  for(const ex of [-3.4,2]){g.fillStyle='#14101A';g.fillRect(ex,-12.8,1.4,2.2);if(EYEC){g.fillStyle=EYEC;g.fillRect(ex,-11.6,1.4,1);}g.fillStyle='#FFFFFF';g.fillRect(ex+0.7,-12.6,0.6,0.6);g.fillStyle='rgba(60,30,20,0.75)';g.fillRect(ex-0.2,-14,1.8,0.6);}
   g.fillStyle='rgba(235,120,110,0.45)';g.fillRect(-5.6,-10.8,2,1.1);g.fillRect(3.6,-10.8,2,1.1);g.fillStyle='rgba(190,100,100,0.85)';g.fillRect(-0.8,-9.3,1.6,0.45);g.fillRect(-1.2,-9.7,0.5,0.5);g.fillRect(0.7,-9.7,0.5,0.5);
   if(!UNARMED)bShield(g,12.6,2.4+step*0.4);}
 function bramBack(g,step){if(!UNARMED)bShield(g,-12.6,2.4-step*0.4);bBody(g,step,true);
@@ -9472,7 +9473,12 @@ const LOOKS={
 // detail pass: shading, trims and the one prop that makes each character readable at a glance
 function torsoShade(g,x0,x1,y0,y1){g.fillStyle='rgba(0,0,0,0.16)';g.fillRect(x0,y0,2.2,y1-y0);g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(x0+2.2,y0,x1-x0-2.2,1);}
 const LOOKS_X={
-  kairos(g,step){},
+  kairos(g,step){if(CHDIR==='up')return;
+    // tattered starry violet cloth hanging from the belt
+    for(const [x0,w] of (CHDIR==='down'?[[-6.4,3.6],[2.8,3.6]]:[[-6.8,4],[3.4,2.4]])){g.fillStyle=KP.violet;g.beginPath();g.moveTo(x0,4.4);g.lineTo(x0+w,4.4);g.lineTo(x0+w+SW*0.2,9.6);g.lineTo(x0+w*0.66,8.4);g.lineTo(x0+w*0.4+SW*0.2,10);g.lineTo(x0+w*0.15,8.6);g.lineTo(x0,9.4);g.closePath();g.fill();
+      g.fillStyle=KP.cream;g.fillRect(x0,4.4,0.6,4.6);g.fillStyle=KP.gold;g.fillRect(x0+w*0.5,6.4,0.6,0.6);}
+    // strap and buckle on the arm
+    g.fillStyle=KP.belt;g.fillRect(CHDIR==='down'?-9.8:6.8,-2,3.2,0.9);},
   ines(g,step){torsoShade(g,-6.6,6.2,-7,4.5);
     // sling strap across the chest
     g.strokeStyle='#14121A';g.lineWidth=1;g.beginPath();g.moveTo(5.2,-6.8);g.lineTo(-6,2);g.stroke();g.fillStyle='#8E8A84';g.fillRect(-1.2,-2.8,1.6,1.4);
@@ -9490,8 +9496,13 @@ const LOOKS_X={
     g.fillStyle='rgba(201,168,130,0.5)';for(let i=0;i<4;i++)g.fillRect(-6+i*1.8,1.6-i*0.2,0.8,0.5);
     if(ACT&&ACT.hand)bActHand(g,ACT.hand);},
   noemi(g,step){},
-  theo(g,step){},
-  lucan(g,step){},
+  theo(g,step){
+    // lab coat stains and a blue patch
+    g.fillStyle='rgba(140,90,50,0.55)';g.fillRect(-4.6,5.6,1.4,1);g.fillRect(-3.8,6.4,0.8,0.8);g.fillRect(3.2,-1.6,1.2,0.8);
+    g.fillStyle=TP.navy;g.fillRect(-6.2,6.8,2.2,2);g.fillStyle=TP.navyHi;g.fillRect(-6.2,6.8,2.2,0.5);g.fillStyle='#E2D6BE';g.fillRect(-5.6,7.6,1,0.4);},
+  lucan(g,step){
+    // gold embroidery on the coat skirt
+    g.fillStyle=LP.gold;for(const [x,y] of (CHDIR==='side'?[[-2,7],[0.4,6.4],[2.8,7.2]]:[[-7,7],[-6,6.2],[6,6.2],[7,7]]))g.fillRect(x,y,0.7,0.7);},
   cass(g,step){if(!UNARMED&&rand()<0.25){g.fillStyle='rgba(255,140,60,0.8)';g.fillRect(10+rr(-1,1),5+step*0.6-rr(0,4),0.9,0.9);}},
   dess(g,step){const a=T*2;g.fillStyle='rgba(155,212,255,0.55)';circ(g,-11+Math.cos(a)*2,-10+Math.sin(a*1.3)*2,1.4);g.fill();},
 };
@@ -9516,7 +9527,20 @@ function drawSummon(a){
   return false;
 }
 
-let UNARMED=false,CHDIR='side',SW=0,HX=0,HY=0,ACT=null; // menu idle inputs: SW sway, HX/HY held-item offset, ACT the current action pose. 0/null in gameplay
+let UNARMED=false,CHDIR='side',SW=0,HX=0,HY=0,ACT=null,EYEC=null;
+// leg stretch: everything above the hip (y<3) lifts LEG_UP, everything below stretches by LEG_K, feet stay on the ground
+const LEG_UP=1.8,LEG_K=1.2,legY=y=>y<3?y-LEG_UP:3-LEG_UP+(y-3)*LEG_K;
+const EYE_COL={kairos:'#5A6AB0',lucan:'#5E9AD6',cass:'#8A5A44',dess:'#4E9A78',ines:'#5A70A8',bram:'#8A5E36',noemi:'#3E8A64',theo:'#4A86C8'};
+// a stand-in context that paints every opaque fill in one dark colour (faint glows and shades are dropped): the outline pass
+const SIL_COL='#140C14';
+function silCtx(g){return new Proxy(g,{get(t,k){if(k==='fillStyle'||k==='strokeStyle')return SIL_COL;const v=t[k];return typeof v==='function'?v.bind(t):v;},
+  set(t,k,v){if(k==='fillStyle'||k==='strokeStyle'){let a=1;if(typeof v==='string'){const m=v.match(/^rgba\([^)]*,\s*([\d.]+)\)/);if(m)a=+m[1];}t[k]=a<0.6?'rgba(0,0,0,0)':SIL_COL;return true;}t[k]=v;return true;}});}
+function paintFig(g,fn,outline){
+  const sg=outline?silCtx(g):null;
+  for(const lower of [0,1]){g.save();g.beginPath();g.rect(-60,lower?legY(3):-90,120,lower?60:90+legY(3));g.clip();
+    if(lower){g.translate(0,3-LEG_UP);g.scale(1,LEG_K);g.translate(0,-3);}else g.translate(0,-LEG_UP);
+    if(sg)for(const [dx,dy] of [[-0.6,0],[0.6,0],[0,-0.6],[0,0.6]]){g.save();g.translate(dx,dy);fn(sg);g.restore();}
+    fn(g);g.restore();}} // menu idle inputs: SW sway, HX/HY held-item offset, ACT the current action pose. 0/null in gameplay
 // ═══ Menu idle animation (Party Setup, Builds). The existing side-view art is drawn in bands: legs planted, torso and head
 // breathing, head tilting during actions. Values are stepped and snapped to canvas pixels so they read as sprite frames.
 // ws: waist seam · amp/per: breath depth and period · ex: eye x · blink: seconds between blinks
@@ -9528,11 +9552,15 @@ const IDLE_CFG={
   theo:{ws:6,amp:0.5,per:3.2,skin:TP.skin,ex:2.8,blink:3.4},
   lucan:{ws:5,amp:0.5,per:4.6,skin:LP.skin,ex:2.7,blink:5.7},
   cass:{ws:5.2,amp:0.5,per:4.8,skin:CSP.skin,ex:2.5,blink:6.4},
-  dess:{ws:4.9,amp:0.5,per:3.8,skin:DP.skin,ex:2.8,blink:3.9,dbl:1,after:(g,x,hh)=>{g.fillStyle=DP.lens;g.fillRect(x-0.1,-12.85,1.7,hh);dGlassSide(g,1);}},
+  dess:{ws:4.9,amp:0.5,per:3.8,skin:DP.skin,ex:2.8,blink:3.9,dbl:1,after:(g,x,hh)=>{g.fillStyle=DP.lens;g.fillRect(x-0.1,-13.05,1.6,hh+0.2);g.fillRect(x-4.5,-13.05,1.6,hh+0.2);dGlassSide(g,1);}},
 };
-function idleLids(g,c,lid){const x=c.ex,x2=x-3.4,hh=lid>=1?2.1:1.1,ly=lid>=1?-11.5:-11.9;
-  g.fillStyle=c.skin;g.fillRect(x-0.1,-12.85,1.7,hh);g.fillRect(x2-0.1,-12.85,1.5,hh);
-  g.fillStyle='rgba(20,16,26,0.85)';g.fillRect(x,ly,1.5,0.45);g.fillRect(x2,ly,1.3,0.45);
+// blink for the front view: both eyes sit either side of the nose
+function idleLidsFront(g,c,lid,id){const xs=id==='bram'?[-3.4,2]:[-3.2,1.8],hh=lid>=1?2.3:1.2,ly=lid>=1?-11.2:-11.7;
+  for(const x of xs){g.fillStyle=c.skin;g.fillRect(x-0.1,-12.9,1.6,hh);g.fillStyle='rgba(20,16,26,0.85)';g.fillRect(x,ly,1.4,0.45);}
+  if(id==='dess'){g.fillStyle=DP.lens;for(const x of xs){circ(g,x+0.7,-11.6,1.6);g.fill();}}}
+function idleLids(g,c,lid){const x=c.ex,x2=x-4.4,hh=lid>=1?2.1:1.1,ly=lid>=1?-11.5:-11.9;
+  g.fillStyle=c.skin;g.fillRect(x-0.1,-13.05,1.6,hh+0.2);g.fillRect(x2-0.1,-13.05,1.6,hh+0.2);
+  g.fillStyle='rgba(20,16,26,0.85)';g.fillRect(x,ly,1.4,0.45);g.fillRect(x2,ly,1.4,0.45);
   if(c.after)c.after(g,x,hh);}
 
 // ═══ Idle actions. Each is authored frame by frame at 12 fps: pose(f) returns that frame's pose
@@ -9732,12 +9760,13 @@ const IDLE_ACT={
 // o: scale, t (seconds), seed (desyncs neighbours), alpha, res (extra canvas scale already applied to g), actF (force an action frame, for tests)
 function drawCharIdle(g,id,x,y,o){
   const c=IDLE_CFG[id],A=IDLE_ACT[id];
-  if(!c||reduceMotion){drawChar(g,id,x,y,{face:1,scale:o.scale,t:0,alpha:o.alpha});return;}
+  if(!c||reduceMotion){drawChar(g,id,x,y,{face:1,scale:o.scale,t:0,alpha:o.alpha,dir:o.dir});return;}
+  const front=o.dir==='down';
   const s=o.scale*(o.res||1),q=v=>Math.round(v*s)/s,sd=o.seed||0,tt=o.t+sd*1.37;
   const br=-q(Math.round((0.5-0.5*Math.cos(tt/c.per*TAU))*c.amp*4)/4);
   SW=Math.round((Math.sin(tt*0.8)+0.35*Math.sin(tt*2.1+sd))/1.35*2)/2;
   let P=null;
-  if(A){let f=o.actF;if(f==null){const L=A.every,tc=tt+sd*4.7+L*0.45,n=Math.floor(tc/L);f=Math.floor((tc-n*L-((n*7+sd*3)%5)*0.9)*12);}
+  if(A&&!front){let f=o.actF;if(f==null){const L=A.every,tc=tt+sd*4.7+L*0.45,n=Math.floor(tc/L);f=Math.floor((tc-n*L-((n*7+sd*3)%5)*0.9)*12);}
     if(f>=0&&f<A.n)P=A.pose(f);}
   ACT=P;
   let st=0,ux=0;
@@ -9750,11 +9779,12 @@ function drawCharIdle(g,id,x,y,o){
   const ws=q(c.ws),hs=q(-7.3),look=LOOKS[id],lx=LOOKS_X[id];
   g.save();g.translate(x,y);g.scale(o.scale,o.scale);g.globalAlpha*=(o.alpha??1);
   g.fillStyle='rgba(0,0,0,0.38)';ell(g,0,10,10.5,3.6);g.fill();
-  UNARMED=!!(A&&A.unarmed);CHDIR='side';
-  const band=(y0,y1,dx,dy,head)=>{g.save();g.beginPath();g.rect(-40,y0,80,y1-y0);g.clip();g.translate(dx,dy);HX=ux-dx;HY=br-dy;
-    look(g,st);if(lx)lx(g,st);if(head&&lid)idleLids(g,c,lid);g.restore();};
+  UNARMED=!front&&!!(A&&A.unarmed);CHDIR=front?'down':'side';
+  EYEC=EYE_COL[id]||null;
+  const band=(y0,y1,dx,dy,head)=>{y0=legY(y0);y1=legY(y1);g.save();g.beginPath();g.rect(-40,y0,80,y1-y0);g.clip();g.translate(dx,dy);HX=ux-dx;HY=br-dy;
+    paintFig(g,gg=>{look(gg,st);if(lx)lx(gg,st);if(head&&lid)(front?idleLidsFront:idleLids)(gg,c,lid,id);},true);g.restore();};
   band(ws,40,0,0,false);
-  if(nod){band(hs,ws,ux,br,false);band(-60,hs,ux,br+nod,true);}else band(-60,ws,ux,br,true);
+  if(nod){band(hs,ws,ux,br,false);band(-60,hs,ux,br+nod,true);}else band(-60,ws,ux,br,true);EYEC=null;
   if(P&&A.fx)A.fx(g,P,br);
   ACT=null;UNARMED=false;SW=HX=HY=0;g.restore();}
 function drawChar(g,id,x,y,o){
@@ -9774,8 +9804,8 @@ function drawChar(g,id,x,y,o){
   g.scale(face,1);
   if(o.lunge){g.scale(1+o.lunge*0.08,1-o.lunge*0.08);}
   UNARMED=!!o.unarmed;CHDIR=o.dir||'side';
-  (LOOKS[id]||LOOKS.kairos)(g,step);
-  if(LOOKS_X[id])LOOKS_X[id](g,step);
+  EYEC=EYE_COL[id]||null;
+  paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,step);if(LOOKS_X[id])LOOKS_X[id](gg,step);},!o.noOutline);EYEC=null;
   UNARMED=false;CHDIR='side';
   if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}
   g.restore();
@@ -10899,7 +10929,7 @@ function drawCharOutlined(c,id,x,y,o){
   const a=c.getTransform().a||1,ox2=36,oy2=58;
   c.fillStyle='rgba(30,20,10,0.35)';ell(c,x,y+10*(o.scale||1),10.5*(o.scale||1),3.6*(o.scale||1));c.fill();
   spCx.setTransform(1,0,0,1,0,0);spCx.clearRect(0,0,72,80);spCx.setTransform(a,0,0,a,ox2,oy2);
-  drawChar(spCx,id,0,0,Object.assign({},o,{noShadow:true,alpha:1}));
+  drawChar(spCx,id,0,0,Object.assign({},o,{noShadow:true,alpha:1,noOutline:true}));
   spOx.globalCompositeOperation='source-over';spOx.clearRect(0,0,72,80);spOx.drawImage(spC,0,0);spOx.globalCompositeOperation='source-in';spOx.fillStyle=o.flash?'#7A1020':'#24160C';spOx.fillRect(0,0,72,80);spOx.globalCompositeOperation='source-over';
   const px=Math.round(x*a)-ox2,py=Math.round(y*a)-oy2;
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha*=(o.alpha??1);
