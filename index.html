@@ -8741,6 +8741,17 @@ function figLegs(g,step,pants,boots,w){w=w||1;
   g.fillStyle='#BCB6A8';g.fillRect(-3.2*w,9.1+step,1.1,1.1);g.fillRect(2.4*w,9.1-step,1.1,1.1);
   g.fillStyle='rgba(0,0,0,0.45)';g.fillRect(-4.9*w,11.2+step,4.6*w,0.7);g.fillRect(0.6*w,11.2-step,4.6*w,0.7);}
 // a soft curved lock of hair: base at (x,y), pointing along angle a, rounded instead of a spike
+function exprFace(g,id){if(CHDIR==='up')return;const c=IDLE_CFG[id];if(!c)return;
+  const xs=CHDIR==='down'?(id==='bram'?[-3.4,2]:[-3.2,1.8]):[c.ex-4.4,c.ex],mx=CHDIR==='down'?-0.55:c.ex-2.2,covered=id==='kairos'||id==='ines';
+  if(CHDIR==='down'&&!covered&&!EXPR){g.fillStyle='rgba(230,120,110,0.32)';g.fillRect(xs[0]-1.4,-10.4,1.6,0.8);g.fillRect(xs[1]+1.2,-10.4,1.6,0.8);}
+  if(!EXPR)return;
+  if(EXPR==='hurt'||EXPR==='win'){for(const x of xs){g.fillStyle=c.skin;g.fillRect(x-0.2,-13.2,1.8,2.7);g.fillStyle='#14101A';
+      if(EXPR==='hurt'){g.fillRect(x,-12.4,1.4,0.5);g.fillRect(x+0.3,-11.6,1.1,0.5);}else{g.fillRect(x,-11.8,0.5,0.5);g.fillRect(x+0.45,-12.3,0.5,0.5);g.fillRect(x+0.9,-11.8,0.5,0.5);}}
+    if(!covered){g.fillStyle='#5A2028';if(EXPR==='hurt')g.fillRect(mx,-9.6,1.2,0.9);else{g.fillRect(mx-0.3,-9.3,1.8,0.5);g.fillRect(mx-0.6,-9.7,0.4,0.4);g.fillRect(mx+1.4,-9.7,0.4,0.4);}}
+    if(EXPR==='hurt'){g.fillStyle='#9BD4FF';g.fillRect(xs[1]+2.6,-15.4,0.8,1.2);}
+    else{g.fillStyle='rgba(235,110,110,0.5)';g.fillRect(xs[0]-1,-10.6,1.6,0.8);g.fillRect(xs[1]+0.8,-10.6,1.6,0.8);}}
+  else if(EXPR==='ult'){g.fillStyle='#14101A';for(const x of xs){g.fillRect(x-0.3,-14.4,2,0.6);}g.fillRect(xs[0]+1.4,-14,0.5,0.5);g.fillRect(xs[1]-0.4,-14,0.5,0.5);
+    g.fillStyle='#FFF6D8';for(const x of xs){g.fillRect(x+0.4,-12.6,0.8,0.8);}g.fillStyle='rgba(255,220,120,0.5)';for(const x of xs){g.fillRect(x-0.3,-11.4,2,0.6);}}}
 function hLock(g,x,y,a,l,w){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-w,0.6);g.quadraticCurveTo(-w*0.9,-l*0.75,w*0.5+SW*0.15,-l);g.quadraticCurveTo(w*0.2,-l*0.5,w,0.6);g.closePath();g.fill();g.restore();}
 // the far arm in side view, drawn before the body so only the sleeve edge and the hand show behind it
 function backArm(g,step,sl,cuff,hand){const s=-step*0.5;g.fillStyle=sl;rrect(g,-9.8,-6.6,3.6,7.6+s,1.4);g.fill();g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(-9.8,-6,3.6,7+s);
@@ -9480,6 +9491,8 @@ const LOOKS_X={
     // strap and buckle on the arm
     g.fillStyle=KP.belt;g.fillRect(CHDIR==='down'?-9.8:6.8,-2,3.2,0.9);},
   ines(g,step){torsoShade(g,-6.6,6.2,-7,4.5);
+    // thigh pouches
+    for(const x of [-6,4.2]){g.fillStyle='#24160C';g.fillRect(x-0.3,3.4,2.6,3);g.fillStyle='#3A322C';g.fillRect(x,3.6,2,2.6);g.fillStyle='#4A4038';g.fillRect(x,3.6,2,0.8);}
     // sling strap across the chest
     g.strokeStyle='#14121A';g.lineWidth=1;g.beginPath();g.moveTo(5.2,-6.8);g.lineTo(-6,2);g.stroke();g.fillStyle='#8E8A84';g.fillRect(-1.2,-2.8,1.6,1.4);
     // armband with a sigil on the near arm
@@ -9487,6 +9500,8 @@ const LOOKS_X={
     // Garrison pin on the scarf, in her character colour
     g.fillStyle='#E0A040';g.fillRect(3.4,-9,1.4,1.4);},
   bram(g,step){torsoShade(g,-10.6,10.6,-7.5,7.5);
+    // buckled straps on the arms
+    for(const x of (CHDIR==='side'?[-13.4]:[-14,9.4])){g.fillStyle='#2A1C14';g.fillRect(x,-4.6,4.6,1);g.fillStyle=BP.steel;g.fillRect(x+1.8,-4.6,1,1);}
     // cross strap with buckles
     g.strokeStyle='#2A1C14';g.lineWidth=1.7;g.beginPath();g.moveTo(-8.4,-7);g.lineTo(6.4,3.2);g.stroke();g.strokeStyle='#6B4A2E';g.lineWidth=0.6;g.beginPath();g.moveTo(-8.4,-7.4);g.lineTo(6.4,2.8);g.stroke();
     g.fillStyle='#B8B4AC';g.fillRect(-3.4,-4,2.2,1.8);g.fillRect(2.6,0.2,2,1.6);g.fillStyle='#2A1C14';g.fillRect(-2.8,-3.5,1,0.8);
@@ -9495,7 +9510,12 @@ const LOOKS_X={
     // stitching on the coat
     g.fillStyle='rgba(201,168,130,0.5)';for(let i=0;i<4;i++)g.fillRect(-6+i*1.8,1.6-i*0.2,0.8,0.5);
     if(ACT&&ACT.hand)bActHand(g,ACT.hand);},
-  noemi(g,step){},
+  noemi(g,step){
+    // hood folded at the back of the capelet
+    if(CHDIR==='side'){g.fillStyle=NP.greenSh;circ(g,-6.4,-7.4,2.8);g.fill();g.fillStyle=NP.green;circ(g,-6,-7.8,2.2);g.fill();}
+    else if(CHDIR==='up'){g.fillStyle=NP.green;rrect(g,-4.6,-9,9.2,4.4,2);g.fill();g.fillStyle=NP.greenSh;g.fillRect(-4.2,-5.4,8.4,0.8);g.fillStyle=NP.trim;g.fillRect(-0.4,-8.6,0.8,0.8);}
+    // embroidery on the skirt hem
+    g.fillStyle=NP.green;for(const x of (CHDIR==='side'?[-3.4,0.6,4]:[-4.6,-1.2,2.2,5.4])){g.fillRect(x,7.4,0.7,0.7);g.fillRect(x-0.6,8,0.7,0.7);g.fillRect(x+0.6,8,0.7,0.7);}},
   theo(g,step){
     // lab coat stains and a blue patch
     g.fillStyle='rgba(140,90,50,0.55)';g.fillRect(-4.6,5.6,1.4,1);g.fillRect(-3.8,6.4,0.8,0.8);g.fillRect(3.2,-1.6,1.2,0.8);
@@ -9503,7 +9523,8 @@ const LOOKS_X={
   lucan(g,step){
     // gold embroidery on the coat skirt
     g.fillStyle=LP.gold;for(const [x,y] of (CHDIR==='side'?[[-2,7],[0.4,6.4],[2.8,7.2]]:[[-7,7],[-6,6.2],[6,6.2],[7,7]]))g.fillRect(x,y,0.7,0.7);},
-  cass(g,step){if(!UNARMED&&rand()<0.25){g.fillStyle='rgba(255,140,60,0.8)';g.fillRect(10+rr(-1,1),5+step*0.6-rr(0,4),0.9,0.9);}},
+  cass(g,step){if(CHDIR!=='side'){g.fillStyle=CSP.red;g.fillRect(-7.4,-13,0.9,12+SW*0.3);g.fillRect(6.5,-13,0.9,12+SW*0.3);}
+    if(!UNARMED&&rand()<0.25){g.fillStyle='rgba(255,140,60,0.8)';g.fillRect(10+rr(-1,1),5+step*0.6-rr(0,4),0.9,0.9);}},
   dess(g,step){const a=T*2;g.fillStyle='rgba(155,212,255,0.55)';circ(g,-11+Math.cos(a)*2,-10+Math.sin(a*1.3)*2,1.4);g.fill();},
 };
 // ═══ summons
@@ -9535,12 +9556,29 @@ const EYE_COL={kairos:'#5A6AB0',lucan:'#5E9AD6',cass:'#8A5A44',dess:'#4E9A78',in
 const SIL_COL='#140C14';
 function silCtx(g){return new Proxy(g,{get(t,k){if(k==='fillStyle'||k==='strokeStyle')return SIL_COL;const v=t[k];return typeof v==='function'?v.bind(t):v;},
   set(t,k,v){if(k==='fillStyle'||k==='strokeStyle'){let a=1;if(typeof v==='string'){const m=v.match(/^rgba\([^)]*,\s*([\d.]+)\)/);if(m)a=+m[1];}t[k]=a<0.6?'rgba(0,0,0,0)':SIL_COL;return true;}t[k]=v;return true;}});}
+let SHC=null,EXPR=null;
+const SH_DIR={side:1,down:1,up:-1};
+const LEG_BANDS=[[0,-90,90+3-LEG_UP],[1,3-LEG_UP,60]];
+function legBand(g,lower){g.beginPath();g.rect(-60,lower?legY(3)-0.3:-90,120,lower?60.3:90+legY(3));g.clip();
+  if(lower){g.translate(0,3-LEG_UP);g.scale(1,LEG_K);g.translate(0,-3);}else g.translate(0,-LEG_UP);}
+// soft light from the upper front, shadow toward the back and feet; painted through one silhouette mask so overlapping parts never stack
+function shadeFig(g,fn){const cv=g.canvas;if(!cv||!g.getTransform)return;
+  if(!SHC)SHC=document.createElement('canvas');if(SHC.width<cv.width||SHC.height<cv.height){SHC.width=Math.max(SHC.width,cv.width);SHC.height=Math.max(SHC.height,cv.height);}
+  const m=g.getTransform(),pts=[[-22,-40],[22,-40],[-22,20],[22,20]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);
+  const bx=Math.max(0,Math.floor(Math.min(...pts.map(p=>p[0])))),by=Math.max(0,Math.floor(Math.min(...pts.map(p=>p[1])))),
+    bw=Math.min(cv.width,Math.ceil(Math.max(...pts.map(p=>p[0]))))-bx,bh=Math.min(cv.height,Math.ceil(Math.max(...pts.map(p=>p[1]))))-by;
+  if(bw<=0||bh<=0)return;
+  const sc=SHC.getContext('2d');sc.setTransform(1,0,0,1,0,0);sc.globalCompositeOperation='source-over';sc.globalAlpha=1;sc.clearRect(bx,by,bw,bh);
+  const sg=silCtx(sc);for(const lower of [0,1]){sc.save();sc.setTransform(m);legBand(sc,lower);fn(sg);sc.restore();}
+  sc.setTransform(m);sc.globalCompositeOperation='source-in';
+  const gr=sc.createLinearGradient(7,-22,-9,14);gr.addColorStop(0,'rgba(255,244,220,0.16)');gr.addColorStop(0.38,'rgba(255,244,220,0)');gr.addColorStop(0.62,'rgba(20,10,40,0)');gr.addColorStop(1,'rgba(20,10,40,0.30)');
+  sc.fillStyle=gr;sc.fillRect(-22,-40,44,60);sc.globalCompositeOperation='source-over';
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(SHC,bx,by,bw,bh,bx,by,bw,bh);g.restore();}
 function paintFig(g,fn,outline){
   const sg=outline?silCtx(g):null;
-  for(const lower of [0,1]){g.save();g.beginPath();g.rect(-60,lower?legY(3):-90,120,lower?60:90+legY(3));g.clip();
-    if(lower){g.translate(0,3-LEG_UP);g.scale(1,LEG_K);g.translate(0,-3);}else g.translate(0,-LEG_UP);
-    if(sg)for(const [dx,dy] of [[-0.6,0],[0.6,0],[0,-0.6],[0,0.6]]){g.save();g.translate(dx,dy);fn(sg);g.restore();}
-    fn(g);g.restore();}} // menu idle inputs: SW sway, HX/HY held-item offset, ACT the current action pose. 0/null in gameplay
+  if(sg)for(const lower of [0,1]){g.save();legBand(g,lower);for(const [dx,dy] of [[-0.6,0],[0.6,0],[0,-0.6],[0,0.6]]){g.save();g.translate(dx,dy);fn(sg);g.restore();}g.restore();}
+  for(const lower of [0,1]){g.save();legBand(g,lower);fn(g);g.restore();}
+  shadeFig(g,fn);} // menu idle inputs: SW sway, HX/HY held-item offset, ACT the current action pose. 0/null in gameplay
 // ═══ Menu idle animation (Party Setup, Builds). The existing side-view art is drawn in bands: legs planted, torso and head
 // breathing, head tilting during actions. Values are stepped and snapped to canvas pixels so they read as sprite frames.
 // ws: waist seam · amp/per: breath depth and period · ex: eye x · blink: seconds between blinks
@@ -9782,30 +9820,34 @@ function drawCharIdle(g,id,x,y,o){
   UNARMED=!front&&!!(A&&A.unarmed);CHDIR=front?'down':'side';
   EYEC=EYE_COL[id]||null;
   const band=(y0,y1,dx,dy,head)=>{y0=legY(y0);y1=legY(y1);g.save();g.beginPath();g.rect(-40,y0,80,y1-y0);g.clip();g.translate(dx,dy);HX=ux-dx;HY=br-dy;
-    paintFig(g,gg=>{look(gg,st);if(lx)lx(gg,st);if(head&&lid)(front?idleLidsFront:idleLids)(gg,c,lid,id);},true);g.restore();};
+    paintFig(g,gg=>{look(gg,st);if(lx)lx(gg,st);exprFace(gg,id);if(head&&lid)(front?idleLidsFront:idleLids)(gg,c,lid,id);},true);g.restore();};
   band(ws,40,0,0,false);
   if(nod){band(hs,ws,ux,br,false);band(-60,hs,ux,br+nod,true);}else band(-60,ws,ux,br,true);EYEC=null;
   if(P&&A.fx)A.fx(g,P,br);
   ACT=null;UNARMED=false;SW=HX=HY=0;g.restore();}
+const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',dess:'cast',noemi:'cast',cass:'cast'};
 function drawChar(g,id,x,y,o){
   const face=o.face||1,mv=!!o.moving,t=o.t??T;
   const step=mv?Math.sin(t*16):0,bob=mv?Math.abs(Math.sin(t*16))*1.2:Math.sin(t*2.5)*0.4;
   g.save();g.translate(x,y);if(o.scale)g.scale(o.scale,o.scale);g.globalAlpha*=(o.alpha??1);
   if(!o.noShadow){g.fillStyle='rgba(0,0,0,0.38)';ell(g,0,10,10.5,3.6);g.fill();}
-  g.translate((o.lunge||0)*3*face,-bob+(o.lunge||0)*0.8);
+  const L=o.lunge||0,sty=ATK_STYLE[id]||'melee';
+  if(sty==='gun')g.translate(-L*2.2*face,-bob);else if(sty==='cast')g.translate(L*0.8*face,-bob-L*2.4);else g.translate(L*3*face,-bob+L*0.8);
+  SW=Math.round((mv?Math.sin(t*9)*1.4:Math.sin(t*1.7)*0.7)*2)/2-(sty==='melee'?L*1.5:0);
   // poses: attack swing, hurt recoil, dodge roll, switch-in pop, fall when downed (pivot at the waist)
   g.translate(0,-6);
-  if(o.lunge)g.rotate(face*0.3*Math.sin(o.lunge*Math.PI));
+  if(L)g.rotate(face*(sty==='gun'?-0.14:sty==='cast'?0.06:0.3)*Math.sin(L*Math.PI));
   if(o.hurt){g.translate(-face*2.5*o.hurt,0);g.rotate(-face*0.22*o.hurt);}
   if(o.roll)g.rotate(face*o.roll*TAU);
   if(o.pop)g.scale(1+o.pop*0.28,1+o.pop*0.28);
   if(o.fall!=null){g.translate(face*o.fall*6,o.fall*5);g.rotate(face*o.fall*1.45);}
   g.translate(0,6);
   g.scale(face,1);
-  if(o.lunge){g.scale(1+o.lunge*0.08,1-o.lunge*0.08);}
+  if(L){if(sty==='cast')g.scale(1-L*0.05,1+L*0.07);else g.scale(1+L*0.08,1-L*0.08);}
   UNARMED=!!o.unarmed;CHDIR=o.dir||'side';
   EYEC=EYE_COL[id]||null;
-  paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,step);if(LOOKS_X[id])LOOKS_X[id](gg,step);},!o.noOutline);EYEC=null;
+  EXPR=o.expr||(o.hurt>0.3?'hurt':o.ult?'ult':null);
+  paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,step);if(LOOKS_X[id])LOOKS_X[id](gg,step);exprFace(gg,id);},!o.noOutline);EYEC=null;EXPR=null;SW=0;
   UNARMED=false;CHDIR='side';
   if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}
   g.restore();
@@ -9832,7 +9874,7 @@ function drawPlayer(){
   const blink=p.iframe>0&&p.dodgeT<=0&&!p.dash&&!team.shield&&Math.floor(T*22)%2===0;
   if(cloakMode()){drawCloakOrbs(c);drawCloak(c,p.x,p.y,p.face||1,T,{moving:p.moving&&p.dodgeT<=0});}else
   drawCharOutlined(c,p.id,p.x,p.y,{dir:Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side',unarmed:!!(room&&room.m&&room.m.M&&room.m.M.type==='walk'),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
-    hurt:p.flash>0?clamp(p.flash/0.15,0,1):0,roll:p.dodgeT>0?1-p.dodgeT/0.17:0,pop:clamp(1-(T-(p.swapAt??-9))/0.22,0,1)});
+    hurt:p.flash>0?clamp(p.flash/0.15,0,1):0,ult:p.ultT>0,roll:p.dodgeT>0?1-p.dodgeT/0.17:0,pop:clamp(1-(T-(p.swapAt??-9))/0.22,0,1)});
 }
 function drawAlly(a){
   const c=ctx;if(drawSummon(a))return;
