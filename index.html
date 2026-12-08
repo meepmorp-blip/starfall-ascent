@@ -2672,7 +2672,7 @@ function elFull(t,el,src){const other=ELS.find(k=>k!==el&&elHas(t,k));
   if(el==='fire'){setBurn(t,src,8+Math.round((src&&src.bfx&&src.bfx.burnTick)||0));elLabel(t,'BURN',el);}
   else if(el==='air'){setShear(t,src,5);elLabel(t,'SHEAR',el);}
   else{for(const o of allTargets())if(Math.hypot(o.x-t.x,o.y-t.y)<60+(o.r||20)*0.5)essHit(o,0.8,src,{col:EL_COL[el]});t.els[el]=T+5;ring(t.x,t.y,60,EL_COL[el],0.3);elLabel(t,el.toUpperCase(),el);}}
-function elReact(t,a,b,src){const has=k=>a===k||b===k,left=(t.fb?t.fb.n*t.fb.pct:0)+(t.shr?t.shr.n*t.shr.pct:0);
+function elReact(t,a,b,src){const has=k=>a===k||b===k,left=0.5*((t.fb?t.fb.n*t.fb.pct:0)+(t.shr?t.shr.n*t.shr.pct:0)); // half of the leftover ticks join the reaction
   t.fb=null;t.shr=null;t.els[a]=0;t.els[b]=0;t.gauge[a]=0;t.gauge[b]=0;
   const aoe=(r,pct,each)=>{for(const o of allTargets())if(!o.dead&&Math.hypot(o.x-t.x,o.y-t.y)<r+(o.r||20)*0.5){essHit(o,pct+(o===t?left:0),src,{col:EL_COL[a]});if(each)each(o);}ring(t.x,t.y,r,EL_COL[a],0.45);burstParts(t.x,t.y,EL_COL[b],26,220);};
   let name;
