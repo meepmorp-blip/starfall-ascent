@@ -9302,8 +9302,8 @@ function dessSide(g,step){
   // dress, then the long coat over it
   dDress(g,-5.4,6.4,1.4);
   g.fillStyle=DP.coat;g.beginPath();g.moveTo(-7,-7);g.lineTo(5.6,-7);g.lineTo(5.6,8.6);g.lineTo(3.4,8.6);g.lineTo(2,1.6);g.lineTo(-1,1.6);g.lineTo(-2,8.8);g.lineTo(-7.6,8.8);g.closePath();g.fill();
-  g.fillStyle=DP.green;g.fillRect(3,-6.6,2.6,8.2);g.fillStyle=DP.coatSh;g.fillRect(-7,-5,1.8,13.6);g.fillStyle=DP.coatHi;g.fillRect(-4.4,-6.8,6.4,0.8);
-  g.fillStyle=DP.pink;g.fillRect(-7.6,8.2,5.6,0.6);g.fillRect(2.4,-6.6,0.6,8);
+  g.fillStyle=DP.green;g.beginPath();g.moveTo(-0.6,-7);g.lineTo(5.8,-7);g.lineTo(5.8,1.6);g.lineTo(1.4,1.6);g.closePath();g.fill();g.fillStyle=DP.greenHi;g.fillRect(3.4,-6.6,0.6,7.6);g.fillStyle=DP.coatSh;g.fillRect(-7,-5,1.8,13.6);g.fillStyle=DP.coatHi;g.fillRect(-4.4,-6.8,6.4,0.8);
+  g.fillStyle=DP.pink;g.fillRect(-7.6,8.2,5.6,0.6);g.beginPath();g.moveTo(-0.6,-7);g.lineTo(1.4,1.6);g.lineTo(0.8,1.6);g.lineTo(-1.2,-7);g.closePath();g.fill();
   // satchel strap, belt, satchel on the back hip, vials in the coat pocket
   g.strokeStyle=DP.leather;g.lineWidth=0.9;g.beginPath();g.moveTo(4,-6.8);g.lineTo(-5,1.6);g.stroke();
   dSatchel(g,-8.6,1,4.4,4.4);dCompass(g,-6.4,6.4);
@@ -9312,8 +9312,8 @@ function dessSide(g,step){
   if(!ACT){dSleeve(g,3.4,-4.6);dBook(g,4.6,-2.4+step*0.3);}
   dCore(g,9.6,2+step*0.5);
   // collar
-  g.fillStyle=DP.coat;g.beginPath();g.moveTo(-5.6,-8.6);g.lineTo(-1.4,-8.2);g.lineTo(-2.6,-4.8);g.lineTo(-6.2,-5.6);g.closePath();g.fill();g.fillStyle=DP.pink;g.fillRect(1.4,-8.4,2.4,0.8);
-  femHead(g,DP.skin,DP.skinSh);dHair(g,'side');dBow(g,-5.4,-11);
+  g.fillStyle=DP.coat;g.beginPath();g.moveTo(-5.6,-8.6);g.lineTo(-1.4,-8.2);g.lineTo(-2.6,-4.8);g.lineTo(-6.2,-5.6);g.closePath();g.fill();
+  femHead(g,DP.skin,DP.skinSh);dHair(g,'side');dBow(g,3.4,-7.4);dBow(g,3.6,-16.8);
   // single round lens over the eye, a freckle below
   femEye(g,2.8);g.fillStyle='rgba(60,100,80,0.7)';g.fillRect(2.8,-12.8,1.5,0.7);
   dGlassSide(g);
