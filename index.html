@@ -7983,7 +7983,7 @@ function showPartySelect(mode,tab){
       if(!cv._gl){const gl=g.createRadialGradient(W/2,H*0.72,6,W/2,H*0.72,W*0.75);gl.addColorStop(0,alpha(CHARS[id].col,0.45));gl.addColorStop(1,alpha(CHARS[id].col,0));cv._gl=gl;}
       g.fillStyle=cv._gl;g.fillRect(0,0,W,H);
       g.strokeStyle='rgba(255,255,255,0.14)';g.lineWidth=2;g.beginPath();g.ellipse(W/2,H*0.86,W*0.32,10,0,0,Math.PI*2);g.stroke();
-      drawCharIdle(g,id,W/2,Math.round(H*0.84),{scale:W/36,t,seed:i});}
+      drawCharIdle(g,id,Math.round(W/2+(IDLE_DX[id]||0)*W/48),Math.round(H*0.86),{scale:W/48,t,seed:i});}
     if(!reduceMotion&&now-lastChip>140){lastChip=now;for(const [pc,k] of chips)pc._paint(t,k+3);}};
   const place=id=>{const at=party.indexOf(id);
     if(at===act){if(party.length<=1)return;party.splice(at,1);act=Math.min(act,party.length);render();return;}
@@ -8520,7 +8520,7 @@ function showBuilds(back){let skSel='basic';
         // settle-in: four stepped frames over a quarter second, rising into place
         const e=reduceMotion?1:Math.round(Math.min(1,(now-scEnterAt)/260)*4)/4;
         const op=String(0.3+0.7*e);if(cv.style.opacity!==op)cv.style.opacity=op; // fade the whole canvas, so overlapping parts never show through
-        drawCharIdle(g,cid,180,330+Math.round((1-e)*14),{scale:9,t:now/1000,seed:0});};
+        drawCharIdle(g,cid,Math.round(180+(IDLE_DX[cid]||0)*8.2),328+Math.round((1-e)*14),{scale:8.2,t:now/1000,seed:0});};
       requestAnimationFrame(loop);
       const pill=(k,v)=>h('span',{class:'sc-pill'},h('i',null,k),v);
       return h('div',{class:'sc-stage'},
@@ -9959,6 +9959,8 @@ const IDLE_ACT={
   dess:{n:64,every:20,pose:dAct,fx:dActFx,unarmed:1},
 };
 // o: scale, t (seconds), seed (desyncs neighbours), alpha, res (extra canvas scale already applied to g), actF (force an action frame, for tests)
+// big portraits: shift characters whose weapon reaches far to the right, so all of it fits (in character units)
+const IDLE_DX={ines:-8,theo:-2};
 function drawCharIdle(g,id,x,y,o){
   const c=IDLE_CFG[id],A=IDLE_ACT[id];
   if(!c||reduceMotion){drawChar(g,id,x,y,{face:1,scale:o.scale,t:0,alpha:o.alpha,dir:o.dir});return;}
