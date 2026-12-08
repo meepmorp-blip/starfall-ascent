@@ -1413,40 +1413,40 @@ const CHARS={
       basic:{name:'Chem Darts',tap:'Darts of water chemicals. The target takes a little water damage every second for 3s.',hold:'Splash Vial: the same chemicals as a small area burst at the nearest enemy.'},
       sun:{name:'Triage',short:'TRIAGE',el:'Earth',cd:12,dur:8,desc:'One quick heal for the whole team (12%), and +20% damage for 8s.'},
       moon:{name:'Recovery Field',short:'FIELD',el:'Earth',cd:15,dur:6,desc:'A healing zone for 6s. Whoever stands in it heals 3% HP every second; the bench heals slowly too. Slows enemies.'},
-      combo:{name:'Trine · Steady Hands',desc:'For 6s, any healing above full HP turns into a shield.'},
+      combo:{name:'Trine · Second Wind',desc:'Using both skills in a row: the whole team gets +15% move speed and +15% attack speed for 6s.'},
       ult:{name:'Code Blue',short:'CODE BLUE',dur:10,desc:'Revives every downed ally at 40% HP, heals everyone 40%, and gives +25% damage for 10s.'},
       p1:{name:'Notes on My Arm',desc:'Her healing is 30% stronger on anyone below 40% HP.'},
-      p2:{name:'Lark & Lark',desc:'If Theo is in the party, every damage buff either of them gives lasts 50% longer.'}}},
+      p2:{name:'Lark & Lark',desc:'Team max HP +20%. If Theo is in the party: team attack speed +10%, and his turrets fire 10% faster too.'}}},
   theo:{id:'theo',name:'Theo Lark',short:'Theo',role:'Support DPS · Inventor',roleKey:'sub',col:'#59DDEB',who:'31 · rift researcher nobody takes seriously',
     blurb:'Talks too fast, believes the impossible, and builds machines out of whatever he finds. Married to Naomi.',
-    sun:'Aquarius',moon:'Gemini',rising:'Leo',aspect:'Trine',atkLabel:'ZAP',
+    sun:'Libra',moon:'Gemini',rising:'Aries',aspect:'Trine',atkLabel:'FLARE',
     hp:88,atk:8,def:0.12,aspd:2.6,spd:155,range:'Mid',bars:{HP:2,ATK:2,DEF:2,ASPD:4,SPD:3,RANGE:4},
-    rulers:{saturn:'Aquarius Sun',uranus:'Aquarius Sun',mercury:'Gemini Moon'},
-    mech:'Calibrated: while a turret is up, he and his machines deal +20% damage.',
+    rulers:{venus:'Libra Sun',mercury:'Gemini Moon',mars:'Aries Rising'},
+    mech:'Overdrive: his bonus attack speed turns into attack (up to +30%).',
     kit:{
-      entrance:{name:'Field Test',el:'Fire',desc:'Drops a little fan drone that blasts enemies with air for 8s.'},
-      basic:{name:'Air Pistol',tap:'Mid-range compressed-air shots. Aims itself at the nearest enemy.',hold:'Pressure Burst: a blast of air that hits up to 3 enemies at once.'},
+      entrance:{name:'Field Test',el:'Fire',desc:'Arrives with one fiery explosion around him (250%) that sets enemies burning.'},
+      basic:{name:'Flare Gun',tap:'Mid-range fire shots. Aims itself at the nearest enemy.',hold:'Searing Beam: one fire bolt (170%) that pierces through every enemy in a line.'},
       sun:{name:'Wind Turret',short:'TURRET',el:'Air',cd:12,dur:12,desc:'Builds a turret that fires once a second at enemies in its range for 12s. It keeps working while Theo is on the bench.'},
       moon:{name:'Overclock',short:'OVERCLOCK',el:'Air',cd:15,dur:8,desc:'Team +10% damage and +10% attack speed for 8s. His machines fire 50% faster.'},
-      combo:{name:'Trine · Eureka',desc:'His turrets last 50% longer.'},
-      ult:{name:'Big Idea',short:'BIG IDEA',dur:12,desc:'Summons a walking machine that fights next to you with missiles for 9s.'},
-      p1:{name:'Calibrated',desc:'While one of his turrets is up, everything Theo and his machines hit takes 20% more damage.'},
-      p2:{name:'Show-off',desc:'When one of his machines gets a kill, the active character gains a little Ultimate energy.'}}},
+      combo:{name:'Trine · Eureka',desc:'Using both skills in a row: his turrets deal 30% more damage for 10s.'},
+      ult:{name:'Big Idea',short:'BIG IDEA',dur:12,desc:'Summons a walking machine that fights next to you with fire missiles for 9s.'},
+      p1:{name:'Overdrive',desc:'Every 1% of bonus attack speed he has (from buffs, fragments, Overclock) gives him and his machines +1% attack, up to +30%.'},
+      p2:{name:'Lab Partners',desc:'Team attack +10%. If Naomi is in the party, all healing on the team is 20% stronger.'}}},
   lucan:{id:'lucan',name:'Lucas Crane',short:'Lucas',role:'Main DPS · Long range',roleKey:'burst',col:'#BFE6FF',who:'20 · senior clerk at the Concord Office, the Chancellor’s adopted son',
     blurb:'Cold, controlled, and hard to reach. Grew up with Kairos in the orphanage, forgot him, and swore never to again.',
-    sun:'Scorpio',moon:'Capricorn',rising:'Virgo',aspect:'Sextile',atkLabel:'SHARDS',
+    sun:'Taurus',moon:'Virgo',rising:'Aquarius',aspect:'Trine',atkLabel:'GALE',
     hp:90,atk:16.5,def:0.1,aspd:1.9,spd:160,range:'Long',bars:{HP:3,ATK:5,DEF:2,ASPD:1,SPD:4,RANGE:5},
-    rulers:{mars:'Scorpio Sun',saturn:'Capricorn Moon',mercury:'Virgo Rising'},
+    rulers:{venus:'Taurus Sun',mercury:'Virgo Moon',uranus:'Aquarius Rising'},
     mech:'Vow: with Kairos in the party, switching between them shields the one coming in, and Drowsy enemies take +25% from Lucas.',
     kit:{
-      entrance:{name:'Cold Entry',el:'Earth',desc:'Fires a fan of stone shards and gives a small shield (8% HP).'},
-      basic:{name:'Frost Pistol',tap:'A slow 4-shot combo that aims itself. The 4th shot is a big piercing finisher (300%).',hold:'Lance Shot: a charged piercing shot (320%) at the nearest enemy.'},
-      sun:{name:'Ricochet',short:'RICOCHET',el:'Water',cd:9,dur:0,desc:'An ice round (220%) that bounces to up to 3 more enemies within range.'},
-      moon:{name:'Composure',short:'COMPOSURE',el:'Earth',cd:12,dur:10,desc:'Deploys an ice decoy that draws enemies for 10s. He gets a small shield and +30% crit chance for 10s.'},
-      combo:{name:'Sextile · Discipline',desc:'Using both skills in a row: his crits deal 50% more damage for 6s.'},
-      ult:{name:'Petrify',short:'PETRIFY',dur:3,desc:'Turns every enemy in a wide area to stone for 3s, then shatters them for big damage.'},
-      p1:{name:'Double Tap',desc:'After a Lance Shot, 50% chance to fire a second one alongside it at half damage.'},
-      p2:{name:'Covering Fire',desc:'If Kairos is in the team, Lucas fires from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
+      entrance:{name:'Crosswind',el:'Air',desc:'Arrives in a whirlwind that pulls small enemies in for 2s.'},
+      basic:{name:'Gale Pistol',tap:'Slow, light air shots that aim themselves at the nearest enemy in mid range.',hold:'Hold 2s: fires 2 heavy air bullets.'},
+      sun:{name:'Ricochet',short:'RICOCHET',el:'Earth',cd:9,dur:0,desc:'A round (220%) that bounces between up to 3 enemies. With only one enemy, it bounces off them again.'},
+      moon:{name:'Focus',short:'FOCUS',el:'Earth',cd:14,dur:10,desc:'For 10s his taps become enhanced shots and he hops a short way each shot. Every 2 enhanced shots: +1 Gale Charge (max 2). A charged hold spends a Charge for an enhanced shot with +30% crit damage.'},
+      combo:{name:'Trine · Tailwind',desc:'Using both skills in a row: +20% attack and attack speed for 6s.'},
+      ult:{name:'Tempest',short:'TEMPEST',dur:5,desc:'A tornado for 5s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%.'},
+      p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
+      p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires his enhanced charged shot from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
   cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Burn DPS · Healer',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
     blurb:'A true believer who saw what the Church calls mercy, and broke her chain. Fierce, blunt, all or nothing.',
     sun:'Sagittarius',moon:'Virgo',rising:'Aries',aspect:'Square',atkLabel:'CENSER',
@@ -1675,10 +1675,10 @@ const STARS={
     10:[['Version 2','The turret lasts 40% longer.',{sunMul:1.4}],['Quick Build','Prototype Turret recharges 25% faster.',{sunCd:0.75}]],
     15:[['Overclocker','Overclock recharges 25% faster.',{moonCd:0.75}],['Tuned','His machines deal 20% more damage.',{summonMul:1.2}]],
     20:[['Bigger Idea','Big Idea lasts 4s longer.',{ultDur:4}],['Missile Rain','Big Idea’s missiles hit 30% harder.',{summonMul:1.15,ultMul:1.3}]]},
-  lucan:{5:[['Fine Point','Shards hit 15% harder.',{basicMul:1.15}],['Long Lance','Lance hits harder.',{basicMul:1.1}]],
-    10:[['Pinpoint','Pin hits 35% harder.',{sunMul:1.35}],['Quick Pin','Pin recharges 25% faster.',{sunCd:0.75}]],
-    15:[['Stone Skin','Composure shields are 40% stronger.',{shieldMul:1.4}],['Cold Focus','Composure recharges 25% faster.',{moonCd:0.75}]],
-    20:[['Bedrock','Petrify shatters 30% harder.',{ultMul:1.3}],['Oathkeeper','Every hit he lands deals 10% more.',{basicMul:1.1,sunMul:1.1}]]},
+  lucan:{5:[['Fine Point','Air shots hit 15% harder.',{basicMul:1.15}],['Heavy Gale','Air bullets hit harder.',{basicMul:1.1}]],
+    10:[['True Bounce','Ricochet hits 35% harder.',{sunMul:1.35}],['Quick Bounce','Ricochet recharges 25% faster.',{sunCd:0.75}]],
+    15:[['Deep Focus','Focus shots hit 30% harder.',{moonMul:1.3}],['Ready Focus','Focus recharges 25% faster.',{moonCd:0.75}]],
+    20:[['Eye of the Storm','Tempest hits 30% harder.',{ultMul:1.3}],['Oathkeeper','Every hit he lands deals 10% more.',{basicMul:1.1,sunMul:1.1}]]},
   cass:{5:[['Zealot','Censer swings hit 20% harder.',{basicMul:1.2}],['Gentle Flame','Her heals are 20% stronger.',{healMul:1.2}]],
     10:[['Wildfire','Penance burns 40% harder.',{sunMul:1.4}],['Quick Penance','Penance recharges 25% faster.',{sunCd:0.75}]],
     15:[['Grace','Absolution heals 30% more.',{moonMul:1.3}],['Confession','Absolution recharges 25% faster.',{moonCd:0.75}]],
@@ -1697,10 +1697,10 @@ const KIT_INFO={
     entrance:['Always crits','Big knockback'],basic:['5-hit combo','5th: slam 200%','Hold: 220% + stun'],sun:['Clay Bram decoy','Blocks bullets'],moon:['Shield 40% of Bram’s HP'],ult:['Slam 500%','Dome 6s · team +15% dmg']},
   noemi:{tldr:'The doctor. Heals, boosts attack, does little damage. Hold to heal whoever is lowest, even on the bench.',
     entrance:['Heal team 10%'],basic:['60% darts + 3s water DoT','Hold: 70% splash + DoT'],sun:['Heal team 12% once','+20% damage 8s'],moon:['Zone 6s','Heals 3%/s'],ult:['Revive all','Heal 40% · +25% damage']},
-  theo:{tldr:'The inventor. Air pistol that aims itself, bursts that hit 3 enemies, and a wind turret that keeps working after you switch out.',
-    entrance:['Fan drone 8s'],basic:['115% ATK, auto-aim','Hold: 150% ×3 enemies'],sun:['Turret 12s','1 shot/s, short range'],moon:['+10% damage & speed','Machines ×1.5 fire rate'],ult:['Walking machine 9s']},
-  lucan:{tldr:'Long-range damage built around the charged Lance. Slow, heavy needles; pin enemies, then pierce the whole line.',
-    entrance:['Stone fan 90% ×5','Shield 8%'],basic:['120% ×3, 4th: 300% pierce','Hold: 320% pierce (+50% double)'],sun:['Ricochet 220%','bounces ×3'],moon:['Decoy 10s · shield 12%','+30% crit 10s'],ult:['Petrify 3s','Shatter 450%']},
+  theo:{tldr:'The inventor. Fire shots that aim themselves, a piercing fire bolt, and a wind turret that keeps working after you switch out. Bonus attack speed becomes attack.',
+    entrance:['Explosion 250%','burn'],basic:['115% ATK, auto-aim','Hold: 170% pierce + burn'],sun:['Turret 12s','1 shot/s, short range'],moon:['+10% damage & speed','Machines ×1.5 fire rate'],ult:['Walking machine 9s']},
+  lucan:{tldr:'Mid-range air gunner. Light shots, then Focus to hop, build Gale Charges and spend them on big crit shots. Tempest pulls the room together.',
+    entrance:['Whirlwind 2s','pulls small enemies'],basic:['Air shot 70%','Hold 2s: 2 × 160%'],sun:['Ricochet 220%','bounces ×3'],moon:['Focus 10s · shots 110% + hop','Charge: 2 × 200%, +30% crit dmg'],ult:['Tornado 5s · hit 90% / 0.8s','pull · −10% def']},
   cass:{tldr:'Burn damage. Sets everything on fire; burning enemies take more damage and allies take less. Small heals.',
     entrance:['Fire slam 140%','Burns'],basic:['90% ATK, burns','Hold: spin 150%, long burn'],sun:['Fire area 6s'],moon:['Heal 12%','Burning foes take 200%'],ult:['Fire wave 300%','Team heal 15% once']},
   dess:{tldr:'Pure support. Weak attacks, but she makes the whole team hit harder, crit harder and charge Ultimates faster.',
@@ -1711,8 +1711,8 @@ const CHAR_FIT={
   ines:{t:{fury:2,heat:1,quick:2,breath:1,spark:1},why:'heavy single shots and marking'},
   bram:{t:{bulwark:2,stone:2,roots:2,tremor:2,mirror:1},why:'shields, toughness and knockback'},
   noemi:{t:{tide:2,calm:2,breath:2,roots:1,mirror:1},why:'healing and team support'},
-  theo:{t:{quick:2,breath:2,fury:1,spark:1,swift:1},why:'fast machines and Ultimate energy'},
-  lucan:{t:{fury:2,heat:1,quick:2,stone:1,gust:1},why:'precise long-range damage'},
+  theo:{t:{quick:2,breath:2,fury:1,spark:1,swift:1},why:'attack speed (turns into attack) and machines'},
+  lucan:{t:{fury:2,heat:1,quick:2,stone:1,gust:1},why:'mid-range air damage and crits'},
   cass:{t:{kindling:2,heat:2,spark:2,tide:1,calm:1},why:'burning enemies and healing'},
   dess:{t:{bulwark:2,mirror:2,breath:1,calm:1,roots:1},why:'shields and spirits'},
 };
@@ -1721,8 +1721,8 @@ const CHAR_HOW={
   ines:['Stay far back. Spot and soak enemies so everyone hits harder, then switch out: she keeps sniping.',['Flare a group','Soak them','Killzone works from the bench']],
   bram:['Light damage only: knock enemies away, stun them, and shield whoever fights next.',['Wall in front of shooters','Hold the Line','switch to damage']],
   noemi:['Heal and buff, then switch out. Her darts soak Vices in chemicals that hurt over time.',['Triage before a big fight','Field when it gets messy','Code Blue to undo a disaster']],
-  theo:['Drop a turret, then switch out and let it work. Hold attack to hit 3 at once.',['Sun: turret','Moon: Overclock','Hold: Pressure Burst']],
-  lucan:['Stay back with the pistol. Finish combos, then Lance Shot through lines. Next to Kairos he covers every finisher.',['Ricochet a group','Composure: decoy + crits','Lance Shot']],
+  theo:['Drop a turret, then switch out and let it work. Hold attack to pierce a whole line.',['Sun: turret','Moon: Overclock','Hold: Searing Beam']],
+  lucan:['Stay mid range. Focus, hop and shoot to build Gale Charges, then hold to spend them. Get healed or shielded for crits.',['Ricochet a group','Focus: hop + charge','Tempest to pull them in']],
   cass:['Set everything on fire. Burning enemies take more damage and allies take less.',['Penance a group','swing inside it','Absolution to detonate']],
   dess:['Buff, then switch out. Use both skills for extra crit chance.',['Sun: Undertow pulses','Moon: crit damage','Ult: team +20%']],
 };
@@ -2036,7 +2036,7 @@ function makeMember(id){
 function newRun(mode,party,bless){
   const b=bless||0;
   run={mode,party:party.slice(),stage:null,bless:b,roomNo:0,seen:new Set(),found:[],awarded:false,bl:{mercury:b,venus:b,mars:b,jupiter:b,saturn:b,uranus:b,neptune:b},trials:{mercury:false,mars:false},lethe:false,last:null,kills:0,t:0,first:mode==='story',won:false};
-  team={members:party.map(makeMember),ai:0,pn:0,maxPn:100,swapCd:0,shield:null,tailwind:0,benedT:0,firstClay:0,cdFast:0,starBoost:0,reflect:0,overheal:0,cleanseT:0,timeStop:0,interCd:0,jupK:0};
+  team={members:party.map(makeMember).map(m=>{if(party.includes('noemi')){m.maxHp=Math.round(m.maxHp*1.2);m.hp=m.maxHp;}return m;}),ai:0,pn:0,maxPn:100,swapCd:0,shield:null,tailwind:0,benedT:0,firstClay:0,cdFast:0,starBoost:0,reflect:0,overheal:0,cleanseT:0,timeStop:0,interCd:0,jupK:0};
   player=team.members[0]; boss=null;
   Object.assign(team,{atkBuffT:0,atkBuffV:0,stim:0,killzone:0,overclock:0,stand:0,bramBlock:0,vowUsed:false});
   Object.defineProperty(team,'pn',{get(){return player?player.pn||0:0;},set(v){if(player)player.pn=v;},configurable:true,enumerable:true});
@@ -2046,8 +2046,8 @@ const rul=k=>!!(player&&player.ch.rulers[k]);
 const memberOf=id=>team&&team.members.find(m=>m.id===id);
 const inParty=id=>{const m=memberOf(id);return !!(m&&!m.down);};
 function effDef(p){return Math.min(0.85,p.def+(team.benedT>0?0.2:0));}
-function effAspd(p){return p.aspd*(1+(p.bfx.aspd||0))*(team.tailwind>0?1.15:1)*1*(team.stim>0?1.15:1)*(team.overclock>0?1.1:1);}
-function effSpeed(p){return missionSpeed(p)*p.speed*(1+(p.bfx.spd||0))*(team.tailwind>0?1.1:1)*(room&&room.def.rule==='rush'?1.25:1);}
+function effAspd(p){return p.aspd*(p.galeT>0?1.2:1)*(team&&team.windT>0?1.15:1)*(team&&inParty('noemi')&&inParty('theo')?1.1:1)*(1+(p.bfx.aspd||0))*(team.tailwind>0?1.15:1)*1*(team.stim>0?1.15:1)*(team.overclock>0?1.1:1);}
+function effSpeed(p){return missionSpeed(p)*p.speed*(team&&team.windT>0?1.15:1)*(1+(p.bfx.spd||0))*(team.tailwind>0?1.1:1)*(room&&room.def.rule==='rush'?1.25:1);}
 // every character has their own Ultimate meter: the active one fills at full rate, the bench at 40%
 function gainPn(v){const k=(inParty('dess')?1.2:1)*(1+0.1*blv('jupiter')+(rul('jupiter')?0.05:0));for(const m of team.members){if(m.down)continue;const a=v*k*(m===player?1:0.4)*(1+(m.bfx.pn||0));m.pn=Math.min(team.maxPn,(m.pn||0)+a);}}
 function consumeSwift(){const s=player.swift;player.swift=0;return s;}
@@ -2055,14 +2055,16 @@ function heal(m,amt,o={}){
   if(!m||m.down||amt<=0)return 0;
   if(o.sophia&&m.hp<m.maxHp*0.4)amt*=1.3;
   if(o.by)amt*=starFx(o.by).healMul;
-  amt*=1+(m.bfx.heal||0)+0.15*blv('venus')+(inParty('dess')?0.1:0);
+  amt*=1+(m.bfx.heal||0)+0.15*blv('venus')+(inParty('dess')?0.1:0)+(inParty('theo')&&inParty('noemi')?0.2:0);
   const before=m.hp;m.hp=Math.min(m.maxHp,m.hp+amt);const got=m.hp-before,over=amt-got;
+  if(m.id==='lucan'&&got>=1&&!(m.steadyT>7.5))m.steadyT=8;
   if(over>0&&team.overheal>0&&m===player)addShield(over,6,true);
   if(o.show&&m===player&&got>=1)addText(m.x,m.y-30,'+'+Math.round(got),C.hp,11);
   return got;
 }
 function addShield(v,t,carry){
   v*=1+((player&&player.bfx.shield)||0)+0.15*blv('saturn')+(rul('saturn')?0.1:0)+(modOn('shield')?0.3:0)+(inParty('dess')?0.1:0);
+  if(player&&player.id==='lucan'&&v>0)player.steadyT=8;
   const s=team.shield;
   if(s){s.hp+=v;s.max=Math.max(s.max,s.hp);s.t=Math.max(s.t,t);s.carry=s.carry||carry;}
   else team.shield={hp:v,max:v,t,carry};
@@ -2226,7 +2228,9 @@ function playerHit(t,dmg,o={}){
   if(team.dessDmgT>0)bonus+=0.30;
   if(team.stand>0)bonus+=0.15;
   if(team.dessPulseT>0&&!o.pulse&&T>=(team.dessPulseNext||0)){const d=memberOf('dess');if(d&&!d.down){team.dessPulseNext=T+1.5;radial(t.x,t.y,80,d.atk*3.0,{col:C.water,src:d,pulse:true,slow:1});ring(t.x,t.y,80,C.water,0.4);sfx('splash');}}
-  if(src&&src.id==='theo'&&allies.some(a=>a.kind==='turret'&&!a.dead))bonus+=0.2;
+  if(src&&src.id==='theo')bonus+=theoOver(src);
+  if(inParty('theo'))bonus+=0.1;
+  if(o.summon&&src&&src.id==='theo'&&team.eurekaT>0)m*=1.3;
   if(sfx2.dmgPct)bonus+=sfx2.dmgPct;
   if(sfx2.heat&&t.burnT>0)bonus+=sfx2.heat;
   if(t.markT>0)vuln+=0.15;
@@ -2235,17 +2239,20 @@ function playerHit(t,dmg,o={}){
   if(t.soakUntil>T)vuln+=0.1;
   if(t.kslowUntil>T)vuln+=0.1;
   if(src&&src.id==='kairos'&&src.atkUpT>0)bonus+=0.1;
+  if(inParty('lucan'))bonus+=0.1;
+  if(src&&src.id==='lucan'&&src.galeT>0)bonus+=0.2;
+  if(t.windUntil>T)vuln+=0.1;
   if(t.burnT>0&&inParty('cass'))vuln+=0.1;
   if(team.crT>0&&!o.crit&&rand()<0.15)o=Object.assign({},o,{crit:true});
   if(team.cdmgT>0&&!o.crit&&rand()<0.10)o=Object.assign({},o,{crit:true});
   if(src&&src.id&&STARS[src.id]){const F=starFx(src);if(o.basic)m*=F.basicMul;if(o.skill==='sun')m*=F.sunMul;else if(o.skill==='moon')m*=F.moonMul;else if(o.skill==='ult')m*=F.ultMul;
     if(src.id==='kairos'&&src.ultT>0)bonus+=0.35;
     if(t.drowsyT>0){if(src.id==='kairos')vuln+=0.15;if(src.id==='lucan'&&inParty('kairos'))vuln+=0.25;}
-    if(src.id==='lucan'&&o.shard&&dist(src,t)>200)bonus+=0.15;}
-  if((o.critMarked&&t.markT>0)||(src&&src.id==='lucan'&&((src.critT>0&&rand()<0.3)||t.pinCritT>0)))o=Object.assign({},o,{crit:true});
+}
+  if((o.critMarked&&t.markT>0)||(src&&src.id==='lucan'&&src.steadyT>0&&rand()<0.3))o=Object.assign({},o,{crit:true});
   {const lv=blv('mars');if(lv>0){if(o.basic&&!o.burn&&rand()<0.1*lv){o=Object.assign({},o,{burn:3,mburn:1});}if(t.burnT>0)bonus+=0.08*lv+(rul('mars')?0.05:0);}}
   {const lv=blv('mercury');if(lv>0&&!o.crit&&rand()<0.05*lv+(rul('mercury')?0.03:0))o=Object.assign({},o,{crit:true});}
-  if(o.crit){m*=2+(modOn('crit')?0.25:0)+(team.cdmgT>0?0.3:0)+(src&&src.cdmgT>0?0.5:0);if(blv('mercury')>0&&src===player){player.cd.sun=Math.max(0,player.cd.sun-0.2);player.cd.moon=Math.max(0,player.cd.moon-0.2);}addText(t.x,t.y-(t.r||20)-10,'CRIT',C.gold,11);}
+  if(o.crit){m*=2+(modOn('crit')?0.25:0)+(team.cdmgT>0?0.3:0)+(src&&src.cdmgT>0?0.5:0)+(o.cdmgPlus||0);if(blv('mercury')>0&&src===player){player.cd.sun=Math.max(0,player.cd.sun-0.2);player.cd.moon=Math.max(0,player.cd.moon-0.2);}addText(t.x,t.y-(t.r||20)-10,'CRIT',C.gold,11);}
   m*=(1+bonus)*(1+vuln);
   dmg*=m;
   if(o.pn) gainPn(o.pn*clamp(dmg/Math.max(1,src.atk||10),1,3));
@@ -2614,7 +2621,7 @@ function spawnGuard(x,y,big,life){
 // ═══════════════════════════════════════════ character kits
 function comboN(p,n){const s=(T-p.lastHitT<0.8)?(p.step+1)%n:0;p.step=s;p.lastHitT=T;p.lastAtkT=T;return s;}
 function finisherFx(p,col){if(tut)tut.fin++;
-  if(p.id==='kairos'){const l=memberOf('lucan');if(l&&!l.down&&l!==player){const t=nearestTarget(p.x,p.y,500,null);if(t){playerHit(t,l.atk*1.5,{src:l,col:'#BFE6FF',skill:'bench'});beams.push({a:{x:t.x+(t.x<W/2?-260:260),y:AY0+6},b:t,life:0.2,col:'#BFE6FF'});sfx('dart');}}}addText(p.x,p.y-34,'FINISHER',col,9,{life:0.5});shake(2,0.06);}
+  if(p.id==='kairos'){const l=memberOf('lucan');if(l&&!l.down&&l!==player){const t=nearestTarget(p.x,p.y,500,null);if(t){lucasCharged(l,0,1,p);beams.push({a:{x:t.x+(t.x<W/2?-260:260),y:AY0+6},b:t,life:0.2,col:LU_AIR});sfx('dart');}}}addText(p.x,p.y-34,'FINISHER',col,9,{life:0.5});shake(2,0.06);}
 // ═══ shared kit helpers
 function starFx(p){const f={basicMul:1,sunMul:1,moonMul:1,ultMul:1,sunCd:1,moonCd:1,ultDur:0,healMul:1,shieldMul:1,summonMul:1};
   const id=p&&p.id;if(!id||!STARS[id])return f;
@@ -2622,9 +2629,16 @@ function starFx(p){const f={basicMul:1,sunMul:1,moonMul:1,ultMul:1,sunCd:1,moonC
   for(const L of [5,10,15,20]){const c=cst(id,L);if(c<0)continue;const fx=STARS[id][L][c][2]||{};
     for(const k in fx){if(k==='ultDur')f.ultDur+=fx[k];else f[k]=(f[k]??1)*fx[k];}}
   return f;}
-function larkMul(){return inParty('noemi')&&inParty('theo')?1.5:1;}
-function buffAtk(v,t){t*=larkMul();team.atkBuffV=team.atkBuffT>0?Math.max(team.atkBuffV,v):v;team.atkBuffT=Math.max(team.atkBuffT,t);}
+// Overdrive: Theo's bonus attack speed (over his base) becomes attack, 1% for 1%, capped at +30%
+function theoOver(p){return clamp(effAspd(p)/p.aspd-1,0,0.3);}
+function buffAtk(v,t){team.atkBuffV=team.atkBuffT>0?Math.max(team.atkBuffV,v):v;team.atkBuffT=Math.max(team.atkBuffT,t);}
 function aimPoint(p,R){const t=nearestTarget(p.x,p.y,R,null);return t?{x:t.x,y:t.y,t}:{x:clamp(p.x+p.fx*150,AX0+40,AX1-40),y:clamp(p.y+p.fy*150,AY0+40,AY1-40),t:null};}
+const LU_AIR='#CFEFE6';
+function airShot(p,ang,o){shard(p,ang,Object.assign({spd:620,life:0.62,col:LU_AIR,kind:'dart',r:5},o));}
+// Focus hold (and the bench shot): two enhanced bullets with +30% crit damage
+function lucasCharged(p,ang,mult,from){const o={dmg:p.atk*2.0,mult:mult||1,basic:!from,big:true,r:8,spd:760,life:0.7,pn:from?0:1.6,cdmgPlus:0.3,col:'#FFFFFF'};
+  if(from){for(const k of [-1,1]){const t=nearestTarget(from.x,from.y,500,null);if(t)playerHit(t,p.atk*2.0,{src:p,col:LU_AIR,skill:'bench',cdmgPlus:0.3});}return;}
+  airShot(p,ang-0.05,o);airShot(p,ang+0.05,o);addText(p.x,p.y-40,'GALE SHOT',LU_AIR,10,{life:0.6});sfx('heavy');}
 function shard(p,ang,o){shots.push(mkShot(p.x,p.y-8,ang,Object.assign({spd:780,r:4,kind:'dart',col:'#BFE6FF',src:p,pn:0.5,life:0.85,shard:true},o)));}
 function spawnTurret(src,big,life,x,y){life*=summonK();const own=allies.filter(a=>a.kind==='turret'&&!a.big);if(!big&&own.length>=2)own.sort((m,n)=>m.life-n.life)[0].life=0;
   allies.push({kind:'turret',big,x:clamp(x,AX0+16,AX1-16),y:clamp(y,AY0+16,AY1-16),r:big?11:7,life,max:life,zap:0.3,src,laser:false,dead:false});burstParts(x,y,C.mercury,10,90);sfx('thud');}
@@ -2699,8 +2713,8 @@ const KITS={
     tap(p){const a=aimDir(420);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*0.6,mult:1+consumeSwift(),basic:true,spd:640,r:4,kind:'dart',src:p,pn:0.6,col:C.water,wet:p.atk*0.25}));p.atkCd=1/effAspd(p);sfx('dart');},
     hold(p){const t=nearestTarget(p.x,p.y,420,null),at=t?{x:t.x,y:t.y}:aimPoint(p,200);faceTo({x:Math.sign(at.x-p.x)||1,y:0});
       radial(at.x,at.y,70,p.atk*0.7,{basic:true,col:C.water,src:p,pn:1,wet:p.atk*0.25});ring(at.x,at.y,70,C.water,0.4);burstParts(at.x,at.y,C.water,16,120);p.atkCd=0.5;sfx('splash');},
-    sun(p,combo){for(const m of team.members)heal(m,m.maxHp*0.12*starFx(p).sunMul,{sophia:true,show:m===player,by:p});buffAtk(0.2,8);burstParts(p.x,p.y,C.hp,20,140);sfx('heal');if(combo)team.overheal=6;},
-    moon(p,combo){zones.push({kind:'tide',x:p.x,y:p.y,r:95,t:6,max:6,src:p,pct:1});team.cleanseT=6;sfx('splash');if(combo)team.overheal=6;},
+    sun(p,combo){for(const m of team.members)heal(m,m.maxHp*0.12*starFx(p).sunMul,{sophia:true,show:m===player,by:p});buffAtk(0.2,8);burstParts(p.x,p.y,C.hp,20,140);sfx('heal');},
+    moon(p,combo){zones.push({kind:'tide',x:p.x,y:p.y,r:95,t:6,max:6,src:p,pct:1});team.cleanseT=6;sfx('splash');},
     ult(p){for(const m of team.members){if(m.down&&!m.processed){m.down=false;m.hp=m.maxHp*0.4;addText(p.x,p.y-40,nameOf(m.id).toUpperCase()+' REVIVED',C.hp,12,{life:1.4});}heal(m,m.maxHp*0.4,{sophia:true,show:m===player,by:p});}
       buffAtk(0.25,10+starFx(p).ultDur);burstParts(p.x,p.y,C.hp,40,220);sfx('heal');},
     entrance(p,pw){for(const m of team.members)heal(m,m.maxHp*0.10*pw,{sophia:true,show:m===player,by:p});burstParts(p.x,p.y,C.hp,12,90);},
@@ -2710,35 +2724,38 @@ const KITS={
   // ───────── Theo: chain zaps, turrets, overclock, mech
   theo:{chargeT:0.5,
     tap(p){const t=nearestTarget(p.x,p.y,280,null);let a;if(t){const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(280);faceTo(a);
-      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*1.15,mult:1+consumeSwift(),basic:true,spd:620,r:5,life:0.45,kind:'dart',src:p,pn:0.6,col:'#CFEAFF'}));p.atkCd=1/effAspd(p);sfx('dart');},
-    hold(p){const ts=allTargets().filter(t=>Math.hypot(t.x-p.x,t.y-p.y)<260).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,3);
-      for(const t of ts){playerHit(t,p.atk*1.5,{basic:true,src:p,col:'#CFEAFF',knock:{x:Math.sign(t.x-p.x)||1,y:0,f:90},pn:0.8});beams.push({a:{x:p.x,y:p.y-8},b:t,life:0.14,col:'#CFEAFF'});}
-      ring(p.x,p.y,50,'#CFEAFF',0.35);p.atkCd=0.5;sfx('dodge');},
-    sun(p,combo){spawnTurret(p,true,12*starFx(p).sunMul*(combo?1.5:1),p.x+p.fx*50,p.y+p.fy*50);if(combo)for(const a of allies)if(a.kind==='turret'){a.life*=1.5;a.max*=1.5;}},
-    moon(p,combo){team.overclock=8*larkMul();buffAtk(0.1,8);ring(p.x,p.y,60,'#CFEAFF',0.5);sfx('skill');if(combo)for(const a of allies)if(a.kind==='turret'){a.life*=1.5;a.max*=1.5;}},
-    ult(p){const ml=(9+starFx(p).ultDur)*summonK();allies.push({kind:'mech',x:p.x-30,y:p.y,r:16,life:ml,max:ml,zap:0.6,src:p,dead:false});burstParts(p.x,p.y,'#CFEAFF',30,200);sfx('boom');},
-    entrance(p,pw){const zl=8*pw*summonK();allies.push({kind:'zap',x:p.x,y:p.y-20,r:5,life:zl,max:zl,zap:0.5,src:p,dead:false});},
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*1.15,mult:1+consumeSwift(),basic:true,spd:620,r:5,life:0.45,kind:'dart',src:p,pn:0.6,col:'#FF9A4A'}));p.atkCd=1/effAspd(p);sfx('dart');},
+    hold(p){const t=nearestTarget(p.x,p.y,320,null);let a;if(t){const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(320);faceTo(a);
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*1.7,mult:1+consumeSwift(),basic:true,spd:900,r:7,life:0.5,kind:'dart',big:true,pierce:true,src:p,pn:1,col:C.fire,burn:2}));
+      p.atkCd=0.5;sfx('laser');shake(1.5,0.05);},
+    sun(p,combo){spawnTurret(p,true,12*starFx(p).sunMul,p.x+p.fx*50,p.y+p.fy*50);},
+    moon(p,combo){team.overclock=8;buffAtk(0.1,8);ring(p.x,p.y,60,'#CFEAFF',0.5);sfx('skill');},
+    ult(p){const ml=(9+starFx(p).ultDur)*summonK();allies.push({kind:'mech',x:p.x-30,y:p.y,r:16,life:ml,max:ml,zap:0.6,src:p,dead:false});burstParts(p.x,p.y,C.fire,30,200);sfx('boom');},
+    entrance(p,pw){radial(p.x,p.y,130,p.atk*2.5*pw,{burn:2,knock:140,col:C.fire,src:p,pn:1});ring(p.x,p.y,130,C.fire,0.5);burstParts(p.x,p.y,C.fire,36,240);shake(4,0.14);sfx('boom');},
     update(p,dt){},
-    status(p){const l=[];const n=allies.filter(a=>a.kind==='turret').length;if(n)l.push(['#CFEAFF','TURRET · +20% DMG']);if(team.overclock>0)l.push(['#CFEAFF','OVERCLOCK '+team.overclock.toFixed(1)+'s']);return l;},
+    status(p){const l=[];const od=theoOver(p);if(od>0.005)l.push([C.fire,'OVERDRIVE +'+Math.round(od*100)+'% ATK']);if(team.eurekaT>0)l.push(['#CFEAFF','EUREKA · TURRETS +30% '+team.eurekaT.toFixed(1)+'s']);if(team.overclock>0)l.push(['#CFEAFF','OVERCLOCK '+team.overclock.toFixed(1)+'s']);return l;},
     sunUp:p=>{let m=0;for(const a of allies)if(a.kind==='turret')m=Math.max(m,a.life);return m;}, moonUp:p=>team.overclock},
   // ───────── Lucas: long-range shards, pins, Vow with Kairos
-  lucan:{chargeT:0.9,
-    tap(p){const t=nearestTarget(p.x,p.y,600,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(600);faceTo(a);
-      const st=comboN(p,4),mult=1+consumeSwift();
-      if(st===3){shard(p,Math.atan2(a.y,a.x),{dmg:p.atk*3.0,mult,basic:true,pierce:true,big:true,r:7,spd:1000,life:1,pn:1.4,col:'#E7F7FF'});finisherFx(p,'#BFE6FF');shake(2.5,0.08);p.atkCd=1.4/effAspd(p);sfx('heavy');return;}
-      shard(p,Math.atan2(a.y,a.x),{dmg:p.atk*1.2,mult,basic:true,spd:900,life:0.95,pn:0.8});p.atkCd=1/effAspd(p);sfx('dart');},
-    hold(p){const t=nearestTarget(p.x,p.y,660,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(660);faceTo(a);const ang=Math.atan2(a.y,a.x);
-      shard(p,ang,{dmg:p.atk*3.2,mult:1+consumeSwift(),basic:true,pierce:true,big:true,r:8,spd:1100,life:1,pn:2});
-      if(rand()<0.5){shard(p,ang+0.08,{dmg:p.atk*1.6,basic:true,pierce:true,big:true,r:6,spd:1100,life:1,pn:0.6,col:'#E7F7FF'});addText(p.x,p.y-38,'DOUBLE TAP',C.moon,9,{life:0.6});}
-      p.atkCd=0.6;sfx('laser');shake(2,0.06);},
-    sun(p,combo){const t=nearestTarget(p.x,p.y,600,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(600);faceTo(a);
-      shard(p,Math.atan2(a.y,a.x),{dmg:p.atk*2.2,skill:'sun',spd:1000,r:6,big:true,chain:3,chainR:180,chainK:0.9,col:'#BFE6FF'});sfx('laser');if(combo)p.cdmgT=6;},
-    moon(p,combo){const g=spawnGuard(p.x+p.fx*50,p.y+p.fy*50,true,10);g.decoy=true;g.hp=g.max=200;addShield(p.maxHp*0.12*starFx(p).shieldMul,6,false);p.critT=10;if(combo)p.cdmgT=6;ring(g.x,g.y,30,'#BFE6FF',0.5);sfx('block');},
-    ult(p){const at=aimPoint(p,500);zones.push({kind:'ice',x:at.x,y:at.y,r:140,t:3,max:3,src:p});sfx('break');shake(4,0.15);},
-    entrance(p,pw){const a=aimDir(500),b=Math.atan2(a.y,a.x);for(let i=0;i<5;i++)shard(p,b+(i-2)*0.16,{dmg:p.atk*0.9*pw,col:'#C8BEA8'});addShield(player.maxHp*0.08,5,false);},
-    update(p,dt){if(p.critT>0)p.critT-=dt;if(p.cdmgT>0)p.cdmgT-=dt;},
-    status(p){const l=[];if(p.critT>0)l.push([C.moon,'COMPOSURE '+p.critT.toFixed(1)+'s']);if(p.cdmgT>0)l.push(['#BFE6FF','CRIT DMG +50% '+p.cdmgT.toFixed(1)+'s']);if(inParty('kairos'))l.push(['#BFE6FF',team.vowUsed?'VOW · spent':'VOW · ready']);return l;},
-    sunUp:p=>0, moonUp:p=>p.critT||0},
+  lucan:{chargeT:2,
+    tap(p){const R=380,t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);comboN(p,4);
+      const ang=Math.atan2(a.y,a.x),mult=1+consumeSwift();
+      if(p.focusT>0){const v=inputVec(),m=Math.hypot(v.x,v.y),hx=m>0.2?v.x/m:p.fx||1,hy=m>0.2?v.y/m:p.fy||0;p.dodgeT=Math.max(p.dodgeT,0.12);p.dvx=hx*300;p.dvy=hy*300;
+        airShot(p,ang,{dmg:p.atk*1.1,mult,basic:true,skill:'moon',r:6,big:true,pn:1});p.gstep=(p.gstep||0)+1;
+        if(p.gstep>=2){p.gstep=0;if((p.gale||0)<2){p.gale=(p.gale||0)+1;addText(p.x,p.y-40,'GALE CHARGE '+p.gale,LU_AIR,10,{life:0.7});}}
+        p.atkCd=0.9/effAspd(p);sfx('dart');return;}
+      airShot(p,ang,{dmg:p.atk*0.7,mult,basic:true,pn:0.7});p.atkCd=1.25/effAspd(p);sfx('dart');},
+    hold(p){const R=420,t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);const ang=Math.atan2(a.y,a.x);
+      if(p.focusT>0&&(p.gale||0)>0){p.gale--;lucasCharged(p,ang,1+consumeSwift());}
+      else{const mult=1+consumeSwift();airShot(p,ang-0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});airShot(p,ang+0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});sfx('laser');}
+      p.atkCd=0.6;shake(2,0.06);},
+    sun(p,combo){const t=nearestTarget(p.x,p.y,500,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(500);faceTo(a);
+      shard(p,Math.atan2(a.y,a.x),{dmg:p.atk*2.2,skill:'sun',spd:1000,r:6,big:true,chain:3,chainR:220,chainK:0.9,chainSelf:true,col:'#D8C08A'});sfx('laser');if(combo)p.galeT=6;},
+    moon(p,combo){p.focusT=10;p.gstep=0;ring(p.x,p.y,40,LU_AIR,0.5);burstParts(p.x,p.y,LU_AIR,16,140);addText(p.x,p.y-40,'FOCUS',LU_AIR,11,{life:0.8});if(combo)p.galeT=6;sfx('spark');},
+    ult(p){const at=aimPoint(p,360);zones.push({kind:'tornado',x:at.x,y:at.y,r:170,t:5+starFx(p).ultDur,max:5+starFx(p).ultDur,acc:0,src:p});sfx('ult');shake(4,0.15);},
+    entrance(p,pw){zones.push({kind:'whirl',x:p.x,y:p.y,r:150*Math.min(1.3,pw),t:2,max:2,src:p});burstParts(p.x,p.y,LU_AIR,20,180);sfx('splash');},
+    update(p,dt){if(p.focusT>0){p.focusT-=dt;if(p.focusT<=0){p.gale=0;p.gstep=0;}}if(p.galeT>0)p.galeT-=dt;if(p.steadyT>0)p.steadyT-=dt;},
+    status(p){const l=[];if(p.focusT>0)l.push([LU_AIR,'FOCUS '+p.focusT.toFixed(1)+'s · GALE '+(p.gale||0)+'/2']);if(p.galeT>0)l.push(['#D8C08A','TAILWIND +20% '+p.galeT.toFixed(1)+'s']);if(p.steadyT>0)l.push([C.gold,'STEADY HAND '+p.steadyT.toFixed(1)+'s']);if(inParty('kairos'))l.push(['#BFE6FF',team.vowUsed?'VOW · spent':'VOW · ready']);return l;},
+    sunUp:p=>0, moonUp:p=>p.focusT||0},
   // ───────── Cassie: holy fire, healing, censer
   cass:{chargeT:0.55,
     tap(p){const a=aimDir(150);faceTo(a);meleeArc(a,68,1.15,p.atk*0.9,{basic:true,mult:1+consumeSwift(),burn:3,knock:80,pn:0.9,col:C.fire,src:p});p.atkCd=1/effAspd(p);sfx('slash');},
@@ -2837,7 +2854,8 @@ function castSkill(s){
   p.cd[s]=info.cd*starFx(p)[s==='sun'?'sunCd':'moonCd']*(1-Math.min(0.4,p.bfx.cdRed||0))*(s==='sun'&&msOn(p.id,10)?0.85:1)*(s==='moon'&&msOn(p.id,15)?0.85:1);sfx('skill');
   if(combo){
     p.lastSkill=null;
-    if(p.id==='noemi'){team.overheal=6;}
+    if(p.id==='noemi'){team.windT=6;}
+    if(p.id==='theo'){team.eurekaT=10;}
     if(tut)tut.combo++;setBanner(p.ch.kit.combo.name,'Aspect combo',1.3);sfx('aspect');shake(3,0.12);burstParts(p.x,p.y,C.gold,24,180);
   } else {p.lastSkill=s;p.lastSkillT=T;}
 }
@@ -2880,6 +2898,7 @@ function hurtPlayer(d){
     }
   }
   p.hp-=d;p.iframe=0.6;p.flash=0.15;shake(5,0.18);sfx('hurt');
+  if(p.id==='lucan'&&atk.down&&atk.t>0.2&&!(p.steadyT>0)){atk.t=0;addText(p.x,p.y-44,'INTERRUPTED',C.ash,9,{life:0.6});}
   addText(p.x,p.y-30,'-'+Math.round(d),C.danger,12);
   if(p.hp<=0){p.hp=0;memberDown(p);}
 }
@@ -2926,7 +2945,7 @@ function updateTeam(dt){
   const cdm=team.cdFast>0?2:1;
   if(state==='play'&&(aliveCount()>0||(boss&&!boss.dead))){gainPn(2.0*dt);for(const m of team.members)if(!m.down&&(m.id==='bram'||m.id==='noemi'||m.id==='dess'))m.pn=Math.min(team.maxPn,(m.pn||0)+1.0*dt*(m===player?1:0.4));}
   team.swapCd-=dt;
-  for(const k of ['tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
+  for(const k of ['windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
   if(team.shield){team.shield.t-=dt;if(team.shield.t<=0||team.shield.hp<=0)team.shield=null;}
   for(const m of team.members){
     m.cd.sun=Math.max(0,m.cd.sun-dt*cdm);m.cd.moon=Math.max(0,m.cd.moon-dt*cdm);m.entCd-=dt;
@@ -2954,14 +2973,14 @@ function updateShots(dt){
     playerHit(hitT,s.dmg,{...(s.o||{}),from:{x:s.x-s.vx*0.05,y:s.y-s.vy*0.05},basic:s.basic,mult:s.mult,pn:s.pn,mark:s.mark,ana:s.ana,burn:s.burn,knock:{x:s.vx/sp,y:s.vy/sp,f:s.knock},col:s.col,src:s.src});
     sfx('hit');for(let i=0;i<3;i++)part(s.x,s.y,rr(-80,80),rr(-80,80),0.22,s.col,1.6);
     if(s.ana)addText(hitT.x,hitT.y-(hitT.r||20)-14,'ANALYZED',C.mercury,10);
-    if(s.o&&s.o.chain>0){let from=hitT,left=s.o.chain;const hs=new Set([hitT]);while(left-->0){let nb=null,bd=s.o.chainR||110;for(const e of allTargets()){if(hs.has(e))continue;const dd2=Math.hypot(e.x-from.x,e.y-from.y);if(dd2<bd){bd=dd2;nb=e;}}if(!nb)break;hs.add(nb);playerHit(nb,s.dmg*(s.o.chainK||0.6),{src:s.src,col:s.col,skill:s.o.skill});beams.push({a:{x:from.x,y:from.y},b:nb,life:0.15,col:s.col});from=nb;}}
+    if(s.o&&s.o.chain>0){let from=hitT,left=s.o.chain;const hs=new Set([hitT]);while(left-->0){let nb=null,bd=s.o.chainR||110;for(const e of allTargets()){if(hs.has(e))continue;const dd2=Math.hypot(e.x-from.x,e.y-from.y);if(dd2<bd){bd=dd2;nb=e;}}if(!nb&&s.o.chainSelf&&from&&!from.dead)nb=from;if(!nb)break;hs.add(nb);playerHit(nb,s.dmg*(s.o.chainK||0.6),{src:s.src,col:s.col,skill:s.o.skill});beams.push({a:{x:from.x,y:from.y},b:nb,life:0.15,col:s.col});from=nb;}}
     if(!s.pierce||(s.o&&s.o.maxHits&&s.hit.size>=s.o.maxHits))s.life=0;
   }
   shots=shots.filter(s=>s.life>0);
 }
 const MEMORY_LINES=['“…don’t forget the bread…”','“Happy birthday, Lili.”','“I’ll be home by six.”','“Look, the river froze!”','“Sorry. I’m so sorry.”','“Hold my hand, okay?”'];
 function updSummon(a,dt){
-  const ov=team.overclock>0?1.5:1,src=a.src||player,sm=starFx(src).summonMul;
+  const ov=(team.overclock>0?1.5:1)*(inParty('noemi')&&inParty('theo')?1.1:1),src=a.src||player,sm=starFx(src).summonMul;
   if(a.kind==='spirit'){a.ang+=dt*1.6;const tx=player.x+Math.cos(a.ang)*34,ty=player.y-8+Math.sin(a.ang)*22;a.x+=(tx-a.x)*Math.min(1,dt*5);a.y+=(ty-a.y)*Math.min(1,dt*5);
     a.zap-=dt*ov;if(a.zap<=0){a.zap=0.75;const t=nearestTarget(a.x,a.y,170,null);if(t){playerHit(t,src.atk*0.55*sm,{src,col:'#9BD4FF',summon:true});beams.push({a,b:t,life:0.15,col:'#9BD4FF'});}}
     if(a.life<=0){a.dead=true;burstParts(a.x,a.y,'#9BD4FF',8,80);if(rand()<0.2){buffAtk(0.1,3);addText(player.x,player.y-46,pick(MEMORY_LINES),'#CFEAFF',9,{life:1.6});}}
@@ -3009,8 +3028,9 @@ function updateZones(dt){
       z.acc=(z.acc||0)+dt;if(z.acc>=0.3){z.acc=0;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.4*(z.dm||1),{burn:2,src:z.src,col:C.fire,skill:'sun'});}
     } else if(z.kind==='soak'){for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.soakUntil=T+0.3;if(t!==boss)t.slowT=Math.max(t.slowT||0,0.3);if(z.mark)t.markT=Math.max(t.markT||0,1);}
     } else if(z.kind==='slowpool'){for(const e of enemies)if(!e.dead&&dist(e,z)<z.r)e.slowT=Math.max(e.slowT,0.3);
-    } else if(z.kind==='ice'){for(const e of enemies)if(!e.dead&&dist(e,z)<z.r+e.r){e.stunT=Math.max(e.stunT,0.2);e.st='stun';}
-      if(z.t<=0&&!z.done){z.done=true;radial(z.x,z.y,z.r,z.src.atk*4.5,{skill:'ult',src:z.src,col:'#BFE6FF',knock:160});burstParts(z.x,z.y,'#E7F7FF',50,260);shake(6,0.25);sfx('break');}
+    } else if(z.kind==='whirl'||z.kind==='tornado'){const big=z.kind==='tornado';
+      for(const e of enemies){if(e.dead||e===boss||e.type==='champion'||(!big&&e.elite))continue;const dx=z.x-e.x,dy=z.y-e.y,d=Math.hypot(dx,dy);if(d<z.r+e.r&&d>8){const k=Math.min(1,(big?180:150)*dt/d);e.x+=dx*k;e.y+=dy*k;}}
+      if(big){z.acc+=dt;if(z.acc>=0.8){z.acc-=0.8;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.windUntil=T+5;playerHit(t,z.src.atk*0.9,{skill:'ult',src:z.src,col:LU_AIR});}burstParts(z.x,z.y,LU_AIR,10,160);}}
     } else if(z.kind==='decree'){
       for(const e of enemies)if(!e.dead&&dist(e,z)<z.r){e.slowT=Math.max(e.slowT,0.2);e.noHeal=0.3;}
       if(boss&&!boss.dead&&dist(boss,z)<z.r)boss.noHeal=0.3;
@@ -11064,7 +11084,9 @@ function drawWorld(){
     else if(z.kind==='smoke'){for(let i=0;i<9;i++){const a=i/9*TAU+T*0.3,rr2=z.r*(0.3+0.5*((i*7)%5)/5);c.fillStyle=alpha('#C9BFA8',0.3*fa);circ(c,z.x+Math.cos(a)*rr2,z.y+Math.sin(a)*rr2*0.7,z.r*0.42);c.fill();}}
     else if(z.kind==='slowpool'){c.fillStyle=alpha(C.water,0.18*fa);ell(c,z.x,z.y,z.r,z.r*0.6);c.fill();}
     else if(z.kind==='soak'){c.fillStyle=alpha(C.water,0.16*fa);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha('#BFE6FF',0.5*fa);c.lineWidth=1.5;circ(c,z.x,z.y,z.r*(0.9+0.05*Math.sin(T*3)));c.stroke();}
-    else if(z.kind==='ice'){c.fillStyle=alpha('#9A8F7C',0.35);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha('#D8CFBE',0.8);c.lineWidth=2;circ(c,z.x,z.y,z.r*(0.8+k*0.2));c.stroke();for(let i=0;i<8;i++){const a=i/8*TAU;c.fillStyle='#E7F7FF';c.fillRect(z.x+Math.cos(a)*z.r*0.6-2,z.y+Math.sin(a)*z.r*0.6-6,4,8);}}
+    else if(z.kind==='whirl'||z.kind==='tornado'){const big=z.kind==='tornado',fa2=Math.min(1,z.t*2);c.fillStyle=alpha('#CFEFE6',(big?0.12:0.08)*fa2);circ(c,z.x,z.y,z.r);c.fill();c.lineWidth=2;
+      for(let i=0;i<(big?5:3);i++){const rr2=z.r*(0.25+i*0.17),sp=T*(big?6:8)*(i%2?-1:1)+i;c.strokeStyle=alpha('#E8FFF6',(0.55-i*0.07)*fa2);c.beginPath();c.arc(z.x,z.y,rr2,sp,sp+Math.PI*1.2);c.stroke();}
+      if(big){for(let i=0;i<6;i++){const h=i*12,w=10+i*6,o2=Math.sin(T*5+i)*4;c.strokeStyle=alpha('#FFFFFF',0.5*fa2);c.beginPath();c.ellipse(z.x+o2,z.y-h,w,w*0.3,0,0,TAU);c.stroke();}}}
     else if(z.kind==='decree'){c.fillStyle=alpha(C.jupiter,0.06*fa);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha(C.jupiter,0.7*fa);c.lineWidth=2;c.setLineDash([10,4,2,4]);circ(c,z.x,z.y,z.r);c.stroke();c.setLineDash([]);
       c.strokeStyle=alpha(C.jupiter,0.35*fa);c.lineWidth=1.5;c.beginPath();c.moveTo(z.x-16,z.y-6);c.lineTo(z.x+16,z.y-6);c.moveTo(z.x,z.y-12);c.lineTo(z.x,z.y+10);c.moveTo(z.x-16,z.y-6);c.lineTo(z.x-20,z.y+2);c.lineTo(z.x-12,z.y+2);c.closePath();c.moveTo(z.x+16,z.y-6);c.lineTo(z.x+12,z.y+2);c.lineTo(z.x+20,z.y+2);c.closePath();c.stroke();
       c.beginPath();c.arc(z.x,z.y,z.r+4,-Math.PI/2,-Math.PI/2+TAU*k);c.stroke();}}
@@ -11307,7 +11329,7 @@ function drawBigStamp(){
 }
 
 // ═══════════════════════════════════════════ test hook (playtesting only)
-if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
+if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),kit:()=>KITS[player.id],zones:()=>zones,cast:k=>k==='ult'?castUlt():castSkill(k),swapTo:i=>swapTo(i,{forced:true}),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
   info:()=>({state,mode:run&&run.mode,party:run&&run.party,active:player&&player.id,roomNo:run&&run.roomNo,room:room&&room.def.id,
     hp:team&&team.members.map(m=>m.down?'down':Math.round(m.hp)),pn:team&&Math.round(team.pn),shield:team&&team.shield&&Math.round(team.shield.hp),
     cd:player&&{sun:+player.cd.sun.toFixed(1),moon:+player.cd.moon.toFixed(1)},allies:allies.length,zones:zones.map(z=>z.kind),enemies:enemies.length,
