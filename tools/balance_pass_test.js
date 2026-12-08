@@ -63,7 +63,7 @@ const {chromium,devices}=require('playwright'),serve=require('./serve');
  const ag=await p.evaluate(async()=>{const q=__sf.p();for(const e of __sf.en())e.dead=true;__sf.room().spawnCd=999;q.x=200;q.y=220;q.fx=1;q.fy=0;
    const es=[0,1,2].map(i=>{const e=__sf.mk('hothead',300+i*40,220,{instant:true,elite:null});e.spawnT=0;e.hp=e.maxHp=1e5;e.spd=0;e.kx=0;return e;});
    q.atkCd=0;__sf.tap();await new Promise(r=>setTimeout(r,500));return es.map(e=>e.hp<1e5);});
- ok(ag[0]&&ag[1]&&!ag[2],'Agnes tap passes through exactly 2 Vices ('+ag.join(',')+')');
+ ok(ag[0]&&!ag[1]&&!ag[2],'Agnes tap hits a single Vice (no pierce) ('+ag.join(',')+')');
  const rip=await p.evaluate(()=>{__sf.battle(['kairos','ines','bram'],'rift_earth',8,{tier:1});return __sf.p().ch.kit.sun.cd;});
  ok(rip===6,'Riptide cooldown 6 s (was 5)');
  ok(await p.evaluate(()=>__sf.p().ch.kit.sun.desc.includes('2.5s')),'Riptide window text 2.5 s');

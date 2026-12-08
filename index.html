@@ -1374,17 +1374,17 @@ const CHARS={
       p2:{name:'Pull of the Tide',desc:'Slowed Vices he hits take 10% more damage from the whole team for 3s.'}}},
   ines:{id:'ines',name:'Sgt. Agnes Calder',short:'Agnes',role:'Sub DPS · Sniper',roleKey:'sub',col:'#E0A040',who:'31 · sergeant, Meridian Garrison',
     blurb:'Dry, sharp and always in control. Would never admit she looks after her squad like an older sister.',
-    sun:'Capricorn',moon:'Scorpio',rising:'Sagittarius',aspect:'Sextile',atkLabel:'RIFLE',
-    hp:85,atk:13,def:0.08,aspd:1.25,spd:150,range:'Long',bars:{HP:2,ATK:5,DEF:1,ASPD:1,SPD:3,RANGE:5},
-    rulers:{saturn:'Capricorn Sun',mars:'Scorpio Moon',jupiter:'Sagittarius Rising'},
-    mech:'Spotted: marked enemies take +15% damage from everyone. On the bench, she keeps sniping.',
+    sun:'Capricorn',moon:'Scorpio',rising:'Virgo',aspect:'Sextile',atkLabel:'RIFLE',
+    hp:85,atk:13,def:0.08,aspd:1.0,spd:150,range:'Long',bars:{HP:2,ATK:5,DEF:1,ASPD:1,SPD:3,RANGE:5},
+    rulers:{saturn:'Capricorn Sun',mars:'Scorpio Moon',mercury:'Virgo Rising'},
+    mech:'Spotter: she Spots enemies with her skills. After her combo, Spotted enemies take +15% damage from everyone. On the bench, she keeps sniping.',
     kit:{
-      entrance:{name:'Overwatch Drop',el:'Fire',desc:'Fires a piercing shot at each of up to 3 nearby enemies as she lands (aims itself). Everything hit is Spotted.'},
-      basic:{name:'Rifle',tap:'Slow, heavy shots that aim themselves and pass through up to 2 enemies. If you’re moving, she skips a short step in that direction with each shot.',hold:'Headshot: a charged piercing shot that aims at the nearest enemy and always crits on Spotted enemies.'},
-      sun:{name:'Flare',short:'FLARE',el:'Earth',cd:9,dur:0,desc:'A flare round that Spots every enemy in a wide area. Spotted enemies take 15% more damage from everyone.'},
-      moon:{name:'Soaking Round',short:'SOAK',el:'Water',cd:11,dur:5,desc:'Fires a water shell and rolls back. The splash leaves a pool for 5s: enemies in it are slowed and take 10% more damage.'},
-      combo:{name:'Sextile · Crossfire',desc:'Flare then Soak: the pool Spots too. Soak then Flare: the flare explodes for damage.'},
-      ult:{name:'Killzone',short:'KILLZONE',dur:3,desc:'For 3s, on or off the field, she fires a heavy shot every 0.8s at the toughest enemy and Spots it.'},
+      entrance:{name:'Overwatch Drop',el:'Earth',desc:'Fires a piercing shot at each of up to 3 nearby enemies as she lands (aims itself). Everything hit is Spotted.'},
+      basic:{name:'Rifle',tap:'Slow, heavy single shots at an enemy anywhere on the map. Aims itself.',hold:'Piercing Shot: a charged shot that passes through every enemy in the line and always crits on Spotted enemies.'},
+      sun:{name:'Spotter Fan',short:'FAN',el:'Earth',cd:9,dur:0,desc:'Fires 5 rounds in a fan. Every enemy hit takes damage and is Spotted for 8s.'},
+      moon:{name:'Soak Grenade',short:'GRENADE',el:'Water',cd:11,dur:5,desc:'Lobs a water grenade. It bursts and leaves a pool for 5s: enemies in it are slowed and take 10% more damage.'},
+      combo:{name:'Sextile · Crossfire',desc:'Using both skills in a row: for 8s, Spotted enemies take 15% more damage from everyone.'},
+      ult:{name:'Killzone',short:'KILLZONE',dur:5,desc:'For 5s, on or off the field, she fires a heavy shot every 0.8s at the toughest enemy and Spots it.'},
       p1:{name:'Overwatch',desc:'While on the bench she snipes the strongest Spotted enemy (or the closest one) every 2 seconds.'},
       p2:{name:'Sergeant',desc:'While she is in the party, switching characters recharges faster (1s → 0.7s).'}}},
   bram:{id:'bram',name:'Big Boy Bram',role:'Shielder · Control',roleKey:'shield',col:'#B08A52',who:'25 · corporal, Meridian Garrison',
@@ -1659,8 +1659,8 @@ const STARS={
     10:[['Flood','Riptide hits 35% harder.',{sunMul:1.35}],['Still Water','Shell’s counter hits 50% harder.',{moonMul:1.5}]],
     15:[['Deep Shell','Shell recharges 25% faster.',{moonCd:0.75}],['High Tide','All his skills hit 15% harder.',{sunMul:1.15,moonMul:1.15}]],
     20:[['Overtime','Overflow lasts 3s longer.',{ultDur:3}],['Final Second','Overflow damage hits 25% harder.',{ultMul:1.25,basicMul:1.05}]]},
-  ines:{5:[['Steady Aim','Basic shots hit 20% harder.',{basicMul:1.2}],['Spotter','Flare recharges 25% faster.',{sunCd:0.75}]],
-    10:[['Hot Flare','Flare explosions hit 50% harder.',{sunMul:1.5}],['Deep Water','Soaking Round recharges 25% faster.',{moonCd:0.75}]],
+  ines:{5:[['Steady Aim','Basic shots hit 20% harder.',{basicMul:1.2}],['Quick Fan','Spotter Fan recharges 25% faster.',{sunCd:0.75}]],
+    10:[['Heavy Fan','Spotter Fan hits 50% harder.',{sunMul:1.5}],['Deep Water','Soak Grenade recharges 25% faster.',{moonCd:0.75}]],
     15:[['Patience','Every hit she lands deals 10% more.',{basicMul:1.1,sunMul:1.1}],['Field Medic','Healing on her is 25% stronger.',{healMul:1.25}]],
     20:[['Long Watch','Killzone lasts 2s longer.',{ultDur:2}],['Overkill','Damage during Killzone +20%.',{ultMul:1.2,basicMul:1.05}]]},
   bram:{5:[['Heavy Hands','Bashes fill Stagger 30% faster.',{basicMul:1.3}],['Big Wall','Walls are 40% tougher and last longer.',{sunMul:1.4}]],
@@ -1691,8 +1691,8 @@ const STARS={
 const KIT_INFO={
   kairos:{tldr:'Main damage. Close range, a 3-hit combo, two dashes, and Ultimates full of finishers. His hits slow Vices and make them take more damage from everyone.',
     entrance:['Copies an Entrance ×120%'],basic:['100% ×2, 3rd: 200% spin','Hold: jump + 220% spin'],sun:['Dash 300% ×2','Slow trail'],moon:['Pulse 120% · ATK +10%','Counter 320%'],ult:['Stops time 3s','10 finishers · +35% dmg']},
-  ines:{tldr:'Sniper sub-DPS. Spot enemies so the whole team hits 15% harder, soak them to slow them, then switch out: she keeps sniping.',
-    entrance:['Up to 3 piercing shots 160%','Spots'],basic:['180% ATK per shot, passes through 2','Hold: 200% pierce, crits on Spotted'],sun:['Spots an area (+15%)','Combo: explosion 250%'],moon:['Water pool 5s','Slow · +10% damage taken'],ult:['3s: 240% shot every 0.8s','Works off-field']},
+  ines:{tldr:'Sniper sub-DPS. Slow shots that reach across the map. Fan to Spot, grenade to soak, combo so the team hits Spotted enemies 15% harder; then switch out, she keeps sniping.',
+    entrance:['Up to 3 piercing shots 160%','Spots'],basic:['220% per shot, any range','Hold: 240% pierce, crits on Spotted'],sun:['5-round fan 100% each','Spots 8s'],moon:['Grenade 120% · pool 5s','Slow · +10% damage taken'],ult:['5s: 240% shot every 0.8s','Works off-field']},
   bram:{tldr:'The wall. Light damage, big shields, knockback and Stagger. Even on the bench he stumbles into enemies every 4s.',
     entrance:['Earth shockwave 240%','Big knockback'],basic:['5-hit combo','5th: slam 200%','Hold: 220% + stun'],sun:['Clay Bram decoy','Blocks bullets'],moon:['Shield 40% of Bram’s HP'],ult:['Slam 500%','Dome 6s · team +15% dmg']},
   noemi:{tldr:'The doctor. Heals, boosts attack, does little damage. Hold to heal whoever is lowest, even on the bench.',
@@ -1718,7 +1718,7 @@ const CHAR_FIT={
 };
 const CHAR_HOW={
   kairos:['Stay close and keep cutting. Every hit slows Vices; slowed Vices take more from the whole team.',['Riptide twice through a group','Shell, then 3 finishers','Ult: freeze time, finish everything']],
-  ines:['Stay far back. Spot and soak enemies so everyone hits harder, then switch out: she keeps sniping.',['Flare a group','Soak them','Killzone works from the bench']],
+  ines:['Stay far back. Fan to Spot, grenade the group, and combo so everyone hits Spotted enemies harder. Then switch out: she keeps sniping.',['Spotter Fan a group','Soak Grenade them','Killzone works from the bench']],
   bram:['Light damage only: knock enemies away, stun them, and shield whoever fights next.',['Wall in front of shooters','Hold the Line','switch to damage']],
   noemi:['Heal and buff, then switch out. Her darts soak Vices in chemicals that hurt over time.',['Triage before a big fight','Field when it gets messy','Code Blue to undo a disaster']],
   theo:['Drop a turret, then switch out and let it work. Hold attack to pierce a whole line.',['Sun: turret','Moon: Overclock','Hold: Searing Beam']],
@@ -2233,7 +2233,7 @@ function playerHit(t,dmg,o={}){
   if(o.summon&&src&&src.id==='theo'&&team.eurekaT>0)m*=1.3;
   if(sfx2.dmgPct)bonus+=sfx2.dmgPct;
   if(sfx2.heat&&t.burnT>0)bonus+=sfx2.heat;
-  if(t.markT>0)vuln+=0.15;
+  if(t.markT>0&&(!t.agSpot||team.crossT>0))vuln+=0.15;
   if(t.anaT>0)vuln+=0.15;
   if(t.dmarkUntil>T)vuln+=0.1;
   if(t.soakUntil>T)vuln+=0.1;
@@ -2266,7 +2266,7 @@ function playerHit(t,dmg,o={}){
   if(o.kslow&&t!==boss){t.slowT=Math.max(t.slowT||0,1.5);t.kslowUntil=T+3;}
   if(o.kslow&&t===boss)t.kslowUntil=T+3;
   if(o.burn){t.burnT=Math.max(t.burnT||0,o.burn);t.burnDmg=Math.max(t.burnDmg||0,src&&src.id==='cass'?src.atk*0.5:o.mburn?(src.atk||10)*0.35:3);t.burnMul=Math.max(t.burnMul||1,1+(sfx2.burnMult||0));}
-  if(o.mark) t.markT=6*debuffK();
+  if(o.mark){t.markT=Math.max(t.markT||0,(o.markDur||6)*debuffK());t.agSpot=!!(src&&src.id==='ines');}
   if(o.ana) t.anaT=8;
   if(o.indict){t.ind=Math.min(3,(t.ind||0)+o.indict);t.indT=8;}
   {const big=dmg>=(player.atk||10)*2.2||o.crit;sfx(big?'impactBig':'impact');for(let i=0;i<(big?7:3);i++)part(t.x+rr(-4,4),t.y-6+rr(-4,4),rr(-160,160),rr(-160,90),0.18,'#FFFFFF',big?2.4:1.6);if(big&&slowReal<=0&&!vol.fxLow)slowReal=0.045;}
@@ -2563,7 +2563,7 @@ function nearestTarget(x,y,maxD,ex){
   if(boss&&!boss.dead&&boss.entering<=0&&!(ex&&ex.has(boss))){const d=Math.hypot(boss.x-x,boss.y-y)-boss.r;if(d<bd){bd=d;best=boss;}}
   return best;
 }
-const AGNES_TAP=1.8;
+const AGNES_TAP=2.2;
 const RIP_WIN=2.5,RIP_RANGE=400,RIP_DIST=170;
 function ripValid(t){return t&&!t.dead&&(t===boss?t.entering<=0:t.spawnT<=0&&enemies.includes(t));}
 // every cast (first or second dash) goes for the nearest real enemy at that moment, and the dash
@@ -2737,18 +2737,14 @@ const KITS={
     sunUp:p=>p.ripWin||0, moonUp:p=>p.counterT},
   // ───────── Agnes: sniper, Spotted, off-field overwatch
   ines:{chargeT:0.6,
-    tap(p){const R=560;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);
-      {const v=inputVec(),m=Math.hypot(v.x,v.y);if(m>0.2){p.dodgeT=Math.max(p.dodgeT,0.12);p.dvx=v.x/m*300;p.dvy=v.y/m*300;}}
-      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*AGNES_TAP,mult:1+consumeSwift(),basic:true,spd:950,r:4,life:0.75,kind:'arrow',big:true,src:p,pn:0.9,col:'#FFD38A',knock:110,pierce:true,maxHits:2}));p.atkCd=1/effAspd(p);sfx('heavy');shake(1.5,0.04);},
-    hold(p){const R=600;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*2.0,mult:1+consumeSwift(),basic:true,spd:1100,r:6,life:0.8,pierce:true,big:true,kind:'arrow',src:p,pn:2,col:'#FFE6A3',knock:200,critMarked:true}));p.atkCd=0.5;sfx('laser');shake(3,0.08);},
-    sun(p,combo){const at=aimPoint(p,420);let n=0;for(const t of allTargets())if(Math.hypot(t.x-at.x,t.y-at.y)<130){t.markT=8*debuffK();n++;}
-      ring(at.x,at.y,130,C.gold,0.6);burstParts(at.x,at.y,C.gold,20,160);
-      if(combo){radial(at.x,at.y,120,p.atk*2.5,{skill:'sun',col:C.gold,src:p});shake(4,0.12);}
-      sfx('spark');},
-    moon(p,combo){const at=aimPoint(p,300);zones.push({kind:'soak',x:at.x,y:at.y,r:90,t:5*debuffK(),max:5*debuffK(),mark:combo,src:p});radial(at.x,at.y,90,p.atk*1.2,{skill:'moon',slow:2,col:C.water,src:p,mark:combo});
-      burstParts(at.x,at.y,C.water,22,170);
-      const bx=-p.fx,by=-p.fy;p.dodgeT=0.18;p.dvx=bx*420;p.dvy=by*420;p.iframe=Math.max(p.iframe,0.3);sfx('splash');},
-    ult(p){team.killzone=3+starFx(p).ultDur;for(const m of team.members)if(m.id==='ines')m.kzT=0;sfx('ult');},
+    tap(p){const R=2400;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*AGNES_TAP,mult:1+consumeSwift(),basic:true,spd:1300,r:5,life:2.2,kind:'arrow',big:true,src:p,pn:1,col:'#6FE0FF',knock:110}));p.atkCd=1.5/effAspd(p);sfx('heavy');shake(1.5,0.04);},
+    hold(p){const R=2400;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*2.4,mult:1+consumeSwift(),basic:true,spd:1500,r:7,life:2.2,pierce:true,big:true,kind:'arrow',src:p,pn:2,col:'#BFF4FF',knock:200,critMarked:true}));p.atkCd=0.6;sfx('laser');shake(2.5,0.06);},
+    sun(p,combo){const t=nearestTarget(p.x,p.y,700,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(600);faceTo(a);const b=Math.atan2(a.y,a.x);
+      for(let i=0;i<5;i++)shots.push(mkShot(p.x,p.y-8,b+(i-2)*0.22,{dmg:p.atk*1.0,skill:'sun',spd:1100,r:5,life:0.6,kind:'arrow',pierce:true,mark:true,markDur:8,src:p,pn:0.6,col:C.gold}));
+      ring(p.x,p.y-8,30,C.gold,0.3);shake(2,0.06);sfx('heavy');},
+    moon(p,combo){const at=aimPoint(p,320);zones.push({kind:'nade',x:at.x,y:at.y,sx:p.x,sy:p.y-10,r:95,t:0.45,max:0.45,src:p});sfx('dodge');},
+    ult(p){team.killzone=5+starFx(p).ultDur;for(const m of team.members)if(m.id==='ines')m.kzT=0;sfx('ult');},
     entrance(p,pw){const ts=allTargets().filter(t=>Math.hypot(t.x-p.x,t.y-p.y)<420).sort((m,n)=>Math.hypot(m.x-p.x,m.y-p.y)-Math.hypot(n.x-p.x,n.y-p.y)).slice(0,3);
       const angs=ts.length?ts.map(t=>Math.atan2(t.y-(p.y-8),t.x-p.x)):[Math.atan2(aimDir(600).y,aimDir(600).x)];
       for(const ang of angs)shots.push(mkShot(p.x,p.y-8,ang,{dmg:p.atk*1.6*pw,spd:1000,pierce:true,mark:true,big:true,r:6,kind:'arrow',src:p,pn:0.5,col:'#FFD38A'}));sfx('heavy');},
@@ -2922,6 +2918,7 @@ function castSkill(s){
     p.lastSkill=null;
     if(p.id==='noemi'){team.windT=6;}
     if(p.id==='cass'){team.heresyT=6;}
+    if(p.id==='ines'){team.crossT=8;}
     if(p.id==='theo'){team.eurekaT=10;}
     if(tut)tut.combo++;setBanner(p.ch.kit.combo.name,'Aspect combo',1.3);sfx('aspect');shake(3,0.12);burstParts(p.x,p.y,C.gold,24,180);
   } else {p.lastSkill=s;p.lastSkillT=T;}
@@ -3011,7 +3008,7 @@ function updateTeam(dt){
   const cdm=team.cdFast>0?2:1;
   if(state==='play'&&(aliveCount()>0||(boss&&!boss.dead))){gainPn(2.0*dt);for(const m of team.members)if(!m.down&&(m.id==='bram'||m.id==='noemi'||m.id==='dess'))m.pn=Math.min(team.maxPn,(m.pn||0)+1.0*dt*(m===player?1:0.4));}
   team.swapCd-=dt;
-  for(const k of ['heresyT','absT','windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
+  for(const k of ['crossT','heresyT','absT','windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
   if(team.shield){team.shield.t-=dt;if(team.shield.t<=0||team.shield.hp<=0)team.shield=null;}
   for(const m of team.members){
     m.cd.sun=Math.max(0,m.cd.sun-dt*cdm);m.cd.moon=Math.max(0,m.cd.moon-dt*cdm);m.entCd-=dt;
@@ -3094,6 +3091,7 @@ function updateZones(dt){
       for(const e of enemies)if(!e.dead&&dist(e,z)<z.r)e.slowT=Math.max(e.slowT,0.2);
     } else if(z.kind==='fire'){
       z.acc=(z.acc||0)+dt;if(z.acc>=0.3){z.acc=0;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.4*(z.dm||1),{burn:2,src:z.src,col:C.fire,skill:'sun'});}
+    } else if(z.kind==='nade'){if(z.t<=0&&!z.done){z.done=true;radial(z.x,z.y,z.r,z.src.atk*1.2,{skill:'moon',slow:2,col:C.water,src:z.src});burstParts(z.x,z.y,C.water,28,200);shake(3,0.1);sfx('splash');zones.push({kind:'soak',x:z.x,y:z.y,r:z.r,t:5*debuffK(),max:5*debuffK(),src:z.src});}
     } else if(z.kind==='soak'){for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.soakUntil=T+0.3;if(t!==boss)t.slowT=Math.max(t.slowT||0,0.3);if(z.mark)t.markT=Math.max(t.markT||0,1);}
     } else if(z.kind==='slowpool'){for(const e of enemies)if(!e.dead&&dist(e,z)<z.r)e.slowT=Math.max(e.slowT,0.3);
     } else if(z.kind==='halo'){z.x=player.x;z.y=player.y;z.acc+=dt;if(z.acc>=1){z.acc-=1;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.6,{src:z.src,col:C.fire,skill:'sun',gb:25,gel:'fire'});}
@@ -9484,7 +9482,17 @@ function dessBack(g,step){
 const IP={skin:'#E2B898',skinSh:'#C49478',top:'#1E1C22',topHi:'#2A2830',navy:'#2A3A6A',navySh:'#1C2A50',navyHi:'#3E5290',hair:'#16141E',hairHi:'#2E2C3E',glove:'#1A1818',pad:'#3A3434',strap:'#14121A',sigil:'#C7D5E8',gun:'#1A1A1E',stock:'#3A3236'};
 function iLegs(g,step){figLegs(g,step,'#2A221E','#1A1614');g.fillStyle=IP.pad;g.fillRect(-4.4,5.4+step,3.6,2);g.fillRect(1,5.4-step,3.6,2);g.fillStyle='rgba(255,255,255,0.18)';g.fillRect(-4.4,5.4+step,3.6,0.5);g.fillRect(1,5.4-step,3.6,0.5);
   g.fillStyle='#4A4440';g.fillRect(-4.9,8.4+step,4.6,0.8);g.fillRect(0.6,8.4-step,4.6,0.8);}
-function iRifle(g,x,y,rot,alpha){if(UNARMED)return;g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha*=alpha||1;g.fillStyle=IP.gun;g.fillRect(-1.1,-27,2.2,25);g.fillStyle=IP.stock;g.fillRect(-1.7,-3,3.4,7);g.fillStyle='#0E0E12';g.fillRect(-1.9,-16,3.8,5);g.fillStyle='#5A6A8A';g.fillRect(-1.2,-15.4,1.2,1.2);g.fillStyle='#2A2A30';g.fillRect(-1.4,-28,2.8,2);g.restore();}
+// her rifle: a sleek blue long rifle with cyan glow lines, drawn along +x from the grip (0,0)
+const GP={dk:'#121A2C',body:'#2C4A7A',hi:'#4A78B8',lite:'#8CB8EC',glow:'#6FE0FF',metal:'#3A4458'};
+function iGun(g){g.fillStyle=GP.dk;g.beginPath();g.moveTo(-8.6,-1.6);g.lineTo(-2,-2.6);g.lineTo(13,-2.6);g.lineTo(14.6,-1.2);g.lineTo(14.6,1.4);g.lineTo(2.4,1.4);g.lineTo(0.8,3.6);g.lineTo(-8.6,2.4);g.closePath();g.fill();
+  g.fillStyle=GP.body;g.beginPath();g.moveTo(-8,-1.1);g.lineTo(-2,-2.1);g.lineTo(12.6,-2.1);g.lineTo(14,-0.9);g.lineTo(14,0.9);g.lineTo(2.2,0.9);g.lineTo(0.6,3);g.lineTo(-8,1.9);g.closePath();g.fill();
+  g.fillStyle=GP.hi;g.fillRect(-1.6,-2.1,13.6,0.9);g.fillStyle=GP.lite;g.fillRect(0,-2.1,8,0.4);
+  g.fillStyle=GP.metal;g.fillRect(14,-0.9,9,1.6);g.fillStyle=GP.dk;g.fillRect(22.4,-1.3,2.2,2.4);g.fillStyle=GP.glow;g.fillRect(23,-0.5,1.6,0.9);
+  g.fillStyle=GP.glow;g.fillRect(2,-0.3,9,0.6);g.fillRect(-6.6,0.2,3.6,0.5);
+  g.fillStyle=GP.dk;g.fillRect(1.6,-5.4,7.6,2.6);g.fillStyle=GP.body;g.fillRect(2,-5,6.8,1.8);g.fillStyle=GP.glow;g.fillRect(8.2,-4.8,0.8,1.4);
+  g.fillStyle=GP.dk;g.beginPath();g.moveTo(-0.6,1);g.lineTo(1.8,1);g.lineTo(1,5.2);g.lineTo(-1.2,5.2);g.closePath();g.fill();
+  g.fillStyle=GP.dk;g.fillRect(9.4,1.2,2.4,2.4);}
+function iRifle(g,x,y,rot,alpha){if(UNARMED)return;g.save();g.translate(x,y);g.rotate(rot-Math.PI/2);g.globalAlpha*=alpha||1;g.scale(0.95,0.95);g.translate(6,0);iGun(g);g.restore();}
 function iCape(g,full){g.fillStyle=IP.navySh;g.beginPath();g.moveTo(-7.6,-7.4);g.lineTo(7.6,-7.4);
   if(full){g.lineTo(8.6+SW*0.3,8.6);g.lineTo(6.4,7);g.lineTo(4.6+SW*0.3,9.8);g.lineTo(2.4,7.6);g.lineTo(0.4+SW*0.3,9.6);g.lineTo(-1.8,7.4);g.lineTo(-4+SW*0.3,9.8);g.lineTo(-6.2,7.2);g.lineTo(-8.6+SW*0.3,8.8);}
   else{g.lineTo(9.4+SW*0.3,8);g.lineTo(7.6,6.6);g.lineTo(6.4,9);g.lineTo(-6.4,9);g.lineTo(-7.6,6.6);g.lineTo(-9.4+SW*0.3,8);}
@@ -9493,11 +9501,10 @@ function iBelt(g){g.fillStyle=IP.strap;g.fillRect(-6.8,2,13.6,2);g.fillStyle='#8
 function iArms(g,band){for(const sx of [-1,1]){const x=sx<0?-9.6:6.8;g.fillStyle=IP.topHi;rrect(g,x-0.2,-7.2,3.2,2.6,1.1);g.fill();g.fillStyle=IP.skin;g.fillRect(x,-4.8,2.8,3.2);g.fillStyle=IP.skinSh;g.fillRect(sx<0?x:x+2.1,-4.8,0.7,3.2);
   g.fillStyle=IP.glove;rrect(g,x-0.3,-1.8,3.4,4.6,1);g.fill();g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(x,-1.6,2.8,0.5);}
   if(band){g.fillStyle=IP.strap;g.fillRect(-9.8,-5,3.2,2.2);g.fillStyle=IP.sigil;g.fillRect(-8.6,-4.6,0.6,1.4);}}
-function iHairFront(g){g.fillStyle=IP.hair;g.beginPath();g.arc(0,-14,6.9,Math.PI*0.94,Math.PI*2.06);g.closePath();g.fill();g.fillRect(-7.6,-14.4,2.6,6.2);g.fillRect(5,-14.4,2.6,6.2);
-  g.beginPath();g.moveTo(-7.6,-8.4);g.lineTo(-6.4,-7.2);g.lineTo(-5,-8.6);g.closePath();g.fill();g.beginPath();g.moveTo(7.6,-8.4);g.lineTo(6.4,-7.2);g.lineTo(5,-8.6);g.closePath();g.fill();
-  // fringe swept to one side
-  g.beginPath();g.moveTo(-6.8,-15.4);g.quadraticCurveTo(-2,-17.6,6.8,-15.6);g.lineTo(5.8,-12.4);g.quadraticCurveTo(2.6,-14.4,-1.6,-13.8);g.lineTo(-3.6,-11.8);g.lineTo(-4.6,-13.8);g.lineTo(-6.6,-12.6);g.closePath();g.fill();
-  g.fillStyle=IP.hairHi;g.fillRect(-3,-19.4,4,0.8);g.fillRect(1.6,-18.2,3,0.7);}
+function iHairFront(g){g.fillStyle=IP.hair;g.beginPath();g.moveTo(-7.4,-8.6);g.quadraticCurveTo(-8,-13.4,-6.8,-16);g.arc(0,-14,7,Math.PI*1.14,Math.PI*1.86);g.quadraticCurveTo(8,-13.4,7.4,-8.6);g.quadraticCurveTo(6.4,-8,5.4,-8.8);g.lineTo(5.6,-12.2);
+  g.quadraticCurveTo(2,-15.6,-2.6,-13);g.lineTo(-4.2,-11.6);g.lineTo(-5.4,-12.4);g.lineTo(-5.4,-8.8);g.quadraticCurveTo(-6.4,-8,-7.4,-8.6);g.closePath();g.fill();
+  g.strokeStyle=IP.hairHi;g.lineWidth=0.9;g.beginPath();g.arc(0,-14.6,5.8,Math.PI*1.2,Math.PI*1.55);g.stroke();
+  g.strokeStyle='#26243A';g.lineWidth=0.45;g.beginPath();g.moveTo(-3.6,-19.4);g.quadraticCurveTo(-5.6,-15,-6.2,-10);g.moveTo(3.6,-19.4);g.quadraticCurveTo(5.6,-15,6.2,-10);g.stroke();}
 function inesFront(g,step){iRifle(g,5.6,2,0.22);iCape(g,false);iLegs(g,step);
   g.fillStyle=IP.top;rrect(g,-6.6,-7.4,13.2,12.6,3.2);g.fill();g.fillStyle=IP.topHi;g.fillRect(-5.6,-6.6,11.2,1);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(-6.6,-5,1.6,9);
   // tabard
@@ -9569,7 +9576,7 @@ const LOOKS={
     g.fillStyle='#1E1C22';g.beginPath();g.moveTo(-6.6,-6);g.lineTo(6.2,-6);g.lineTo(5.8,5);g.lineTo(-7,5);g.closePath();g.fill();
     g.fillStyle='#2A2830';rrect(g,-6.6,-7.4,13,9,3.2);g.fill();
     // bare upper arm, gloved hand
-    g.fillStyle='#2A2830';rrect(g,4.8,-7.2,3.8,3,1.2);g.fill();g.fillStyle='#E2B898';g.fillRect(5.4,-4.6,2.8,3);g.fillStyle='#C49478';g.fillRect(5.4,-4.6,0.7,3);g.fillStyle='#1A1818';if(!(ACT&&ACT.cloth!=null)){rrect(g,5.1,-1.8,3.4,4,1);g.fill();}
+    g.fillStyle='#2A2830';rrect(g,3.4,-7.2,3.8,3.2,1.3);g.fill();g.fillStyle='#E2B898';g.save();g.translate(5.3,-4.4);g.rotate(-0.35);g.fillRect(-1.3,0,2.6,3.6);g.fillStyle='#C49478';g.fillRect(-1.3,0,0.6,3.6);g.restore();
     // navy tabard with a pale sigil
     g.fillStyle='#2A3A6A';g.beginPath();g.moveTo(-3.4,3);g.lineTo(3,3);g.lineTo(3.4,9.6);g.lineTo(1.4,8.4);g.lineTo(-0.2,10);g.lineTo(-1.8,8.4);g.lineTo(-3.6,9.4);g.closePath();g.fill();
     g.strokeStyle='#C7D5E8';g.lineWidth=0.6;g.beginPath();g.moveTo(-0.2,4.4);g.lineTo(-0.2,7.6);g.moveTo(-1.6,5.4);g.lineTo(-0.2,6.4);g.lineTo(1.2,5.4);g.stroke();
@@ -9577,15 +9584,18 @@ const LOOKS={
     g.fillStyle='#14121A';g.fillRect(-7,2,13,2);g.fillStyle='#8E8A84';g.fillRect(-1.2,1.8,2.4,2.4);g.fillStyle='#14121A';g.fillRect(-0.6,2.4,1.2,1.2);
     g.fillStyle='#3A322C';g.fillRect(-6.6,3.6,2.6,2.6);g.fillRect(3.4,3.6,2.6,2.6);
     // the rifle, long and dark, held low across her body
-    g.save();g.translate(-2,0.4+step*0.4-(ACT?ACT.rdy:0));g.rotate(-0.14-(ACT?ACT.rrot:0));g.fillStyle='#1A1A1E';g.fillRect(-4,-1.3,23,2.6);g.fillStyle='#3A3236';g.fillRect(-7.4,-1.8,6.4,3.6);
-    g.fillStyle='#0E0E12';g.fillRect(5.6,-3.6,6.4,2.2);g.fillStyle='#5A6A8A';g.fillRect(6,-3.4,1.4,1.2);g.fillStyle='#2A2A30';g.fillRect(17,-1.6,3,3.2);if(ACT)aActCloth(g,ACT);g.restore();
+    g.save();g.translate(6,-1+step*0.3-(ACT?ACT.rdy:0));g.rotate(-0.1-(ACT?ACT.rrot:0));if(!UNARMED){iGun(g);
+      // both gloved hands on the rifle: near hand on the grip, far hand on the foregrip
+      g.fillStyle='#1A1818';rrect(g,-1.8,0.4,3.6,3.4,1.1);g.fill();g.fillStyle='rgba(255,255,255,0.15)';g.fillRect(-1.4,0.8,2.8,0.5);rrect(g,9,1.2,3.2,3,1);g.fill();}
+    else{g.fillStyle='#1A1818';rrect(g,-1.8,0.4,3.6,3.4,1.1);g.fill();}
+    if(ACT)aActCloth(g,ACT);g.restore();
     femHead(g,'#E2B898','#C49478',6);
     // navy scarf, wrapped high
     g.fillStyle='#2A3A6A';rrect(g,-6.8,-9.6,13.6,4,2);g.fill();g.fillStyle='#1C2A50';g.fillRect(-6.4,-7,12.8,0.8);g.fillStyle='#3E5290';g.fillRect(-5.4,-9.2,8,0.7);
     // black bob with a side-swept fringe
-    g.fillStyle='#16141E';g.beginPath();g.arc(0,-14,6.8,Math.PI*0.92,Math.PI*2.08);g.lineTo(6.4,-9.6);g.lineTo(5,-11.4);g.lineTo(4.4,-9.8);g.quadraticCurveTo(2.4,-14.6,-3.6,-13.4);g.lineTo(-6,-11);g.lineTo(-7.2,-8.8);g.closePath();g.fill();
-    g.beginPath();g.moveTo(-7.2,-14);g.lineTo(-8.4,-8.6);g.lineTo(-6,-10.2);g.closePath();g.fill();
-    g.fillStyle='#2E2C3E';g.fillRect(-3,-19.6,4,0.8);g.fillRect(1.6,-18.4,3,0.7);
+    g.fillStyle='#16141E';g.beginPath();g.moveTo(-7.6,-9);g.quadraticCurveTo(-8.4,-13.6,-6.6,-16.6);g.arc(-0.2,-14.2,7,Math.PI*1.12,Math.PI*2.02);g.lineTo(6.6,-11.6);g.quadraticCurveTo(5.4,-15,1.6,-14.6);g.quadraticCurveTo(-1.6,-14.2,-2.8,-11.6);g.lineTo(-3.2,-9.4);g.quadraticCurveTo(-5.4,-8.2,-7.6,-9);g.closePath();g.fill();
+    g.strokeStyle='#2E2C3E';g.lineWidth=0.9;g.beginPath();g.arc(-0.4,-14.6,5.6,Math.PI*1.15,Math.PI*1.6);g.stroke();
+    g.strokeStyle='#26243A';g.lineWidth=0.45;g.beginPath();g.moveTo(-4.6,-18.4);g.quadraticCurveTo(-6.4,-14,-6,-10);g.moveTo(-1.6,-19.6);g.quadraticCurveTo(-3.4,-16,-4.6,-11);g.stroke();
     femEye(g,2.6);
     g.fillStyle='rgba(60,70,110,0.55)';g.fillRect(2.6,-12.8,1.5,0.7);},
   bram(g,step){if(CHDIR==='down')bramFront(g,step);else if(CHDIR==='up')bramBack(g,step);else LOOKS.bramSide(g,step);},
@@ -11168,6 +11178,8 @@ function drawWorld(){
     else if(z.kind==='fire'){c.fillStyle=alpha(C.fire,0.12*fa);circ(c,z.x,z.y,z.r);c.fill();for(let i=0;i<12;i++){const a=i*0.63+T*0.5,rr2=(i*13%z.r),px=z.x+Math.cos(a)*rr2,py=z.y+Math.sin(a)*rr2*0.8,hh=4+3*Math.sin(T*9+i);c.fillStyle=alpha(i%2?C.fire:C.gold,0.8*fa);c.fillRect(px-1.5,py-hh,3,hh);}}
     else if(z.kind==='smoke'){for(let i=0;i<9;i++){const a=i/9*TAU+T*0.3,rr2=z.r*(0.3+0.5*((i*7)%5)/5);c.fillStyle=alpha('#C9BFA8',0.3*fa);circ(c,z.x+Math.cos(a)*rr2,z.y+Math.sin(a)*rr2*0.7,z.r*0.42);c.fill();}}
     else if(z.kind==='slowpool'){c.fillStyle=alpha(C.water,0.18*fa);ell(c,z.x,z.y,z.r,z.r*0.6);c.fill();}
+    else if(z.kind==='nade'){const k2=1-Math.max(0,z.t)/z.max,nx=z.sx+(z.x-z.sx)*k2,ny=z.sy+(z.y-z.sy)*k2-Math.sin(k2*Math.PI)*60;c.fillStyle='rgba(0,0,0,0.3)';ell(c,z.sx+(z.x-z.sx)*k2,z.sy+(z.y-z.sy)*k2+10,4,1.6);c.fill();
+      c.fillStyle='#1C2A50';circ(c,nx,ny,4);c.fill();c.fillStyle='#6FE0FF';circ(c,nx,ny,2);c.fill();c.strokeStyle=alpha(C.water,0.5);c.lineWidth=1.5;circ(c,z.x,z.y,z.r*(0.4+0.6*k2));c.stroke();}
     else if(z.kind==='soak'){c.fillStyle=alpha(C.water,0.16*fa);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha('#BFE6FF',0.5*fa);c.lineWidth=1.5;circ(c,z.x,z.y,z.r*(0.9+0.05*Math.sin(T*3)));c.stroke();}
     else if(z.kind==='halo'){const fa2=Math.min(1,z.t*2);c.fillStyle=alpha(C.fire,0.07*fa2);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha(C.fire,0.55*fa2);c.lineWidth=2;circ(c,z.x,z.y,z.r);c.stroke();
       for(let i=0;i<10;i++){const a=i/10*TAU+T*0.8;c.fillStyle=alpha('#FFC070',0.7*fa2);circ(c,z.x+Math.cos(a)*z.r,z.y+Math.sin(a)*z.r*0.9,2.2+Math.sin(T*9+i));c.fill();}}
