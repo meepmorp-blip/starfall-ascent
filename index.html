@@ -1374,9 +1374,9 @@ const CHARS={
       p2:{name:'Pull of the Tide',desc:'Slowed Vices he hits take 10% more damage from the whole team for 3s.'}}},
   ines:{id:'ines',name:'Sgt. Agnes Calder',short:'Agnes',role:'Sub DPS · Sniper',roleKey:'sub',col:'#E0A040',who:'31 · sergeant, Meridian Garrison',
     blurb:'Dry, sharp and always in control. Would never admit she looks after her squad like an older sister.',
-    sun:'Capricorn',moon:'Scorpio',rising:'Virgo',aspect:'Sextile',atkLabel:'RIFLE',
+    sun:'Capricorn',moon:'Scorpio',rising:'Capricorn',aspect:'Sextile',atkLabel:'RIFLE',
     hp:85,atk:13,def:0.08,aspd:1.0,spd:150,range:'Long',bars:{HP:2,ATK:5,DEF:1,ASPD:1,SPD:3,RANGE:5},
-    rulers:{saturn:'Capricorn Sun',mars:'Scorpio Moon',mercury:'Virgo Rising'},
+    rulers:{saturn:'Capricorn Sun and Rising',mars:'Scorpio Moon'},
     mech:'Spotter: she Spots enemies with her skills. After her combo, Spotted enemies take +15% damage from everyone. On the bench, she keeps sniping.',
     kit:{
       entrance:{name:'Overwatch Drop',el:'Earth',desc:'Fires a piercing shot at each of up to 3 nearby enemies as she lands (aims itself). Everything hit is Spotted.'},
@@ -2738,8 +2738,8 @@ const KITS={
   // ───────── Agnes: sniper, Spotted, off-field overwatch
   ines:{chargeT:0.6,
     tap(p){const R=2400;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);
-      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*AGNES_TAP,mult:1+consumeSwift(),basic:true,spd:1300,r:5,life:2.2,kind:'arrow',big:true,src:p,pn:1,col:'#6FE0FF',knock:110}));p.atkCd=1.5/effAspd(p);sfx('heavy');shake(1.5,0.04);},
-    hold(p){const R=2400;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*2.4,mult:1+consumeSwift(),basic:true,spd:1500,r:7,life:2.2,pierce:true,big:true,kind:'arrow',src:p,pn:2,col:'#BFF4FF',knock:200,critMarked:true}));p.atkCd=0.6;sfx('laser');shake(2.5,0.06);},
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*AGNES_TAP,mult:1+consumeSwift(),basic:true,spd:950,r:6,life:2.8,kind:'arrow',big:true,src:p,pn:1,col:'#6FE0FF',knock:110}));p.atkCd=1.5/effAspd(p);sfx('heavy');shake(1.5,0.04);},
+    hold(p){const R=2400;const t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*2.4,mult:1+consumeSwift(),basic:true,spd:1100,r:7,life:2.4,pierce:true,big:true,kind:'arrow',src:p,pn:2,col:'#BFF4FF',knock:200,critMarked:true}));p.atkCd=0.6;sfx('laser');shake(2.5,0.06);},
     sun(p,combo){const t=nearestTarget(p.x,p.y,700,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(600);faceTo(a);const b=Math.atan2(a.y,a.x);
       for(let i=0;i<5;i++)shots.push(mkShot(p.x,p.y-8,b+(i-2)*0.22,{dmg:p.atk*1.0,skill:'sun',spd:1100,r:5,life:0.6,kind:'arrow',pierce:true,mark:true,markDur:8,src:p,pn:0.6,col:C.gold}));
       ring(p.x,p.y-8,30,C.gold,0.3);shake(2,0.06);sfx('heavy');},
