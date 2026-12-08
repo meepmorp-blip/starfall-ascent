@@ -9085,24 +9085,25 @@ function lLegs(g,step){figLegs(g,step,LP.pants,LP.boot);
   g.fillStyle=LP.band;g.fillRect(-4.9,7.8+step,4.6,1);g.fillRect(0.6,7.8-step,4.6,1);g.fillStyle=LP.gold;g.fillRect(-2.8,7.9+step,1,0.8);g.fillRect(2.6,7.9-step,1,0.8);
   g.fillStyle=LP.bootHi;g.fillRect(-4.6,10.2+step,1.6,0.6);g.fillRect(0.9,10.2-step,1.6,0.6);}
 // the pistol in hand: long dark barrel, silver fittings
-function lPistol(g,x,y){g.save();g.translate(x,y);g.rotate(-0.15);g.scale(0.68,0.75);g.fillStyle='#24160C';g.fillRect(-0.5,-2.6,12,4.2);g.fillStyle='#1E2230';g.fillRect(0,-2.2,11,3.4);g.fillStyle=LP.silver;g.fillRect(1,-1.9,9,1);g.fillStyle=LP.blue;g.fillRect(9.4,-1.6,1.6,1.2);
-  g.fillStyle='#5A3A26';g.beginPath();g.moveTo(0.6,1);g.lineTo(3.8,1);g.lineTo(3,5);g.lineTo(0,5);g.closePath();g.fill();g.fillStyle=LP.silver;g.fillRect(0.6,4.2,2.4,0.8);g.fillStyle=LP.glove;circ(g,0,0.2,2);g.fill();g.restore();}
+function lPistol(g,x,y){g.save();g.translate(x,y);g.rotate(-0.08);g.scale(0.7,0.75);
+  g.fillStyle='#24160C';g.fillRect(-0.6,-2.6,13,3.8);g.fillStyle='#1E2230';g.fillRect(0,-2.2,12,3);g.fillStyle=LP.silver;g.fillRect(0.6,-2,10.6,0.8);g.fillStyle=LP.gold;g.fillRect(3.6,-1,1,0.8);g.fillRect(11,-2.2,1,3);g.fillStyle=LP.blue;g.fillRect(9.4,-1,1.4,0.9);
+  g.fillStyle='#5A3A26';g.beginPath();g.moveTo(0.4,0.6);g.lineTo(3.6,0.6);g.lineTo(2.8,5.4);g.lineTo(-0.4,5.4);g.closePath();g.fill();g.fillStyle=LP.gold;g.fillRect(-0.4,4.8,3.2,0.7);
+  g.strokeStyle='#24160C';g.lineWidth=0.6;g.beginPath();g.arc(4.6,1,1.3,0,Math.PI);g.stroke();
+  g.fillStyle=LP.glove;rrect(g,-0.6,0.2,4.4,3.8,1.2);g.fill();g.fillRect(3.4,0.6,1.6,0.9);g.fillStyle='rgba(255,255,255,0.15)';g.fillRect(-0.2,0.6,3,0.6);g.restore();}
 // holster on the hip with the pistol grip showing
 function lHolster(g,x,y,full){g.fillStyle='#24160C';g.fillRect(x-0.5,y-0.5,3.6,6.2);g.fillStyle=LP.belt;g.fillRect(x,y,2.6,5.2);g.fillStyle=LP.beltHi;g.fillRect(x,y,2.6,0.8);g.fillStyle=LP.gold;g.fillRect(x+0.8,y+2.4,1,1);
   if(full){g.fillStyle='#5A3A26';g.fillRect(x+0.2,y-2.6,2.2,2.8);g.fillStyle=LP.silver;g.fillRect(x+0.2,y-2.6,2.2,0.8);}}
 function lHair(g,mode){g.fillStyle=LP.hair;
-  if(mode==='back'){circ(g,0,-13.6,7);g.fill();g.fillRect(-7,-13.6,14,4.6);g.beginPath();g.moveTo(-7,-9.4);g.lineTo(-5.4,-7.8);g.lineTo(-3.4,-9.4);g.lineTo(-1.4,-7.6);g.lineTo(0.6,-9.4);g.lineTo(2.6,-7.8);g.lineTo(4.6,-9.4);g.lineTo(7,-8.4);g.lineTo(7,-9.6);g.closePath();g.fill();}
-  else{g.beginPath();g.arc(0,-14,6.9,Math.PI*0.95,Math.PI*2.05);g.closePath();g.fill();g.fillRect(-7.2,-14.2,2.2,5.4);
-    if(mode==='front'){g.fillRect(5,-14.2,2.2,5.4);g.beginPath();g.moveTo(-6.6,-15.2);g.lineTo(-5,-12);g.lineTo(-3.2,-14.4);g.lineTo(-1.2,-11.8);g.lineTo(0.4,-14.6);g.lineTo(3.4,-13);g.lineTo(6.6,-15.2);g.lineTo(6.6,-16.6);g.lineTo(-6.6,-16.6);g.closePath();g.fill();}
-    else{g.beginPath();g.moveTo(-6.4,-15.4);g.lineTo(-0.6,-16.4);g.lineTo(1.4,-12.6);g.lineTo(3,-15);g.lineTo(5.2,-12.6);g.lineTo(6.6,-15.6);g.lineTo(5.6,-17.4);g.closePath();g.fill();}}
-  // tousled tufts all round, with a darker under-layer so the hair reads as layered, not a helmet
-  const T2=[[-6.8,-16,-9.4,-15.4,-7,-12.4],[-5,-19.6,-6.8,-22,-2.6,-20.4],[-1.4,-20.8,0.2,-23.2,2,-20.6],[2.6,-20.2,5.2,-22,5.4,-18.4],[6.2,-17,8.8,-16.2,6.6,-13.4]];
-  const L2=[[-6.2,-15,-1.4,2.2],[-4.8,-18,-0.8,2.4],[-1.8,-19.8,-0.3,2.2],[1.6,-19.8,0.3,2.2],[4.6,-18,0.85,2.2],[6.2,-15,1.4,2]];
-  g.fillStyle=LP.hairSh;for(const [x,y,a,l] of L2)hLock(g,x+0.3,y+0.6,a,l,1.7);
-  g.fillStyle=LP.hair;for(const [x,y,a,l] of L2)hLock(g,x,y,a,l,1.7);
-  g.fillStyle=LP.hairSh;g.fillRect(-4.6,-17.4,0.8,2.4);g.fillRect(-1.2,-18.4,0.8,2.6);g.fillRect(2.6,-17.6,0.8,2.2);if(mode==='back'){g.fillRect(-3,-13,0.8,3);g.fillRect(1,-12.6,0.8,3);g.fillRect(4.2,-13.6,0.8,2.6);}
-  g.fillStyle=LP.hairSh;g.fillRect(-6.6,-11,1.2,2);if(mode!=='back')g.fillRect(-2.4,-13.4,1,1.2);
-  g.fillStyle=LP.hairHi;g.fillRect(-3.4,-19.4,4.4,0.8);g.fillRect(1.4,-18.4,3,0.7);if(mode==='back')g.fillRect(-4,-15.6,7,0.7);}
+  if(mode==='back'){circ(g,0,-13.8,7.2);g.fill();g.beginPath();g.moveTo(-7.2,-13.8);g.lineTo(7.2,-13.8);g.lineTo(6.6,-9.2);g.quadraticCurveTo(3.4,-8,0,-8.8);g.quadraticCurveTo(-3.4,-8,-6.6,-9.2);g.closePath();g.fill();
+    g.strokeStyle=LP.hairSh;g.lineWidth=0.6;g.beginPath();g.moveTo(-3,-18);g.quadraticCurveTo(-2,-13,-3.4,-9.4);g.moveTo(2,-18.6);g.quadraticCurveTo(3,-13,2,-9.2);g.stroke();}
+  else if(mode==='front'){g.beginPath();g.moveTo(-7,-9.6);g.lineTo(-7.2,-14);g.arc(0,-14,7.2,Math.PI,Math.PI*2);g.lineTo(7,-9.6);g.lineTo(5.4,-11);g.quadraticCurveTo(5.2,-13.6,3.4,-14.6);g.quadraticCurveTo(0.6,-12.6,-2.4,-12.2);g.quadraticCurveTo(-4.8,-12.4,-5.6,-11);g.closePath();g.fill();
+    g.fillStyle=LP.hairSh;g.beginPath();g.moveTo(3.4,-14.6);g.quadraticCurveTo(0.6,-12.6,-2.4,-12.2);g.quadraticCurveTo(0.4,-13.6,2.6,-15.4);g.closePath();g.fill();}
+  else{g.beginPath();g.moveTo(-6.2,-9.4);g.lineTo(-7.1,-14);g.arc(-0.2,-14,6.9,Math.PI,Math.PI*2.04);g.lineTo(6.8,-12.4);g.quadraticCurveTo(5.4,-14.4,3.4,-14.8);g.quadraticCurveTo(2.2,-12.8,0.2,-12.6);g.lineTo(-3.2,-13.6);g.lineTo(-3.6,-10.6);g.closePath();g.fill();
+    g.fillStyle=LP.hairSh;g.beginPath();g.moveTo(3.4,-14.8);g.quadraticCurveTo(2.2,-12.8,0.2,-12.6);g.quadraticCurveTo(2,-13.8,2.6,-15.6);g.closePath();g.fill();}
+  // three clean swept tufts at the crown
+  const L2=mode==='side'?[[-3.6,-20.2,-0.7,1.8],[-0.4,-21,-0.3,1.9],[-6.2,-17,-1.2,1.6]]:[[-3,-20.6,-0.5,1.8],[0.6,-21.2,0.2,1.9],[3.8,-20,0.7,1.6]];
+  g.fillStyle=LP.hair;for(const [x,y,a,l] of L2)hLock(g,x,y,a,l,1.8);
+  g.strokeStyle=LP.hairHi;g.lineWidth=0.8;g.beginPath();g.arc(-0.2,-14.6,5.8,Math.PI*1.18,Math.PI*1.6);g.stroke();}
 function lCuff(g,x,y){g.fillStyle=LP.coat;g.fillRect(x,y,2.8,4.6);g.fillStyle=LP.ivory;g.fillRect(x-0.2,y+3.6,3.2,1.4);g.fillStyle=LP.gold;g.fillRect(x+1,y+4,0.8,0.6);g.fillStyle=LP.glove;g.fillRect(x,y+5,2.8,2.6);}
 function lucasSide(g,step){
   // coat tail behind, ivory lining with a gold edge
@@ -9116,7 +9117,7 @@ function lucasSide(g,step){
   // coat skirt below the belt
   g.fillStyle=LP.coat;g.beginPath();g.moveTo(-5.4,4);g.lineTo(6.8,4);g.lineTo(7.4,9.2);g.lineTo(-3.4,9);g.closePath();g.fill();g.fillStyle=LP.gold;g.fillRect(-3.2,8.6,10.4,0.6);g.fillRect(6.6,4,0.6,5);
   // shoulder belt, waist belt, holster with the pistol grip
-  g.strokeStyle=LP.belt;g.lineWidth=1;g.beginPath();g.moveTo(-5.4,-6.6);g.lineTo(5.4,2.4);g.stroke();
+  g.strokeStyle=LP.blue;g.lineWidth=1.6;g.beginPath();g.moveTo(-5.4,-6.6);g.lineTo(5.4,2.4);g.stroke();g.strokeStyle=LP.gold;g.lineWidth=0.35;g.beginPath();g.moveTo(-5.4,-7.4);g.lineTo(5.6,1.6);g.stroke();
   g.fillStyle=LP.belt;g.fillRect(-7.2,2.4,14,1.7);g.fillStyle=LP.beltHi;g.fillRect(-7.2,2.4,14,0.5);g.fillStyle=LP.silver;g.fillRect(-1,2.2,1.8,2);
   lHolster(g,-4.6,3.6,UNARMED&&!(ACT&&ACT.gun));g.fillStyle=LP.belt;g.fillRect(2.2,4,2.6,2.6);g.fillStyle=LP.beltHi;g.fillRect(2.2,4,2.6,0.8);
   // the ivory shoulder drape with a gold sigil
@@ -9124,7 +9125,8 @@ function lucasSide(g,step){
   g.fillStyle=LP.coat;g.fillRect(4.6,-6.6,3.2,2.6);g.strokeStyle=LP.gold;g.lineWidth=0.5;circ(g,6.2,-5.3,1);g.stroke();
   // sleeve and gloved hand
   if(!ACT){g.fillStyle=LP.coat;rrect(g,5.2,-6.8,3.6,4.4,1.4);g.fill();lCuff(g,6.4,-4);
-  if(!UNARMED)lPistol(g,8.6,1.2+step*0.5);}
+  if(!UNARMED)lPistol(g,6.6,1.8+step*0.3);}
+  g.fillStyle=LP.gold;rrect(g,4.6,-8.2,4.6,1.6,0.8);g.fill();for(let i=0;i<4;i++)g.fillRect(4.8+i*1.1,-6.8,0.6,1.4);
   // high collar, cravat and a blue brooch
   g.fillStyle=LP.coat;g.fillRect(-1.4,-9,4.6,2.6);g.fillStyle=LP.ivory;g.beginPath();g.moveTo(1.6,-8);g.lineTo(4.6,-8);g.lineTo(3.4,-4.4);g.closePath();g.fill();
   g.fillStyle='#24160C';circ(g,3.4,-6.6,1);g.fill();g.fillStyle=LP.blue;circ(g,3.4,-6.6,0.7);g.fill();
@@ -9139,13 +9141,14 @@ function lucasFront(g,step){
   g.fillStyle=LP.vest;g.fillRect(-3,-6.6,6,10.6);g.fillStyle=LP.gold;for(let i=0;i<3;i++){g.fillRect(-1.6,-3.6+i*2.4,0.8,0.8);g.fillRect(0.8,-3.6+i*2.4,0.8,0.8);}
   g.fillStyle=LP.gold;g.fillRect(-3.6,-6.6,0.6,10.6);g.fillRect(3,-6.6,0.6,10.6);g.fillRect(-5.4,8.8,1.6,0.6);g.fillRect(3.8,8.8,1.6,0.6);
   g.fillStyle=LP.coatSh;g.fillRect(-7.4,-5,1.6,13);
-  g.strokeStyle=LP.belt;g.lineWidth=0.9;g.beginPath();g.moveTo(-5.4,-6.6);g.lineTo(5.6,2.6);g.stroke();
+  g.strokeStyle=LP.blue;g.lineWidth=1.6;g.beginPath();g.moveTo(-5.4,-6.6);g.lineTo(5.6,2.6);g.stroke();g.strokeStyle=LP.gold;g.lineWidth=0.35;g.beginPath();g.moveTo(-5.4,-7.4);g.lineTo(5.8,1.8);g.stroke();
   g.fillStyle=LP.belt;g.fillRect(-7.4,2.4,14.8,1.7);g.fillStyle=LP.beltHi;g.fillRect(-7.4,2.4,14.8,0.5);g.fillStyle=LP.silver;g.fillRect(-0.9,2.2,1.8,2);
   lHolster(g,4,3.6,UNARMED);g.fillStyle=LP.belt;g.fillRect(-6.4,4,2.6,2.6);g.fillStyle=LP.beltHi;g.fillRect(-6.4,4,2.6,0.8);
   // ivory shoulder drape on his left shoulder
   g.fillStyle=LP.ivory;g.beginPath();g.moveTo(3,-8.4);g.lineTo(8.4,-7.4);g.lineTo(8.4,-3);g.lineTo(5.4,-3.8);g.closePath();g.fill();g.fillStyle=LP.ivorySh;g.fillRect(5.4,-4,3,0.6);
   lCuff(g,-10,-4.2);lCuff(g,7.2,-4.2);
-  if(!UNARMED)lPistol(g,9.4,1.2);
+  if(!UNARMED)lPistol(g,7.2,1.6);
+  g.fillStyle=LP.gold;for(const ex of [-9.4,5.2]){rrect(g,ex,-8.2,4.2,1.6,0.8);g.fill();for(let i=0;i<4;i++)g.fillRect(ex+0.2+i*1.05,-6.8,0.6,1.4);}
   // high collar with points, cravat, blue brooch
   g.fillStyle=LP.coat;for(const sx of [-1,1]){g.beginPath();g.moveTo(sx*1.4,-9);g.lineTo(sx*5,-9.2);g.lineTo(sx*3,-5.6);g.closePath();g.fill();}
   g.fillStyle=LP.ivory;g.beginPath();g.moveTo(-1.8,-8);g.lineTo(1.8,-8);g.lineTo(1.2,-4.4);g.lineTo(0,-5.4);g.lineTo(-1.2,-4.4);g.closePath();g.fill();
