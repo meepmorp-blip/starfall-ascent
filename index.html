@@ -2826,6 +2826,7 @@ function doDodge(){
   for(let i=0;i<7;i++)part(p.x,p.y,-dx*rr(40,130)+rr(-30,30),-dy*rr(40,130)+rr(-30,30),0.35,C.paper,2);
 }
 function castSkill(s){
+  if(walkCalm())return;
   if(cloakMode()){addText(player.x,player.y-30,'He has nothing left but this.',C.ash,10);sfx('nope');return;}
   if(missionAction())return;
   const p=player,info=p.ch.kit[s];
@@ -2841,6 +2842,7 @@ function castSkill(s){
   } else {p.lastSkill=s;p.lastSkillT=T;}
 }
 function castUlt(){
+  if(walkCalm())return;
   if(cloakMode()){addText(player.x,player.y-30,'Not yet. Wait for the last second.',C.ash,10);sfx('nope');return;}
   if(missionAction()||lossUlt())return;
   const p=player,info=p.ch.kit.ult;
@@ -3857,6 +3859,8 @@ const HOARDER_STORY={at:8,hp:6,trait:'shielded',dmg:1.15};
 const HOARDER_HARD={at:12,hp:12,trait:'hasted',dmg:1.4};
 function hoarderSpawn(m,B){const e=makeEnemy('collector',W/2,AY0+50,{elite:B.trait});e.maxHp=e.hp=Math.round(e.hp*B.hp);e.r=Math.round(e.r*1.5);e.boss2=1;e.bounty=true;if(e.dmg)e.dmg=Math.round(e.dmg*B.dmg);
   enemies.push(e);m.bossE=e;setBanner('The Hoarder','It drops through the roof with everything it has taken. Bring it down.',2);shake(6,0.3);sfx('killBig');}
+// walk scenes (errands, hubs): Kairos isn't fighting yet, so no skills or ultimate
+function walkCalm(){const m=mis();return !!(m&&m.type==='walk');}
 function missionNoAtk(p){const m=mis();if(!m)return false;return m.type==='frozen'||m.type==='stealth'||m.type==='walk'||(m.type==='escort'&&p.id===m.M.carrier);}
 function missionSpeed(p){const m=mis();if(!m)return 1;if(m.type==='escort'&&p.id===m.M.carrier)return m.M.hard?0.5:0.62;if(m.carry)return 0.8;return 1;}
 function missionTarget(e){
@@ -11256,6 +11260,7 @@ function drawControls(){
   drawButton(btn.dodge,'DODGE','',p.dodgeCd<=0,C.paper,1-clamp(p.dodgeCd/0.55,0,1),{icon:'dodge',key:isTouch?'':'SPC'});
   const skillBtn=(b,s,col,key)=>{const cd=p.cd[s],up=s==='sun'?kit.sunUp(p):kit.moonUp(p),open=p.lastSkill&&p.lastSkill!==s&&T-p.lastSkillT<=4;
     drawButton(b,k[s].short,cd>0?String(Math.ceil(cd)):'',cd<=0,col,1-cd/k[s].cd,{key,active:up>0,combo:open,icon:s,iconCol:s==='sun'?'#FFD166':'#C7D5E8'});};
+  if(walkCalm())return;
   skillBtn(btn.sun,'sun',C.fire,isTouch?'':'Q');
   skillBtn(btn.moon,'moon',C.water,isTouch?'':'E');
   drawButton(btn.ult,k.ult.short,p.ultT>0?p.ultT.toFixed(0)+'s':(team.pn>=100?'':Math.floor(team.pn)+'%'),team.pn>=100&&p.ultT<=0,C.gold,team.pn/100,{key:isTouch?'':'R',active:p.ultT>0,combo:team.pn>=100&&p.ultT<=0,icon:'ult',iconCol:'#FFD166'});
