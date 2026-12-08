@@ -1424,7 +1424,7 @@ const CHARS={
     rulers:{venus:'Libra Sun',mercury:'Gemini Moon',mars:'Aries Rising'},
     mech:'Overdrive: his bonus attack speed turns into attack (up to +30%).',
     kit:{
-      entrance:{name:'Field Test',el:'Fire',desc:'Arrives with one fiery explosion around him (250%) that sets enemies burning.'},
+      entrance:{name:'Field Test',el:'Fire',desc:'Arrives with one fiery explosion around him (250%). It fills part of the fire meter but doesn’t set enemies burning.'},
       basic:{name:'Flare Gun',tap:'Mid-range fire shots. Aims itself at the nearest enemy.',hold:'Searing Beam: one fire bolt (170%) that pierces through every enemy in a line.'},
       sun:{name:'Wind Turret',short:'TURRET',el:'Air',cd:12,dur:12,desc:'Builds a turret that fires once a second at enemies in its range for 12s. It keeps working while Theo is on the bench.'},
       moon:{name:'Overclock',short:'OVERCLOCK',el:'Air',cd:15,dur:8,desc:'Team +10% damage and +10% attack speed for 8s. His machines fire 50% faster.'},
@@ -1442,11 +1442,11 @@ const CHARS={
       entrance:{name:'Crosswind',el:'Air',desc:'Arrives in a whirlwind that pulls small enemies in for 3s.'},
       basic:{name:'Gale Pistol',tap:'Slow, light air shots that aim themselves at the nearest enemy in mid range.',hold:'Hold 2s: fires 2 heavy air bullets.'},
       sun:{name:'Ricochet',short:'RICOCHET',el:'Earth',cd:9,dur:0,desc:'A round (220%) that bounces between up to 3 enemies. With only one enemy, it bounces off them again.'},
-      moon:{name:'Focus',short:'FOCUS',el:'Earth',cd:14,dur:10,desc:'For 10s his taps become enhanced shots and he hops a short way each shot. Every 2 enhanced shots: +1 Gale Charge (max 2). A charged hold spends a Charge for an enhanced shot with +30% crit damage.'},
+      moon:{name:'Focus',short:'FOCUS',el:'Earth',cd:14,dur:10,desc:'For 10s his taps become enhanced shots and he hops a short way with each. Every 3rd tap is a Gale Shot: an air bullet that bursts on impact (200% area, +30% crit damage) and leaves a mini tornado for 1s.'},
       combo:{name:'Trine · Tailwind',desc:'Using both skills in a row: +20% attack and attack speed for 6s.'},
       ult:{name:'Tempest',short:'TEMPEST',dur:6,desc:'A tornado for 6s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%. When it ends it bursts for big area damage (400%).'},
       p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
-      p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires his enhanced charged shot from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
+      p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires a Gale Shot from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
   cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Burn Sub-DPS · Support',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
     blurb:'A true believer who saw what the Church calls mercy, and broke her chain. Fierce, blunt, all or nothing.',
     sun:'Sagittarius',moon:'Capricorn',rising:'Aries',aspect:'Semi-sextile',atkLabel:'CENSER',ess:40,
@@ -1698,9 +1698,9 @@ const KIT_INFO={
   noemi:{tldr:'The doctor. Heals, boosts attack, does little damage. Hold to heal whoever is lowest, even on the bench.',
     entrance:['Heal team 10%'],basic:['60% darts + 3s water DoT','Hold: 70% splash + DoT'],sun:['Heal team 12% once','+20% damage 8s'],moon:['Zone 6s','Heals 3%/s'],ult:['Revive all','Heal 40% · +25% damage']},
   theo:{tldr:'The inventor. Fire shots that aim themselves, a piercing fire bolt, and a wind turret that keeps working after you switch out. Bonus attack speed becomes attack.',
-    entrance:['Explosion 250%','burn'],basic:['115% ATK, auto-aim','Hold: 170% pierce + burn'],sun:['Turret 12s','1 shot/s, short range'],moon:['+10% damage & speed','Machines ×1.5 fire rate'],ult:['Walking machine 9s']},
-  lucan:{tldr:'Mid-range air gunner. Light shots, then Focus to hop, build Gale Charges and spend them on big crit shots. Tempest pulls the room together.',
-    entrance:['Whirlwind 3s','pulls small enemies'],basic:['Air shot 70%','Hold 2s: 2 × 160%'],sun:['Ricochet 220%','bounces ×3'],moon:['Focus 10s · shots 110% + hop','Charge: 2 × 200%, +30% crit dmg'],ult:['Tornado 6s · hit 90% / 0.8s','pull · −10% def · final burst 400%']},
+    entrance:['Explosion 250%','fire meter +30'],basic:['115% ATK, auto-aim','Hold: 170% pierce + burn'],sun:['Turret 12s','1 shot/s, short range'],moon:['+10% damage & speed','Machines ×1.5 fire rate'],ult:['Walking machine 9s']},
+  lucan:{tldr:'Mid-range air gunner. Light shots, then Focus: hop and tap, every 3rd shot is a Gale Shot that bursts into a mini tornado. Tempest pulls the room together.',
+    entrance:['Whirlwind 3s','pulls small enemies'],basic:['Air shot 70%','Hold 2s: 2 × 160%'],sun:['Ricochet 220%','bounces ×3'],moon:['Focus 10s · shots 110% + hop','every 3rd: Gale Shot 200% area + tornado'],ult:['Tornado 6s · hit 90% / 0.8s','pull · −10% def · final burst 400%']},
   cass:{tldr:'Burn sub-DPS and Essence support. Halo and Cornerstone burn and set up reactions from the bench; Absolution bursts every burn and buffs the team.',
     entrance:['Fire slam','fire meter full'],basic:['Swings 80% (3rd 120%)','Hold: spin 130%, spreads burns'],sun:['Halo 10s · 60%/s','fire meter +25/s'],moon:['Altar 8s · 50%/s','earth +15/s · +25 Essence'],ult:['Bursts burns ×1.5','Team +20% ATK, +30 Essence']},
   dess:{tldr:'Pure support. Weak attacks, but she makes the whole team hit harder, crit harder and charge Ultimates faster.',
@@ -1722,7 +1722,7 @@ const CHAR_HOW={
   bram:['Light damage only: knock enemies away, stun them, and shield whoever fights next.',['Wall in front of shooters','Hold the Line','switch to damage']],
   noemi:['Heal and buff, then switch out. Her darts soak Vices in chemicals that hurt over time.',['Triage before a big fight','Field when it gets messy','Code Blue to undo a disaster']],
   theo:['Drop a turret, then switch out and let it work. Hold attack to pierce a whole line.',['Sun: turret','Moon: Overclock','Hold: Searing Beam']],
-  lucan:['Stay mid range. Focus, hop and shoot to build Gale Charges, then hold to spend them. Get healed or shielded for crits.',['Ricochet a group','Focus: hop + charge','Tempest to pull them in']],
+  lucan:['Stay mid range. In Focus just keep tapping: every 3rd shot is a Gale Shot. Get healed or shielded for crits.',['Ricochet a group','Focus: tap tap Gale Shot','Tempest to pull them in']],
   cass:['Drop Halo and Cornerstone, then switch out. Let the main DPS trigger reactions, then Absolution to burst every burn.',['Halo on the active character','Cornerstone where they bunch','Absolution when burns are up']],
   dess:['Buff, then switch out. Use both skills for extra crit chance.',['Sun: Undertow pulses','Moon: crit damage','Ult: team +20%']],
 };
@@ -2641,9 +2641,12 @@ function aimPoint(p,R){const t=nearestTarget(p.x,p.y,R,null);return t?{x:t.x,y:t
 const LU_AIR='#CFEFE6';
 function airShot(p,ang,o){shard(p,ang,Object.assign({spd:620,life:0.62,col:LU_AIR,kind:'dart',r:5},o));}
 // Focus hold (and the bench shot): two enhanced bullets with +30% crit damage
-function lucasCharged(p,ang,mult,from){const o={dmg:p.atk*2.0,mult:mult||1,basic:!from,big:true,r:10,spd:820,life:0.7,pn:from?0:1.6,cdmgPlus:0.3,col:'#FFD166'};
-  if(from){for(const k of [-1,1]){const t=nearestTarget(from.x,from.y,500,null);if(t)playerHit(t,p.atk*2.0,{src:p,col:LU_AIR,skill:'bench',cdmgPlus:0.3});}return;}
-  airShot(p,ang-0.05,o);airShot(p,ang+0.05,o);addText(p.x,p.y-44,'GALE SHOT',C.gold,13,{life:0.8});sfx('heavy');sfx('impactBig');
+function galeBurst(p,x,y){radial(x,y,80,p.atk*2.0,{src:p,col:'#FFD166',knock:{x:0,y:0,f:0},cdmgPlus:0.3,skill:'moon',pn:1.2});zones.push({kind:'whirl',x,y,r:90,t:1,max:1,src:p});ring(x,y,80,C.gold,0.4);burstParts(x,y,LU_AIR,24,220);}
+// Focus 3rd shot (and the bench shot): an air bullet that bursts into a 1s mini tornado (+30% crit damage)
+function lucasCharged(p,ang,mult,from){
+  if(from){const t=nearestTarget(from.x,from.y,500,null);if(t)galeBurst(p,t.x,t.y);return;}
+  airShot(p,ang,{dmg:p.atk*1.2,mult:mult||1,basic:true,big:true,r:10,spd:820,life:0.7,pn:1,cdmgPlus:0.3,col:'#FFD166',galeBurst:true});
+  addText(p.x,p.y-44,'GALE SHOT',C.gold,13,{life:0.8});sfx('heavy');sfx('impactBig');
   shake(7,0.2);if(!vol.fxLow)slowReal=Math.max(slowReal,0.07);ring(p.x,p.y-8,46,C.gold,0.35);ring(p.x,p.y-8,26,'#FFFFFF',0.25);burstParts(p.x,p.y-8,C.gold,22,240);
   p.dodgeT=Math.max(p.dodgeT,0.08);p.dvx=-Math.cos(ang)*260;p.dvy=-Math.sin(ang)*260;
   try{if(navigator.vibrate)navigator.vibrate([40,30,60]);}catch(_){}}
@@ -2793,30 +2796,29 @@ const KITS={
     sun(p,combo){spawnTurret(p,true,12*starFx(p).sunMul,p.x+p.fx*50,p.y+p.fy*50);},
     moon(p,combo){team.overclock=8;buffAtk(0.1,8);ring(p.x,p.y,60,'#CFEAFF',0.5);sfx('skill');},
     ult(p){const ml=(9+starFx(p).ultDur)*summonK();allies.push({kind:'mech',x:p.x-30,y:p.y,r:16,life:ml,max:ml,zap:0.6,src:p,dead:false});burstParts(p.x,p.y,C.fire,30,200);sfx('boom');},
-    entrance(p,pw){radial(p.x,p.y,130,p.atk*2.5*pw,{burn:2,knock:140,col:C.fire,src:p,pn:1});ring(p.x,p.y,130,C.fire,0.5);burstParts(p.x,p.y,C.fire,36,240);shake(4,0.14);sfx('boom');},
+    entrance(p,pw){radial(p.x,p.y,130,p.atk*2.5*pw,{knock:140,col:C.fire,src:p,pn:1,gb:30,gel:'fire'});ring(p.x,p.y,130,C.fire,0.5);burstParts(p.x,p.y,C.fire,36,240);shake(4,0.14);sfx('boom');},
     update(p,dt){},
     status(p){const l=[];const od=theoOver(p);if(od>0.005)l.push([C.fire,'OVERDRIVE +'+Math.round(od*100)+'% ATK']);if(team.eurekaT>0)l.push(['#CFEAFF','EUREKA · TURRETS +30% '+team.eurekaT.toFixed(1)+'s']);if(team.overclock>0)l.push(['#CFEAFF','OVERCLOCK '+team.overclock.toFixed(1)+'s']);return l;},
     sunUp:p=>{let m=0;for(const a of allies)if(a.kind==='turret')m=Math.max(m,a.life);return m;}, moonUp:p=>team.overclock},
   // ───────── Lucas: long-range shards, pins, Vow with Kairos
-  lucan:{get chargeT(){return player&&player.id==='lucan'&&player.focusT>0&&(player.gale||0)>0?0.5:2;},
+  lucan:{chargeT:2,
     tap(p){const R=380,t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);comboN(p,4);
       const ang=Math.atan2(a.y,a.x),mult=1+consumeSwift();
-      if(p.focusT>0){const v=inputVec(),m=Math.hypot(v.x,v.y),hx=m>0.2?v.x/m:p.fx||1,hy=m>0.2?v.y/m:p.fy||0;p.dodgeT=Math.max(p.dodgeT,0.12);p.dvx=hx*300;p.dvy=hy*300;
-        airShot(p,ang,{dmg:p.atk*1.1,mult,basic:true,skill:'moon',r:6,big:true,pn:1});p.gstep=(p.gstep||0)+1;
-        if(p.gstep>=2){p.gstep=0;if((p.gale||0)<2){p.gale=(p.gale||0)+1;addText(p.x,p.y-40,'GALE CHARGE '+p.gale,LU_AIR,10,{life:0.7});}}
-        p.atkCd=0.9/effAspd(p);sfx('dart');return;}
+      if(p.focusT>0){p.gstep=(p.gstep||0)+1;
+        if(p.gstep>=3){p.gstep=0;lucasCharged(p,ang,mult);p.atkCd=0.9/effAspd(p);return;}
+        const v=inputVec(),m=Math.hypot(v.x,v.y),hx=m>0.2?v.x/m:p.fx||1,hy=m>0.2?v.y/m:p.fy||0;p.dodgeT=Math.max(p.dodgeT,0.12);p.dvx=hx*300;p.dvy=hy*300;
+        airShot(p,ang,{dmg:p.atk*1.1,mult,basic:true,skill:'moon',r:6,big:true,pn:1});p.atkCd=0.9/effAspd(p);sfx('dart');return;}
       airShot(p,ang,{dmg:p.atk*0.7,mult,basic:true,pn:0.7});p.atkCd=1.25/effAspd(p);sfx('dart');},
     hold(p){const R=420,t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);const ang=Math.atan2(a.y,a.x);
-      if(p.focusT>0&&(p.gale||0)>0){p.gale--;lucasCharged(p,ang,1+consumeSwift());}
-      else{const mult=1+consumeSwift();airShot(p,ang-0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});airShot(p,ang+0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});sfx('laser');}
+      {const mult=1+consumeSwift();airShot(p,ang-0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});airShot(p,ang+0.05,{dmg:p.atk*1.6,mult,basic:true,big:true,r:7,pn:1.2});sfx('laser');}
       p.atkCd=0.6;shake(2,0.06);},
     sun(p,combo){const t=nearestTarget(p.x,p.y,500,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(500);faceTo(a);
       shard(p,Math.atan2(a.y,a.x),{dmg:p.atk*2.2,skill:'sun',spd:1000,r:6,big:true,chain:3,chainR:220,chainK:0.9,chainSelf:true,col:'#D8C08A'});sfx('laser');if(combo)p.galeT=6;},
     moon(p,combo){p.focusT=10;p.gstep=0;ring(p.x,p.y,40,LU_AIR,0.5);burstParts(p.x,p.y,LU_AIR,16,140);addText(p.x,p.y-40,'FOCUS',LU_AIR,11,{life:0.8});if(combo)p.galeT=6;sfx('spark');},
     ult(p){const at=aimPoint(p,360);zones.push({kind:'tornado',x:at.x,y:at.y,r:170,t:6+starFx(p).ultDur,max:6+starFx(p).ultDur,acc:0,src:p});sfx('ult');shake(4,0.15);},
     entrance(p,pw){zones.push({kind:'whirl',x:p.x,y:p.y,r:150*Math.min(1.3,pw),t:3,max:3,src:p});burstParts(p.x,p.y,LU_AIR,20,180);sfx('splash');},
-    update(p,dt){if(p.focusT>0){p.focusT-=dt;if(p.focusT<=0){p.gale=0;p.gstep=0;}}if(p.galeT>0)p.galeT-=dt;if(p.steadyT>0)p.steadyT-=dt;},
-    status(p){const l=[];if(p.focusT>0)l.push([LU_AIR,'FOCUS '+p.focusT.toFixed(1)+'s · GALE '+(p.gale||0)+'/2']);if(p.galeT>0)l.push(['#D8C08A','TAILWIND +20% '+p.galeT.toFixed(1)+'s']);if(p.steadyT>0)l.push([C.gold,'STEADY HAND '+p.steadyT.toFixed(1)+'s']);if(inParty('kairos'))l.push(['#BFE6FF',team.vowUsed?'VOW · spent':'VOW · ready']);return l;},
+    update(p,dt){if(p.focusT>0){p.focusT-=dt;if(p.focusT<=0)p.gstep=0;}if(p.galeT>0)p.galeT-=dt;if(p.steadyT>0)p.steadyT-=dt;},
+    status(p){const l=[];if(p.focusT>0)l.push([LU_AIR,'FOCUS '+p.focusT.toFixed(1)+'s · GALE SHOT IN '+(2-(p.gstep||0))]);if(p.galeT>0)l.push(['#D8C08A','TAILWIND +20% '+p.galeT.toFixed(1)+'s']);if(p.steadyT>0)l.push([C.gold,'STEADY HAND '+p.steadyT.toFixed(1)+'s']);if(inParty('kairos'))l.push(['#BFE6FF',team.vowUsed?'VOW · spent':'VOW · ready']);return l;},
     sunUp:p=>0, moonUp:p=>p.focusT||0},
   // ───────── Cassie: holy fire, healing, censer
   cass:{chargeT:0.55,
@@ -3035,6 +3037,7 @@ function updateShots(dt){
       if(cov){s.life=0;burstParts(cov.x+Math.cos(cov.fa)*cov.r,cov.y+Math.sin(cov.fa)*cov.r,'#9A948C',6,80);sfx('block');continue;}}
     const sp=Math.hypot(s.vx,s.vy)||1;
     playerHit(hitT,s.dmg,{...(s.o||{}),from:{x:s.x-s.vx*0.05,y:s.y-s.vy*0.05},basic:s.basic,mult:s.mult,pn:s.pn,mark:s.mark,ana:s.ana,burn:s.burn,knock:{x:s.vx/sp,y:s.vy/sp,f:s.knock},col:s.col,src:s.src});
+    if(s.o&&s.o.galeBurst){s.life=0;galeBurst(s.src,hitT.x,hitT.y);}
     sfx('hit');for(let i=0;i<3;i++)part(s.x,s.y,rr(-80,80),rr(-80,80),0.22,s.col,1.6);
     if(s.ana)addText(hitT.x,hitT.y-(hitT.r||20)-14,'ANALYZED',C.mercury,10);
     if(s.o&&s.o.chain>0){let from=hitT,left=s.o.chain;const hs=new Set([hitT]);while(left-->0){let nb=null,bd=s.o.chainR||110;for(const e of allTargets()){if(hs.has(e))continue;const dd2=Math.hypot(e.x-from.x,e.y-from.y);if(dd2<bd){bd=dd2;nb=e;}}if(!nb&&s.o.chainSelf&&from&&!from.dead)nb=from;if(!nb)break;hs.add(nb);playerHit(nb,s.dmg*(s.o.chainK||0.6),{src:s.src,col:s.col,skill:s.o.skill});beams.push({a:{x:from.x,y:from.y},b:nb,life:0.15,col:s.col});from=nb;}}
@@ -10009,7 +10012,7 @@ function drawPlayer(){
   if(team.firstClay>0){c.strokeStyle=alpha(C.earth,0.6);c.lineWidth=2;c.setLineDash([3,3]);circ(c,p.x,p.y-4,p.r+18);c.stroke();c.setLineDash([]);}
   if(p.id==='lucan'&&p.focusT>0){const pu=0.5+0.5*Math.sin(T*7),g2=c.createRadialGradient(p.x,p.y-8,4,p.x,p.y-8,p.r+26);g2.addColorStop(0,alpha('#E8FFF6',0.35+0.15*pu));g2.addColorStop(1,alpha('#CFEFE6',0));c.fillStyle=g2;circ(c,p.x,p.y-8,p.r+26);c.fill();
     c.strokeStyle=alpha(LU_AIR,0.5+0.4*pu);c.lineWidth=2;c.beginPath();c.arc(p.x,p.y-4,p.r+14,T*5,T*5+Math.PI*1.2);c.stroke();
-    for(let i=0;i<(p.gale||0);i++){c.fillStyle=C.gold;circ(c,p.x-5+i*10,p.y-p.r-30,3.2);c.fill();c.strokeStyle='#0B0C12';c.lineWidth=1;circ(c,p.x-5+i*10,p.y-p.r-30,3.2);c.stroke();}
+    for(let i=0;i<(p.gstep||0);i++){c.fillStyle=C.gold;circ(c,p.x-5+i*10,p.y-p.r-30,3.2);c.fill();c.strokeStyle='#0B0C12';c.lineWidth=1;circ(c,p.x-5+i*10,p.y-p.r-30,3.2);c.stroke();}
     if(rand()<0.3)part(p.x+rr(-12,12),p.y+rr(-4,8),rr(-20,20),-rr(40,80),0.5,'#E8FFF6',2);}
   if(atk.down&&atk.t>0.2){const k=clamp(atk.t/KITS[p.id].chargeT,0,1);c.strokeStyle=k>=1?C.gold:alpha(C.paper,0.8);c.lineWidth=k>=1?3:2;c.beginPath();c.arc(p.x,p.y-4,p.r+8,-Math.PI/2,-Math.PI/2+TAU*k);c.stroke();}
   if(p.ultT>0){c.strokeStyle=alpha(C.gold,0.4+0.3*Math.sin(T*10));c.lineWidth=2;circ(c,p.x,p.y-4,p.r+16);c.stroke();}
