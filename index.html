@@ -1447,21 +1447,21 @@ const CHARS={
       ult:{name:'Tempest',short:'TEMPEST',dur:5,desc:'A tornado for 5s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%.'},
       p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
       p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires his enhanced charged shot from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
-  cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Burn DPS · Healer',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
+  cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Burn Sub-DPS · Support',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
     blurb:'A true believer who saw what the Church calls mercy, and broke her chain. Fierce, blunt, all or nothing.',
-    sun:'Sagittarius',moon:'Virgo',rising:'Aries',aspect:'Square',atkLabel:'CENSER',
-    hp:105,atk:9,def:0.18,aspd:2.0,spd:156,range:'Mid',bars:{HP:4,ATK:3,DEF:3,ASPD:2,SPD:3,RANGE:2},
-    rulers:{jupiter:'Sagittarius Sun',mercury:'Virgo Moon',mars:'Aries Rising'},
-    mech:'Scorched: her burns hit hard, burning enemies take +10% damage, and allies take 10% less damage while she is in the party.',
+    sun:'Sagittarius',moon:'Capricorn',rising:'Aries',aspect:'Semi-sextile',atkLabel:'CENSER',ess:40,
+    hp:105,atk:8,def:0.18,aspd:2.0,spd:156,range:'Mid',bars:{HP:4,ATK:3,DEF:3,ASPD:2,SPD:3,RANGE:2},
+    rulers:{jupiter:'Sagittarius Sun',saturn:'Capricorn Moon',mars:'Aries Rising'},
+    mech:'Unchained: the team gets +15 Essence, and burning enemies deal 10% less damage. Her burns keep working from the bench.',
     kit:{
-      entrance:{name:'Charge of Faith',el:'Fire',desc:'Leaps in with a fire slam that sets everything nearby burning.'},
-      basic:{name:'Censer Swings',tap:'Wide flail swings that set enemies burning.',hold:'Thurible Spin: a spinning ring of fire that burns longer.'},
-      sun:{name:'Penance',short:'PENANCE',el:'Fire',cd:10,dur:6,desc:'Hurls the censer like a meteor. The area burns for 6s.'},
-      moon:{name:'Absolution',short:'ABSOLVE',el:'Earth',cd:12,dur:0,desc:'A small heal on the active character (12%) and a cleanse. Every burning enemy nearby takes a burst of fire damage.'},
-      combo:{name:'Square · Zeal',desc:'Penance then Absolution: double heal. Absolution then Penance: double fire.'},
-      ult:{name:'Burn the Mercy',short:'MERCY',dur:0,desc:'A wave of fire across the field that sets everything burning, and one heal for the team (15%).'},
-      p1:{name:'Scorched',desc:'Her burns hurt much more than normal fire, all burns deal 10% more damage while she’s in the team, and burning enemies take 10% more damage from everyone.'},
-      p2:{name:'Sanctuary',desc:'While she is in the party, every ally takes 10% less damage.'}}},
+      entrance:{name:'Kindling',el:'Fire',desc:'A censer slam that fills the fire meter of everything it hits at once.'},
+      basic:{name:'Censer',tap:'Three slow flail swings. Weak, and they only fill the fire meter a little.',hold:'Sweep: a spin that hits all around her and spreads burns from burning enemies to the ones next to them.'},
+      sun:{name:'Censer’s Halo',short:'HALO',el:'Fire',cd:14,dur:10,desc:'A ring of fire around the active character for 10s. Every second it burns enemies inside and fills a lot of fire meter. Keeps going while she is on the bench.'},
+      moon:{name:'Cornerstone',short:'ALTAR',el:'Earth',cd:15,dur:8,desc:'A stone altar for 8s. Enemies inside take earth damage every second and their earth meter fills. Whoever stands inside gets +25 Essence. Keeps going from the bench.'},
+      combo:{name:'Semi-sextile · Heresy',desc:'Using both skills in a row: every burn on the field ticks 30% faster for 6s.'},
+      ult:{name:'Absolution',short:'ABSOLVE',dur:10,desc:'Every burning enemy bursts: what is left of their burn hits at once ×1.5, then their fire meter fills halfway. The team gets +20% attack and +30 Essence for 10s.'},
+      p1:{name:'Zealot',desc:'When a burning enemy dies, what is left of its burn jumps to the nearest enemy.'},
+      p2:{name:'Unchained',desc:'Team +15 Essence. Burning enemies deal 10% less damage.'}}},
   dess:{id:'dess',name:'Dess Marr',short:'Dess',role:'Support · Buffer',roleKey:'heal',col:'#9BD4FF',who:'20 · lab assistant, Dr. Marr’s daughter',
     blurb:'Nervous, brilliant and guilty. She learned what her father keeps on his shelves, and took them with her.',
     sun:'Cancer',moon:'Libra',rising:'Gemini',aspect:'Square',atkLabel:'PULSE',
@@ -1491,10 +1491,10 @@ const SIGN_GLYPH=Object.fromEntries(SIGNS.map((s,i)=>[s,String.fromCharCode(0x26
 const RAR_NAME=['Common','Rare','Star-born'],RAR_DUST=[10,30,80];
 const SLOT_INFO={sun:{name:'Sun',glyph:'☉',stat:'ATK',base:[0.04,0.07,0.10]},moon:{name:'Moon',glyph:'☽',stat:'DEF and cooldowns',base:[0.02,0.035,0.05]},rising:{name:'Rising',glyph:'↑',stat:'max HP',base:[0.06,0.10,0.14]}};
 const TRAITS={
-  Fire:{kindling:['Kindling','Burns deal +40% damage',{burnMult:0.4}],spark:['Spark','Basic hits have a 15% chance to burn',{ignite:0.15}],heat:['Heat','+10% damage to burning Vices',{heat:0.10}],fury:['Fury','+6% damage',{dmgPct:0.06}]},
-  Earth:{bulwark:['Bulwark','Shields you receive are 20% stronger',{shield:0.2}],stone:['Stone','+5% DEF',{def:0.05}],tremor:['Tremor','+35% knockback',{knock:0.35}],roots:['Roots','+8% max HP',{hp:0.08}]},
-  Air:{swift:['Swift','+6% move speed',{spd:0.06}],quick:['Quick','+6% attack speed',{aspd:0.06}],gust:['Gust','Dodge cooldown −12%',{dodge:0.12}],breath:['Breath','+8% Pneuma gain',{pn:0.08}]},
-  Water:{tide:['Tide','+15% healing received',{heal:0.15}],calm:['Calm','Destroying a Vice heals 1.5% max HP',{killHeal:0.015}],soak:['Soak','Slows last 50% longer',{slow:0.5}],mirror:['Mirror','Switching in grants a shield of 6% max HP',{swapShield:0.06}]},
+  Fire:{zeal:['Zeal','+12 Essence',{ess:12}],kindling:['Kindling','Burns last 1 tick longer',{burnTick:1}],spark:['Spark','Basic hits have a 15% chance to burn',{ignite:0.15}],heat:['Heat','+10% damage to burning Vices',{heat:0.10}],fury:['Fury','+6% damage',{dmgPct:0.06}]},
+  Earth:{ore:['Ore','+12 Essence',{ess:12}],bulwark:['Bulwark','Shields you receive are 20% stronger',{shield:0.2}],stone:['Stone','+5% DEF',{def:0.05}],tremor:['Tremor','+35% knockback',{knock:0.35}],roots:['Roots','+8% max HP',{hp:0.08}]},
+  Air:{ether:['Ether','+12 Essence',{ess:12}],swift:['Swift','+6% move speed',{spd:0.06}],quick:['Quick','+6% attack speed',{aspd:0.06}],gust:['Gust','Dodge cooldown −12%',{dodge:0.12}],breath:['Breath','+8% Pneuma gain',{pn:0.08}]},
+  Water:{spring:['Spring','+12 Essence',{ess:12}],tide:['Tide','+15% healing received',{heal:0.15}],calm:['Calm','Destroying a Vice heals 1.5% max HP',{killHeal:0.015}],soak:['Soak','Slows last 50% longer',{slow:0.5}],mirror:['Mirror','Switching in grants a shield of 6% max HP',{swapShield:0.06}]},
 };
 const ASPECTS=[['Conjunction',0,0.30],['Sextile',60,0.25],['Square',90,0.20],['Trine',120,0.40],['Opposition',180,0.15]];
 const ROLE_W={dps:{hp:0.03,atk:0.05},burst:{hp:0.035,atk:0.045},sub:{hp:0.035,atk:0.04},shield:{hp:0.05,atk:0.02},heal:{hp:0.045,atk:0.025}};
@@ -1679,10 +1679,10 @@ const STARS={
     10:[['True Bounce','Ricochet hits 35% harder.',{sunMul:1.35}],['Quick Bounce','Ricochet recharges 25% faster.',{sunCd:0.75}]],
     15:[['Deep Focus','Focus shots hit 30% harder.',{moonMul:1.3}],['Ready Focus','Focus recharges 25% faster.',{moonCd:0.75}]],
     20:[['Eye of the Storm','Tempest hits 30% harder.',{ultMul:1.3}],['Oathkeeper','Every hit he lands deals 10% more.',{basicMul:1.1,sunMul:1.1}]]},
-  cass:{5:[['Zealot','Censer swings hit 20% harder.',{basicMul:1.2}],['Gentle Flame','Her heals are 20% stronger.',{healMul:1.2}]],
-    10:[['Wildfire','Penance burns 40% harder.',{sunMul:1.4}],['Quick Penance','Penance recharges 25% faster.',{sunCd:0.75}]],
-    15:[['Grace','Absolution heals 30% more.',{moonMul:1.3}],['Confession','Absolution recharges 25% faster.',{moonCd:0.75}]],
-    20:[['Inferno','Burn the Mercy hits 30% harder.',{ultMul:1.3}],['Sanctuary','Burn the Mercy heals 30% more.',{healMul:1.3}]]},
+  cass:{5:[['Heavy Censer','Censer swings hit 20% harder.',{basicMul:1.2}],['Steady Swing','Sweep hits 15% harder.',{basicMul:1.15}]],
+    10:[['Bright Halo','Halo hits 35% harder.',{sunMul:1.35}],['Quick Halo','Halo recharges 25% faster.',{sunCd:0.75}]],
+    15:[['Bedrock','Cornerstone hits 30% harder.',{moonMul:1.3}],['Ready Altar','Cornerstone recharges 25% faster.',{moonCd:0.75}]],
+    20:[['Last Rites','Absolution hits 30% harder.',{ultMul:1.3}],['Long Absolution','Absolution’s buffs last 3s longer.',{ultDur:3}]]},
   dess:{5:[['Bright Core','Pulses hit 20% harder.',{basicMul:1.2}],['Gentle Hands','Her entrance shield is 30% stronger.',{shieldMul:1.3}]],
     10:[['Deep Water','Undertow lasts 30% longer.',{sunMul:1.3}],['Quick Tide','Undertow recharges 25% faster.',{sunCd:0.75}]],
     15:[['Wide Sky','Clear Sky lasts 30% longer.',{moonMul:1.3}],['Quiet Mind','Clear Sky recharges 25% faster.',{moonCd:0.75}]],
@@ -1701,8 +1701,8 @@ const KIT_INFO={
     entrance:['Explosion 250%','burn'],basic:['115% ATK, auto-aim','Hold: 170% pierce + burn'],sun:['Turret 12s','1 shot/s, short range'],moon:['+10% damage & speed','Machines ×1.5 fire rate'],ult:['Walking machine 9s']},
   lucan:{tldr:'Mid-range air gunner. Light shots, then Focus to hop, build Gale Charges and spend them on big crit shots. Tempest pulls the room together.',
     entrance:['Whirlwind 2s','pulls small enemies'],basic:['Air shot 70%','Hold 2s: 2 × 160%'],sun:['Ricochet 220%','bounces ×3'],moon:['Focus 10s · shots 110% + hop','Charge: 2 × 200%, +30% crit dmg'],ult:['Tornado 5s · hit 90% / 0.8s','pull · −10% def']},
-  cass:{tldr:'Burn damage. Sets everything on fire; burning enemies take more damage and allies take less. Small heals.',
-    entrance:['Fire slam 140%','Burns'],basic:['90% ATK, burns','Hold: spin 150%, long burn'],sun:['Fire area 6s'],moon:['Heal 12%','Burning foes take 200%'],ult:['Fire wave 300%','Team heal 15% once']},
+  cass:{tldr:'Burn sub-DPS and Essence support. Halo and Cornerstone burn and set up reactions from the bench; Absolution bursts every burn and buffs the team.',
+    entrance:['Fire slam','fire meter full'],basic:['Swings 80% (3rd 120%)','Hold: spin 130%, spreads burns'],sun:['Halo 10s · 60%/s','fire meter +25/s'],moon:['Altar 8s · 50%/s','earth +15/s · +25 Essence'],ult:['Bursts burns ×1.5','Team +20% ATK, +30 Essence']},
   dess:{tldr:'Pure support. Weak attacks, but she makes the whole team hit harder, crit harder and charge Ultimates faster.',
     entrance:['Shield 10%'],basic:['50% ATK pulse','Hold: 80% water ring + self shield'],sun:['Burst 80%','Water pulse on ally hits · 10s'],moon:['Air push 60%','Team +10% crit, +30% crit dmg'],ult:['Small damage','Team +30% damage 12s']},
 };
@@ -1713,7 +1713,7 @@ const CHAR_FIT={
   noemi:{t:{tide:2,calm:2,breath:2,roots:1,mirror:1},why:'healing and team support'},
   theo:{t:{quick:2,breath:2,fury:1,spark:1,swift:1},why:'attack speed (turns into attack) and machines'},
   lucan:{t:{fury:2,heat:1,quick:2,stone:1,gust:1},why:'mid-range air damage and crits'},
-  cass:{t:{kindling:2,heat:2,spark:2,tide:1,calm:1},why:'burning enemies and healing'},
+  cass:{t:{zeal:2,kindling:2,ore:2,heat:1,spark:1},why:'burning enemies and healing'},
   dess:{t:{bulwark:2,mirror:2,breath:1,calm:1,roots:1},why:'shields and spirits'},
 };
 const CHAR_HOW={
@@ -1723,7 +1723,7 @@ const CHAR_HOW={
   noemi:['Heal and buff, then switch out. Her darts soak Vices in chemicals that hurt over time.',['Triage before a big fight','Field when it gets messy','Code Blue to undo a disaster']],
   theo:['Drop a turret, then switch out and let it work. Hold attack to pierce a whole line.',['Sun: turret','Moon: Overclock','Hold: Searing Beam']],
   lucan:['Stay mid range. Focus, hop and shoot to build Gale Charges, then hold to spend them. Get healed or shielded for crits.',['Ricochet a group','Focus: hop + charge','Tempest to pull them in']],
-  cass:['Set everything on fire. Burning enemies take more damage and allies take less.',['Penance a group','swing inside it','Absolution to detonate']],
+  cass:['Drop Halo and Cornerstone, then switch out. Let the main DPS trigger reactions, then Absolution to burst every burn.',['Halo on the active character','Cornerstone where they bunch','Absolution when burns are up']],
   dess:['Buff, then switch out. Use both skills for extra crit chance.',['Sun: Undertow pulses','Moon: crit damage','Ult: team +20%']],
 };
 const CHART_DEG={kairos:{sun:18,moon:9,rising:null},ines:{sun:24,moon:6,rising:12},bram:{sun:3,moon:21,rising:27},noemi:{sun:14,moon:11,rising:2},
@@ -2028,7 +2028,7 @@ function makeMember(id){
   {const R=save.chars[id].res|0;if(R){hp*=1+0.01*R;atk*=1+0.01*R;}}
   hp=Math.round(hp*(1+(fx.hp||0)));atk=+(atk*(1+(fx.atk||0))).toFixed(1);
   if(run&&/^story/.test(run.mode)&&typeof bondOf==='function'){const bk=1+BOND_FX*bondOf(id);hp=Math.round(hp*bk);atk=+(atk*bk).toFixed(1);}def=Math.min(0.75,def+(fx.def||0));
-  return {id,ch:c,rec:L,bfx:fx,x:W/2,y:H*0.62,r:12,hp,maxHp:hp,def,atk,aspd:c.aspd,speed:c.spd,
+  return {id,ch:c,rec:L,bfx:fx,ess:Math.round((c.ess||0)+(fx.ess||0)),x:W/2,y:H*0.62,r:12,hp,maxHp:hp,def,atk,aspd:c.aspd,speed:c.spd,
     iframe:0,dodgeCd:0,dodgeT:0,dvx:0,dvy:0,fx:1,fy:0,face:1,atkCd:0,tapBuf:0,swift:0,cd:{sun:0,moon:0},entCd:0,ultT:0,lastSkill:null,lastSkillT:-9,
     dash:null,step:0,lastHitT:-9,empower:0,counterT:0,countered:false,unrecorded:false,ultFire:0,scales2:0,scalesCombo:false,scalesAim:null,
     moving:false,flash:0,down:false,marsT:null,marsS:0,spotT:8,pn:0,lastAtkT:-9};
@@ -2242,7 +2242,9 @@ function playerHit(t,dmg,o={}){
   if(inParty('lucan'))bonus+=0.1;
   if(src&&src.id==='lucan'&&src.galeT>0)bonus+=0.2;
   if(t.windUntil>T)vuln+=0.1;
-  if(t.burnT>0&&inParty('cass'))vuln+=0.1;
+  if(t.steamUntil>T)vuln+=0.15;
+  if(t.stormUntil>T)vuln+=0.1;
+  if(team.absT>0)bonus+=0.2;
   if(team.crT>0&&!o.crit&&rand()<0.15)o=Object.assign({},o,{crit:true});
   if(team.cdmgT>0&&!o.crit&&rand()<0.10)o=Object.assign({},o,{crit:true});
   if(src&&src.id&&STARS[src.id]){const F=starFx(src);if(o.basic)m*=F.basicMul;if(o.skill==='sun')m*=F.sunMul;else if(o.skill==='moon')m*=F.moonMul;else if(o.skill==='ult')m*=F.ultMul;
@@ -2252,9 +2254,11 @@ function playerHit(t,dmg,o={}){
   if((o.critMarked&&t.markT>0)||(src&&src.id==='lucan'&&src.steadyT>0&&rand()<0.3))o=Object.assign({},o,{crit:true});
   {const lv=blv('mars');if(lv>0){if(o.basic&&!o.burn&&rand()<0.1*lv){o=Object.assign({},o,{burn:3,mburn:1});}if(t.burnT>0)bonus+=0.08*lv+(rul('mars')?0.05:0);}}
   {const lv=blv('mercury');if(lv>0&&!o.crit&&rand()<0.05*lv+(rul('mercury')?0.03:0))o=Object.assign({},o,{crit:true});}
+  if(o.ess&&o.crit)o=Object.assign({},o,{crit:false});
   if(o.crit){m*=2+(modOn('crit')?0.25:0)+(team.cdmgT>0?0.3:0)+(src&&src.cdmgT>0?0.5:0)+(o.cdmgPlus||0);if(blv('mercury')>0&&src===player){player.cd.sun=Math.max(0,player.cd.sun-0.2);player.cd.moon=Math.max(0,player.cd.moon-0.2);}addText(t.x,t.y-(t.r||20)-10,'CRIT',C.gold,11);}
   m*=(1+bonus)*(1+vuln);
   dmg*=m;
+  if(!o.ess&&!o.noEl){const el=elOfHit(src,o);if(el)elQ.push([t,el,o.gb!=null?o.gb:o.basic?6:(o.skill==='sun'||o.skill==='moon')?10:o.skill==='ult'?12:5,src]);}
   if(o.pn) gainPn(o.pn*clamp(dmg/Math.max(1,src.atk||10),1,3));
   if(o.basic&&sfx2.ignite&&rand()<sfx2.ignite) o=Object.assign({},o,{burn:Math.max(o.burn||0,2)});
   if(o.dmark)t.dmarkUntil=T+8*debuffK();
@@ -2283,6 +2287,7 @@ function playerHit(t,dmg,o={}){
 }
 const SKILL_SHIELD_X=1;
 function killEnemy(e){
+  if(e.fb&&e.fb.n>0&&inParty('cass')){let nb=null,bd=200;for(const o of enemies){if(o===e||o.dead||(o.fb&&o.fb.n>0))continue;const d=dist(o,e);if(d<bd){bd=d;nb=o;}}if(nb){setBurn(nb,e.fb.src,e.fb.n,e.fb.pct);beams.push({a:e,b:nb,life:0.25,col:C.fire});}e.fb=null;}
   if(e.dead) return;
   if(e.decoy){e.dead=true;burstParts(e.x,e.y,'#E8E2D4',8,80);sfx('page');return;}
   memDrop(e);
@@ -2316,7 +2321,7 @@ function clampE(e){
 function contact(e,dt){
   if(dist(e,player)<e.r+player.r-1&&(e.st==='charge'?e.cdmg:e.dmg)>0&&!e.untarget){
     const could=player.iframe<=0&&player.dodgeT<=0&&!player.dash;
-    hurtPlayer(e.st==='charge'?e.cdmg:e.dmg);
+    hurtPlayer((e.st==='charge'?e.cdmg:e.dmg)*elK(e));
     if(could&&e.type==='collector'){e.flee=1.6;if(team.pn>0){const st=Math.min(team.pn,8);team.pn-=st;e.hoard+=st;addText(player.x,player.y-36,'PNEUMA STOLEN -'+Math.round(st),C.jupiter,10,{life:1});}}
   }
   for(const a of allies)if(a.kind==='guard'&&dist(e,a)<e.r+a.r+2){const d=e.dmg*dt*2.5;a.hp-=d;if(a.consec)heal(player,d*0.6,{});}
@@ -2331,7 +2336,7 @@ function fireBeam(e){
   const x2=e.x+ux*len,y2=e.y+uy*len;
   rays.push({x1:e.x,y1:e.y,x2,y2,life:0.2,max:0.2});
   if(blocker){blocker.hp-=24;if(blocker.consec)heal(player,10,{});burstParts(x2,y2,C.earth,10,100);}
-  else if(segDist(player.x,player.y,e.x,e.y,x2,y2)<player.r+6&&player.dodgeT<=0&&!player.dash)hurtPlayer(e.dmg);
+  else if(segDist(player.x,player.y,e.x,e.y,x2,y2)<player.r+6&&player.dodgeT<=0&&!player.dash)hurtPlayer(e.dmg*elK(e));
   for(const a of allies)if(a.kind==='guard'&&!a.big&&segDist(a.x,a.y,e.x,e.y,x2,y2)<a.r+4)a.hp-=20;
   sfx('laser');shake(2,0.06);
 }
@@ -2371,7 +2376,7 @@ function updPaperling(e,dt,dx,dy,d,sp){
     if(e.foldCd<=0&&decoys<2){e.tell='fold';e.tellT=0.5;}
     else if(e.dartCd<=0){e.tell='darts';e.tellT=0.5;e.aimX=player.x;e.aimY=player.y;}}
   else{e.tellT-=dt;if(e.tellT<=0){
-    if(e.tell==='darts'){const a=Math.atan2(e.aimY-e.y,e.aimX-e.x);for(const o of [-0.17,0.17])bullets.push({x:e.x,y:e.y-4,vx:Math.cos(a+o)*220,vy:Math.sin(a+o)*220,r:3,dmg:4,life:1.6,dart:1});sfx('pew');e.dartCd=2.2;}
+    if(e.tell==='darts'){const a=Math.atan2(e.aimY-e.y,e.aimX-e.x);for(const o of [-0.17,0.17])bullets.push({x:e.x,y:e.y-4,vx:Math.cos(a+o)*220,vy:Math.sin(a+o)*220,r:3,dmg:4*elK(e),life:1.6,dart:1});sfx('pew');e.dartCd=2.2;}
     else{const dcy=makeEnemy('paperling',e.x,e.y,{instant:true,elite:null});Object.assign(dcy,{decoy:1,hp:1,maxHp:1,dmg:0,spd:0,life:4,spawnT:0});enemies.push(dcy);
       const sa=Math.atan2(dy,dx)+Math.PI/2*e.side;e.kx+=Math.cos(sa)*480;e.ky+=Math.sin(sa)*480;e.foldCd=7;sfx('page');}
     e.tell=null;}}
@@ -2432,7 +2437,7 @@ function updateEnemies(dt){
     if(e.spawnT>0){e.spawnT-=dt;continue;}
     if(e.wetT>0){e.wetT-=dt;e.wetAcc=(e.wetAcc||0)+dt;if(e.wetAcc>=1){e.wetAcc=0;hitEnemy(e,e.wetDmg||1,C.water);if(e.dead)continue;}}
     if(e.burnT<=0&&e.burnDmg)e.burnDmg=0;
-    if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(rand()<0.3)part(e.x+rr(-e.r,e.r),e.y-rr(0,e.r),rr(-10,10),-rr(30,60),0.4,C.fire,2);if(e.burnAcc>=0.5){e.burnAcc=0;hitEnemy(e,(e.burnDmg||3)*(e.burnMul||1)*(modOn('burn')?1.5:1)*(inParty('cass')?1.1:1),C.fire);if(e.dead)continue;}}
+    if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(rand()<0.3)part(e.x+rr(-e.r,e.r),e.y-rr(0,e.r),rr(-10,10),-rr(30,60),0.4,C.fire,2);if(e.burnAcc>=0.5){e.burnAcc=0;hitEnemy(e,(e.burnDmg||3)*(e.burnMul||1)*(modOn('burn')?1.5:1),C.fire);if(e.dead)continue;}}
     if(e.shelterT>0)e.shelterT-=dt;if(e.calmT>0)e.calmT-=dt;if(e.hasteT>0)e.hasteT-=dt;
     // the Humming Core's calm: slower, and no new attacks start (attacks already under way finish)
     if(e.calmT>0)for(const k of CALM_CDS)if(e[k]!=null&&e[k]<0.2)e[k]=0.2;
@@ -2479,7 +2484,7 @@ function updateEnemies(dt){
         if(e.healCd<=0&&hurt&&dist(hurt,e)<240&&e.noHeal<=0){hurt.hp=Math.min(hurt.maxHp,hurt.hp+16);beams.push({a:e,b:hurt,life:0.45});addText(hurt.x,hurt.y-hurt.r-6,'+16',C.wax,10);e.healCd=2.6;}
         e.shotCd-=dt;
         const pd=dist(e,player);
-        if(e.shotCd<=0&&pd<400){const a=Math.atan2(player.y-e.y,player.x-e.x);sfx('pew');bullets.push({x:e.x,y:e.y-6,vx:Math.cos(a)*165,vy:Math.sin(a)*165,r:6,dmg:8,life:4});e.shotCd=hurt?rr(2.4,3):rr(1.5,2.1);}
+        if(e.shotCd<=0&&pd<400){const a=Math.atan2(player.y-e.y,player.x-e.x);sfx('pew');bullets.push({x:e.x,y:e.y-6,vx:Math.cos(a)*165,vy:Math.sin(a)*165,r:6,dmg:8*elK(e),life:4});e.shotCd=hurt?rr(2.4,3):rr(1.5,2.1);}
         break;}
       case 'spotlight':{
         // long range: keeps its distance, locks a red line on you, then fires a beam down it
@@ -2639,6 +2644,55 @@ function airShot(p,ang,o){shard(p,ang,Object.assign({spd:620,life:0.62,col:LU_AI
 function lucasCharged(p,ang,mult,from){const o={dmg:p.atk*2.0,mult:mult||1,basic:!from,big:true,r:8,spd:760,life:0.7,pn:from?0:1.6,cdmgPlus:0.3,col:'#FFFFFF'};
   if(from){for(const k of [-1,1]){const t=nearestTarget(from.x,from.y,500,null);if(t)playerHit(t,p.atk*2.0,{src:p,col:LU_AIR,skill:'bench',cdmgPlus:0.3});}return;}
   airShot(p,ang-0.05,o);airShot(p,ang+0.05,o);addText(p.x,p.y-40,'GALE SHOT',LU_AIR,10,{life:0.6});sfx('heavy');}
+// ═══ Elements, Essence and reactions. Every elemental hit fills that element's meter on the target (100 = full).
+// Full meter: Fire → Burn, Air → Shear, Water/Earth → a small burst, and the element sits on the target.
+// Full meter of a different element while one is on the target → a reaction (both consumed). Same element → Conjunction.
+// Essence damage never crits; it uses a level base shared by everyone, not ATK.
+const ELS=['fire','air','water','earth'],EL_COL={fire:'#FF7A45',air:'#CFEFE6',water:'#5AA8E8',earth:'#C8A86A'};
+let elQ=[];const ELSTAT={};
+function elOfHit(src,o){if(o.gel)return o.gel;if(!src||!src.ch)return null;const sg=o.skill==='sun'?src.ch.sun:o.skill==='moon'?src.ch.moon:(src.ch.rising||src.ch.sun);const e=SIGN_EL[sg];return e?e.toLowerCase():null;}
+let ESS_B0=0;function essBase(src){if(!ESS_B0){let a=0,n=0;for(const k in CHARS){a+=CHARS[k].atk;n++;}ESS_B0=a/n;}return ESS_B0*(1+0.045*(((src&&src.rec)||1)-1));}
+function essOf(m){if(!m)return 0;let v=(m.ess||0)+(inParty('cass')?15:0)+(team&&team.absT>0?30:0);
+  if(m===player&&zones.some(z=>z.kind==='altar'&&dist(player,z)<z.r))v+=25;if(m.essSt){m.essSt=m.essSt.filter(x=>x>T);v+=10*m.essSt.length;}return v;}
+function essHit(t,pct,src,o){if(!t||t.dead||pct<=0)return;playerHit(t,essBase(src)*pct*(1+essOf(src)/100),Object.assign({src,ess:true,col:C.fire},o||{}));}
+const elHas=(t,k)=>!!(t.els&&t.els[k]>T);
+function elK(e){return (e&&e.mudUntil>T?0.8:1)*(e&&inParty('cass')&&((e.fb&&e.fb.n>0)||e.burnT>0)?0.9:1);}
+function setBurn(t,src,n,pct){t.els=t.els||{};t.fb={n:Math.max(1,Math.round(n)),acc:0,pct:pct||0.25,src};t.els.fire=T+t.fb.n*0.7+0.2;}
+function setShear(t,src,n){t.els=t.els||{};t.shr={n,acc:0,pct:0.3,src};t.els.air=T+n+0.2;}
+function addGauge(t,el,amt,src){if(!t||t.dead||!el)return;t.gauge=t.gauge||{};t.els=t.els||{};t.gauge[el]=(t.gauge[el]||0)+amt;if(t.gauge[el]>=100){t.gauge[el]=0;elFull(t,el,src);}}
+function elLabel(t,txt,el){addText(t.x,t.y-(t.r||20)-18,txt,EL_COL[el]||C.gold,10,{life:0.9});}
+function elFull(t,el,src){const other=ELS.find(k=>k!==el&&elHas(t,k));
+  if(other){elReact(t,el,other,src);return;}
+  if(elHas(t,el)){ // Conjunction: longer, and the one who did it gets +10 Essence for 6s (max 2)
+    if(el==='fire'){if(t.fb)t.fb.n+=3;else setBurn(t,src,3);t.els.fire=T+t.fb.n*0.7+0.2;}
+    else if(el==='air'){if(t.shr)t.shr.n+=2;else setShear(t,src,2);t.els.air=T+t.shr.n+0.2;}
+    else t.els[el]=t.els[el]+3;
+    if(src&&src.ch){src.essSt=(src.essSt||[]).filter(x=>x>T);if(src.essSt.length>=2)src.essSt.shift();src.essSt.push(T+6);}
+    elLabel(t,{fire:'KINDLE',air:'GUST',water:'SOAK',earth:'CRUST'}[el],el);return;}
+  if(el==='fire'){setBurn(t,src,8+Math.round((src&&src.bfx&&src.bfx.burnTick)||0));elLabel(t,'BURN',el);}
+  else if(el==='air'){setShear(t,src,5);elLabel(t,'SHEAR',el);}
+  else{for(const o of allTargets())if(Math.hypot(o.x-t.x,o.y-t.y)<60+(o.r||20)*0.5)essHit(o,0.8,src,{col:EL_COL[el]});t.els[el]=T+5;ring(t.x,t.y,60,EL_COL[el],0.3);elLabel(t,el.toUpperCase(),el);}}
+function elReact(t,a,b,src){const has=k=>a===k||b===k,left=(t.fb?t.fb.n*t.fb.pct:0)+(t.shr?t.shr.n*t.shr.pct:0);
+  t.fb=null;t.shr=null;t.els[a]=0;t.els[b]=0;t.gauge[a]=0;t.gauge[b]=0;
+  const aoe=(r,pct,each)=>{for(const o of allTargets())if(!o.dead&&Math.hypot(o.x-t.x,o.y-t.y)<r+(o.r||20)*0.5){essHit(o,pct+(o===t?left:0),src,{col:EL_COL[a]});if(each)each(o);}ring(t.x,t.y,r,EL_COL[a],0.45);burstParts(t.x,t.y,EL_COL[b],26,220);};
+  let name;
+  if(has('fire')&&has('earth')){name='MAGMA';essHit(t,4.5+left,src,{col:EL_COL.fire});burstParts(t.x,t.y,EL_COL.fire,30,240);shake(4,0.12);}
+  else if(has('fire')&&has('water')){name='STEAM';essHit(t,3.6+left,src,{col:'#E8F4FF'});t.steamUntil=T+5;burstParts(t.x,t.y,'#E8F4FF',30,200);}
+  else if(has('water')&&has('earth')){name='MUD';essHit(t,3.3+left,src,{col:EL_COL.earth});if(t!==boss)t.slowT=Math.max(t.slowT||0,3);t.mudUntil=T+6;}
+  else if(has('air')&&has('earth')){name='DUST';aoe(110,2.3,o=>{o.els=o.els||{};o.els.earth=T+5;});shake(3,0.1);}
+  else if(has('air')&&has('fire')){name='WILDFIRE';aoe(110,1.6,o=>setBurn(o,src,4,0.2));}
+  else{name='STORM';aoe(110,1.7,o=>{o.els=o.els||{};o.els.water=T+5;o.stormUntil=T+5;if(o!==boss)o.slowT=Math.max(o.slowT||0,2);});}
+  addText(t.x,t.y-(t.r||20)-26,name,C.gold,13,{life:1.1});sfx('impactBig');comTick('react',name);ELSTAT[name]=(ELSTAT[name]||0)+1;}
+function elPips(c,e){const on=ELS.filter(k=>elHas(e,k));let gx=null,gv=0;if(e.gauge)for(const k of ELS)if((e.gauge[k]||0)>gv){gv=e.gauge[k];gx=k;}
+  if(!on.length&&!gv)return;const y=e.y-(e.r||12)-14;let x=e.x-(on.length-1)*4;
+  for(const k of on){c.fillStyle='#1A1410';circ(c,x,y,3.4);c.fill();c.fillStyle=EL_COL[k];circ(c,x,y,2.4);c.fill();x+=8;}
+  if(gv>0){const w=18;c.fillStyle='rgba(20,14,10,0.7)';c.fillRect(e.x-w/2,y+5,w,2.4);c.fillStyle=EL_COL[gx];c.fillRect(e.x-w/2,y+5,w*Math.min(1,gv/100),2.4);}}
+function elTick(dt){
+  if(elQ.length){const q=elQ;elQ=[];for(const [t,el,amt,src] of q)addGauge(t,el,amt,src);}
+  const sp=team&&team.heresyT>0?1/0.7:1;
+  for(const t of allTargets()){if(t.dead)continue;
+    if(t.fb&&t.fb.n>0){t.fb.acc+=dt*sp;if(rand()<0.2)part(t.x+rr(-8,8),t.y-rr(0,14),rr(-10,10),-rr(30,60),0.4,C.fire,2);if(t.fb.acc>=0.7){t.fb.acc-=0.7;t.fb.n--;essHit(t,t.fb.pct,t.fb.src,{col:C.fire});if(t.fb&&t.fb.n<=0)t.fb=null;}}
+    if(t.shr&&t.shr.n>0){t.shr.acc+=dt;if(t.shr.acc>=1){t.shr.acc-=1;t.shr.n--;essHit(t,t.shr.pct,t.shr.src,{col:EL_COL.air});if(t.shr&&t.shr.n<=0)t.shr=null;}}}}
 function shard(p,ang,o){shots.push(mkShot(p.x,p.y-8,ang,Object.assign({spd:780,r:4,kind:'dart',col:'#BFE6FF',src:p,pn:0.5,life:0.85,shard:true},o)));}
 function spawnTurret(src,big,life,x,y){life*=summonK();const own=allies.filter(a=>a.kind==='turret'&&!a.big);if(!big&&own.length>=2)own.sort((m,n)=>m.life-n.life)[0].life=0;
   allies.push({kind:'turret',big,x:clamp(x,AX0+16,AX1-16),y:clamp(y,AY0+16,AY1-16),r:big?11:7,life,max:life,zap:0.3,src,laser:false,dead:false});burstParts(x,y,C.mercury,10,90);sfx('thud');}
@@ -2758,17 +2812,19 @@ const KITS={
     sunUp:p=>0, moonUp:p=>p.focusT||0},
   // ───────── Cassie: holy fire, healing, censer
   cass:{chargeT:0.55,
-    tap(p){const a=aimDir(150);faceTo(a);meleeArc(a,68,1.15,p.atk*0.9,{basic:true,mult:1+consumeSwift(),burn:3,knock:80,pn:0.9,col:C.fire,src:p});p.atkCd=1/effAspd(p);sfx('slash');},
-    hold(p){radial(p.x,p.y,92,p.atk*1.5,{basic:true,mult:1+consumeSwift(),burn:5,knock:180,pn:1.4,col:C.fire,src:p});burstParts(p.x,p.y,C.fire,24,180);p.atkCd=0.5;sfx('boom');},
-    sun(p,combo){const at=aimPoint(p,320);zones.push({kind:'fire',x:at.x,y:at.y,r:90,t:6,max:6,acc:0,src:p,dm:(combo?2:1)*starFx(p).sunMul});radial(at.x,at.y,90,p.atk*1.6,{burn:5,skill:'sun',col:C.fire,src:p});shake(4,0.12);sfx('boom');},
-    moon(p,combo){heal(player,player.maxHp*0.12*(combo?2:1)*starFx(p).moonMul,{show:true,by:p});team.cleanseT=3;for(const t of allTargets())if(t.burnT>0&&Math.hypot(t.x-p.x,t.y-p.y)<220){playerHit(t,p.atk*2,{skill:'moon',col:C.fire,src:p,burn:4});}ring(p.x,p.y,60,C.gold,0.5);sfx('heal');},
-    ult(p){radial(p.x,p.y,300,p.atk*3,{burn:6,knock:200,skill:'ult',col:C.fire,src:p});for(const m of team.members)heal(m,m.maxHp*0.15,{show:m===player,by:p});burstParts(p.x,p.y,C.fire,60,320);shake(7,0.3);sfx('boom');},
-    entrance(p,pw){radial(p.x,p.y,85,p.atk*1.4*pw,{burn:4,knock:160,col:C.fire,src:p});burstParts(p.x,p.y,C.fire,22,170);sfx('boom');},
+    tap(p){const a=aimDir(150);faceTo(a);const st=comboN(p,3);meleeArc(a,68,1.15,p.atk*(st===2?1.2:0.8),{basic:true,mult:1+consumeSwift(),knock:60,pn:0.9,col:C.fire,src:p,gb:8,gel:'fire'});p.atkCd=(st===2?1.2:0.9)/effAspd(p);sfx('slash');},
+    hold(p){radial(p.x,p.y,92,p.atk*1.3,{basic:true,mult:1+consumeSwift(),knock:150,pn:1.2,col:C.fire,src:p,gb:15,gel:'fire'});
+      const burning=allTargets().filter(t=>t.fb&&t.fb.n>0&&Math.hypot(t.x-p.x,t.y-p.y)<100);
+      for(const b of burning)for(const o of allTargets())if(o!==b&&!(o.fb&&o.fb.n>0)&&Math.hypot(o.x-b.x,o.y-b.y)<120){setBurn(o,b.fb.src,b.fb.n,b.fb.pct);beams.push({a:b,b:o,life:0.2,col:C.fire});}
+      burstParts(p.x,p.y,C.fire,24,180);p.atkCd=0.5;sfx('boom');},
+    sun(p,combo){zones=zones.filter(z=>z.kind!=='halo');zones.push({kind:'halo',x:player.x,y:player.y,r:120,t:10,max:10,acc:0,src:p});ring(player.x,player.y,120,C.fire,0.5);sfx('spark');},
+    moon(p,combo){const at=aimPoint(p,200);zones.push({kind:'altar',x:at.x,y:at.y,r:110,t:8,max:8,acc:0,src:p});burstParts(at.x,at.y,C.earth,24,160);shake(3,0.1);sfx('thud');},
+    ult(p){let n=0;for(const t of allTargets()){if(t.dead)continue;if(t.fb&&t.fb.n>0){essHit(t,t.fb.n*t.fb.pct*1.5,t.fb.src,{col:C.fire,skill:'ult'});t.fb=null;if(t.els)t.els.fire=0;n++;burstParts(t.x,t.y,C.fire,16,200);}addGauge(t,'fire',50,p);}
+      team.absT=10+starFx(p).ultDur;ring(p.x,p.y,200,C.gold,0.6);burstParts(p.x,p.y,C.fire,50,300);shake(6,0.2);sfx('boom');addText(p.x,p.y-44,n?'ABSOLUTION ×'+n:'ABSOLUTION',C.gold,12,{life:1});},
+    entrance(p,pw){radial(p.x,p.y,110,p.atk*1.0*pw,{knock:140,col:C.fire,src:p,gb:100,gel:'fire'});burstParts(p.x,p.y,C.fire,22,170);sfx('boom');},
     update(p,dt){},
-    bench(m,dt){m.flT=(m.flT??0.5)-dt;if(m.flT>0)return;m.flT=0.5;
-      for(const e of enemies){if(e.dead||e.spawnT>0)continue;if(dist(e,player)<e.r+player.r+30){e.burnT=Math.max(e.burnT,2);e.burnDmg=Math.max(e.burnDmg||0,m.atk*0.5);}}},
-    status(p){const l=[];for(const z of zones)if(z.kind==='fire'){l.push([C.fire,'PENANCE '+z.t.toFixed(1)+'s']);break;}return l;},
-    sunUp:p=>{let m=0;for(const z of zones)if(z.kind==='fire')m=Math.max(m,z.t);return m;}, moonUp:p=>0},
+    status(p){const l=[];for(const z of zones){if(z.kind==='halo')l.push([C.fire,'HALO '+z.t.toFixed(1)+'s']);if(z.kind==='altar')l.push([C.earth,'ALTAR '+z.t.toFixed(1)+'s']);}if(team.heresyT>0)l.push([C.fire,'HERESY '+team.heresyT.toFixed(1)+'s']);if(team.absT>0)l.push([C.gold,'ABSOLUTION '+team.absT.toFixed(1)+'s']);return l;},
+    sunUp:p=>{let m=0;for(const z of zones)if(z.kind==='halo')m=Math.max(m,z.t);return m;}, moonUp:p=>{let m=0;for(const z of zones)if(z.kind==='altar')m=Math.max(m,z.t);return m;}},
   // ───────── Dess: memory spirits, shields
   dess:{chargeT:0.5,
     tap(p){const a=aimDir(380);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*0.5,mult:1+consumeSwift(),basic:true,spd:560,r:4,kind:'dart',src:p,pn:0.6,col:'#9BD4FF'}));p.atkCd=1/effAspd(p);sfx('dart');},
@@ -2855,6 +2911,7 @@ function castSkill(s){
   if(combo){
     p.lastSkill=null;
     if(p.id==='noemi'){team.windT=6;}
+    if(p.id==='cass'){team.heresyT=6;}
     if(p.id==='theo'){team.eurekaT=10;}
     if(tut)tut.combo++;setBanner(p.ch.kit.combo.name,'Aspect combo',1.3);sfx('aspect');shake(3,0.12);burstParts(p.x,p.y,C.gold,24,180);
   } else {p.lastSkill=s;p.lastSkillT=T;}
@@ -2879,7 +2936,6 @@ function hurtPlayer(d){
   if(p.unrecorded){p.unrecorded=false;p.iframe=0.45;addText(p.x,p.y-32,'UNRECORDED',C.moon,11,{life:1});sfx('block');burstParts(p.x,p.y,C.moon,10,100);return;}
   if(p.counterT>0){kairosCounter(p);return;}
   if(zoneAt('smoke',p.x,p.y)&&rand()<0.6){p.iframe=0.3;addText(p.x,p.y-30,'MISS',C.ash,10,{life:0.5});return;}
-  if(inParty('cass'))d*=0.9;
   missionHurt(d);
   d*=(1-effDef(p));
   const s=team.shield;
@@ -2945,7 +3001,7 @@ function updateTeam(dt){
   const cdm=team.cdFast>0?2:1;
   if(state==='play'&&(aliveCount()>0||(boss&&!boss.dead))){gainPn(2.0*dt);for(const m of team.members)if(!m.down&&(m.id==='bram'||m.id==='noemi'||m.id==='dess'))m.pn=Math.min(team.maxPn,(m.pn||0)+1.0*dt*(m===player?1:0.4));}
   team.swapCd-=dt;
-  for(const k of ['windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
+  for(const k of ['heresyT','absT','windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
   if(team.shield){team.shield.t-=dt;if(team.shield.t<=0||team.shield.hp<=0)team.shield=null;}
   for(const m of team.members){
     m.cd.sun=Math.max(0,m.cd.sun-dt*cdm);m.cd.moon=Math.max(0,m.cd.moon-dt*cdm);m.entCd-=dt;
@@ -3014,6 +3070,7 @@ function updateAllies(dt){
   allies=allies.filter(a=>!a.dead);
 }
 function updateZones(dt){
+  elTick(dt);
   for(const z of zones){
     z.t-=dt;
     if(z.kind==='rain'){
@@ -3028,6 +3085,8 @@ function updateZones(dt){
       z.acc=(z.acc||0)+dt;if(z.acc>=0.3){z.acc=0;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.4*(z.dm||1),{burn:2,src:z.src,col:C.fire,skill:'sun'});}
     } else if(z.kind==='soak'){for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.soakUntil=T+0.3;if(t!==boss)t.slowT=Math.max(t.slowT||0,0.3);if(z.mark)t.markT=Math.max(t.markT||0,1);}
     } else if(z.kind==='slowpool'){for(const e of enemies)if(!e.dead&&dist(e,z)<z.r)e.slowT=Math.max(e.slowT,0.3);
+    } else if(z.kind==='halo'){z.x=player.x;z.y=player.y;z.acc+=dt;if(z.acc>=1){z.acc-=1;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.6,{src:z.src,col:C.fire,skill:'sun',gb:25,gel:'fire'});}
+    } else if(z.kind==='altar'){z.acc+=dt;if(z.acc>=1){z.acc-=1;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.5,{src:z.src,col:C.earth,skill:'moon',gb:15,gel:'earth'});burstParts(z.x,z.y,C.earth,6,80);}
     } else if(z.kind==='whirl'||z.kind==='tornado'){const big=z.kind==='tornado';
       for(const e of enemies){if(e.dead||e===boss||e.type==='champion'||(!big&&e.elite))continue;const dx=z.x-e.x,dy=z.y-e.y,d=Math.hypot(dx,dy);if(d<z.r+e.r&&d>8){const k=Math.min(1,(big?180:150)*dt/d);e.x+=dx*k;e.y+=dy*k;}}
       if(big){z.acc+=dt;if(z.acc>=0.8){z.acc-=0.8;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.windUntil=T+5;playerHit(t,z.src.atk*0.9,{skill:'ult',src:z.src,col:LU_AIR});}burstParts(z.x,z.y,LU_AIR,10,160);}}
@@ -7879,7 +7938,7 @@ function dossier(id,action){
     h('div',{class:'bigthree'},h('span',null,ico('sun'),'Sun ',signSpan(c.sun)),h('span',null,ico('moon'),'Moon ',signSpan(c.moon)),
       h('span',null,ico('rising'),'Rising ',signSpan(c.rising)),h('span',null,'Aspect ',h('b',null,c.aspect))),
     h('div',{class:'statgrid'},
-      stat('HP',String(c.hp),c.bars.HP),stat('ATK',String(c.atk),c.bars.ATK),stat('DEF',Math.round(c.def*100)+'%',c.bars.DEF),
+      stat('HP',String(c.hp),c.bars.HP),stat('ATK',String(c.atk),c.bars.ATK),stat('DEF',Math.round(c.def*100)+'%',c.bars.DEF),stat('Essence',String(c.ess||0),Math.min(5,Math.round((c.ess||0)/10))),
       stat('Atk speed',c.aspd.toFixed(1)+'/s',c.bars.ASPD),stat('Speed',String(c.spd),c.bars.SPD),stat('Range',c.range,c.bars.RANGE)),
     c.mech?h('p',{class:'mech'},c.mech):null,
     h('div',{class:'skills'},
@@ -8461,7 +8520,7 @@ function showBuilds(back){let skSel='basic';
           h('div',{class:'sc-role'},c.role),
           h('div',{class:'sc-lv'},h('b',null,'Lv '+cs.lvl),h('span',null,'/ '+MAX_LVL),h('div',{class:'sc-xp'},h('i',{style:'width:'+(cs.lvl<MAX_LVL?Math.round(cs.xp/xpNeed(cs.lvl)*100):100)+'%'}))),
           h('div',{class:'sc-pills'},pill('☉',sun),pill('☽',moon),pill('↑',ris||'—')),
-          h('div',{class:'sc-stats'},pill('HP',m.maxHp),pill('ATK',m.atk),pill('DEF',Math.round(m.def*100)+'%'),pill('SPD',c.aspd.toFixed(1)+'/s'))));
+          h('div',{class:'sc-stats'},pill('HP',m.maxHp),pill('ATK',m.atk),pill('DEF',Math.round(m.def*100)+'%'),pill('ESS',m.ess||0),pill('SPD',c.aspd.toFixed(1)+'/s'))));
     }
     function skillsView(){
       const mp=cs.mp|0,K=c.kit,mm=makeMember(cid),atk=mm.atk,w=ROLE_W[c.roleKey],L=cs.lvl,KI=KIT_INFO[cid]||{};
@@ -8482,6 +8541,7 @@ function showBuilds(back){let skSel='basic';
         h('span',null,h('b',null,'ATK '+atk),atkNext?' → '+atkNext+' at Lv '+(L+1):''),
         h('span',null,h('b',null,'HP '+mm.maxHp),hpNext?' → '+hpNext:''),
         h('span',null,h('b',null,'DEF '+Math.round(mm.def*100)+'%')),
+        h('span',null,h('b',null,'ESS '+(mm.ess||0))),
         h('span',{class:'sk-tldr'},KI.tldr||''));
       const icOf=k=>ico(k==='entrance'?'rising':k==='basic'?'atk':k==='ult'?'star':k);
       if(!SKILLS.includes(skSel))skSel='basic';
@@ -10356,7 +10416,8 @@ function drawEnemyBody(e){
   c.restore();
   drawStatusMarks(e,e.r);
   if(e.stunT>0){for(let i=0;i<3;i++){const a=T*5+i*TAU/3;c.fillStyle=C.paper;c.fillRect(e.x+Math.cos(a)*e.r-1.5,e.y-e.r-10+Math.sin(a)*3-1.5,3,3);}}
-  if(e.burnT>0){c.fillStyle=alpha(C.fire,0.5+0.3*Math.sin(T*20));c.beginPath();c.moveTo(e.x-4,e.y-e.r-2);c.quadraticCurveTo(e.x,e.y-e.r-12,e.x+4,e.y-e.r-2);c.fill();}
+  elPips(c,e);
+  if(e.burnT>0||(e.fb&&e.fb.n>0)){c.fillStyle=alpha(C.fire,0.5+0.3*Math.sin(T*20));c.beginPath();c.moveTo(e.x-4,e.y-e.r-2);c.quadraticCurveTo(e.x,e.y-e.r-12,e.x+4,e.y-e.r-2);c.fill();}
   if(e.shMax&&e.sh>0){const w=Math.max(18,e.r*2);c.fillStyle='rgba(0,0,0,0.5)';c.fillRect(e.x-w/2-1,e.y+e.r+11,w+2,4);c.fillStyle=C.mercury;c.fillRect(e.x-w/2,e.y+e.r+12,w*e.sh/e.shMax,2);}
   if(e.hp<e.maxHp){const w=Math.max(18,e.r*2);c.fillStyle='rgba(0,0,0,0.5)';c.fillRect(e.x-w/2-1,e.y+e.r+5,w+2,5);c.fillStyle=col;c.fillRect(e.x-w/2,e.y+e.r+6,w*clamp(e.hp/e.maxHp,0,1),3);}
 }
@@ -11084,6 +11145,10 @@ function drawWorld(){
     else if(z.kind==='smoke'){for(let i=0;i<9;i++){const a=i/9*TAU+T*0.3,rr2=z.r*(0.3+0.5*((i*7)%5)/5);c.fillStyle=alpha('#C9BFA8',0.3*fa);circ(c,z.x+Math.cos(a)*rr2,z.y+Math.sin(a)*rr2*0.7,z.r*0.42);c.fill();}}
     else if(z.kind==='slowpool'){c.fillStyle=alpha(C.water,0.18*fa);ell(c,z.x,z.y,z.r,z.r*0.6);c.fill();}
     else if(z.kind==='soak'){c.fillStyle=alpha(C.water,0.16*fa);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha('#BFE6FF',0.5*fa);c.lineWidth=1.5;circ(c,z.x,z.y,z.r*(0.9+0.05*Math.sin(T*3)));c.stroke();}
+    else if(z.kind==='halo'){const fa2=Math.min(1,z.t*2);c.fillStyle=alpha(C.fire,0.07*fa2);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha(C.fire,0.55*fa2);c.lineWidth=2;circ(c,z.x,z.y,z.r);c.stroke();
+      for(let i=0;i<10;i++){const a=i/10*TAU+T*0.8;c.fillStyle=alpha('#FFC070',0.7*fa2);circ(c,z.x+Math.cos(a)*z.r,z.y+Math.sin(a)*z.r*0.9,2.2+Math.sin(T*9+i));c.fill();}}
+    else if(z.kind==='altar'){const fa2=Math.min(1,z.t*2);c.fillStyle=alpha(C.earth,0.12*fa2);circ(c,z.x,z.y,z.r);c.fill();c.strokeStyle=alpha('#E8D2A0',0.6*fa2);c.lineWidth=2;circ(c,z.x,z.y,z.r*(0.92+0.08*Math.sin(T*3)));c.stroke();
+      c.fillStyle='#5A4A3A';c.fillRect(z.x-9,z.y-14,18,16);c.fillStyle='#8A7458';c.fillRect(z.x-11,z.y-16,22,4);c.fillStyle=C.gold;c.fillRect(z.x-1,z.y-12,2,8);c.fillRect(z.x-3,z.y-10,6,2);}
     else if(z.kind==='whirl'||z.kind==='tornado'){const big=z.kind==='tornado',fa2=Math.min(1,z.t*2);c.fillStyle=alpha('#CFEFE6',(big?0.12:0.08)*fa2);circ(c,z.x,z.y,z.r);c.fill();c.lineWidth=2;
       for(let i=0;i<(big?5:3);i++){const rr2=z.r*(0.25+i*0.17),sp=T*(big?6:8)*(i%2?-1:1)+i;c.strokeStyle=alpha('#E8FFF6',(0.55-i*0.07)*fa2);c.beginPath();c.arc(z.x,z.y,rr2,sp,sp+Math.PI*1.2);c.stroke();}
       if(big){for(let i=0;i<6;i++){const h=i*12,w=10+i*6,o2=Math.sin(T*5+i)*4;c.strokeStyle=alpha('#FFFFFF',0.5*fa2);c.beginPath();c.ellipse(z.x+o2,z.y-h,w,w*0.3,0,0,TAU);c.stroke();}}}
@@ -11329,7 +11394,7 @@ function drawBigStamp(){
 }
 
 // ═══════════════════════════════════════════ test hook (playtesting only)
-if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),kit:()=>KITS[player.id],zones:()=>zones,cast:k=>k==='ult'?castUlt():castSkill(k),swapTo:i=>swapTo(i,{forced:true}),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
+if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),elstat:()=>ELSTAT,gauge:(t,el,a)=>addGauge(t,el,a,player),kit:()=>KITS[player.id],zones:()=>zones,cast:k=>k==='ult'?castUlt():castSkill(k),swapTo:i=>swapTo(i,{forced:true}),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
   info:()=>({state,mode:run&&run.mode,party:run&&run.party,active:player&&player.id,roomNo:run&&run.roomNo,room:room&&room.def.id,
     hp:team&&team.members.map(m=>m.down?'down':Math.round(m.hp)),pn:team&&Math.round(team.pn),shield:team&&team.shield&&Math.round(team.shield.hp),
     cd:player&&{sun:+player.cd.sun.toFixed(1),moon:+player.cd.moon.toFixed(1)},allies:allies.length,zones:zones.map(z=>z.kind),enemies:enemies.length,
