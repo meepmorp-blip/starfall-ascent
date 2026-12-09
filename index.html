@@ -431,6 +431,15 @@ html{background:var(--void);min-height:100lvh}
 .detail .top{display:flex;gap:12px;align-items:center}
 .detail .main-stat{display:flex;align-items:center;gap:8px;font:700 20px var(--f-display);padding:6px 8px;background:var(--el-bg,rgba(27,26,46,.06));border-radius:2px}
 .detail .main-stat small{font:600 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-left:auto}
+.fslot{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px;padding:8px 9px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1.5px solid rgba(255,255,255,.1);border-left:4px solid var(--el);background:linear-gradient(135deg,color-mix(in srgb,var(--el) 14%,transparent),rgba(255,255,255,.02))}
+.fslot.on{border-color:#FFD166;border-left-color:var(--el);box-shadow:0 0 0 2px rgba(255,209,102,.35)}
+.fslot .fs-top{display:flex;align-items:center;gap:5px;font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;opacity:.85}.fslot .fs-top .ico{width:12px;height:12px}
+.fslot .fs-lv{margin-left:auto;font:800 10px var(--f-ui);padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.1);letter-spacing:.04em}
+.fslot .fs-mid{display:flex;align-items:center;gap:8px}.fslot .gem{width:38px;height:38px;flex:none}
+.fslot .fs-txt{display:flex;flex-direction:column;min-width:0}.fslot .fs-set{font:800 14px/1.15 var(--f-ui);color:#FFF3DC}.fslot .fs-main{font:700 12px var(--f-ui);color:var(--el);margin-top:2px}
+.fslot .fs-tags{display:flex;gap:4px;flex-wrap:wrap}.fslot .ft{font:800 9px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.08)}
+.fslot .ft.ex{background:#7BE0A8;color:#10301E}.fslot .ft.al{background:rgba(123,224,168,.2);color:#9BEBC0}.fslot .ft.no{opacity:.55}
+.fslot .ft.gS{background:#FFD166;color:#2A1B10}.fslot .ft.gA{background:rgba(255,209,102,.25);color:#FFE7A0}
 .fstars,.fsets{display:flex;flex-direction:column;gap:5px;margin:2px 0 6px}
 .fstar{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font:600 13px var(--f-ui)}
 .fstar .fs-ic{color:#FFD166}.fstar b{font:800 13px var(--f-ui);letter-spacing:.01em}
@@ -8496,10 +8505,11 @@ function showBuilds(back){let skSel='basic';
       const head=h('span',{class:'bv-sk'},ico(SLOT_ICON[s]),h('b',null,inf.name),h('span',null,'· '+{sun:'ATK',moon:'DEF',rising:'HP'}[s]),on?h('span',{class:'bv-on'},'Selected'):null);
       const sub=h('span',{class:'bv-sp'},p?'Chart: '+SIGN_GLYPH[p.sign]+' '+p.sign+' ('+SIGN_EL[p.sign]+')':'Chart: unrecorded');
       if(!f)return h('button',{class:'bv-slot empty'+(on?' on':''),type:'button',onclick:pick2},h('span',{class:'bv-gem'},'+'),h('span',{class:'bd'},head,h('span',{class:'bv-nm'},'Empty'),sub));
-      const r=fragFx(f,cid);
-      return h('button',{class:'bv-slot'+(on?' on':''),style:'--el:'+FSETS[f.set].col,type:'button',onclick:pick2},gemEl(f),
-        h('span',{class:'bd'},head,h('span',{class:'bv-nm'},FSETS[f.set].name+' ',pips(f.lvl,RANK_MAXLV[f.rar])),
-          h('span',{class:'chips'},h('span',{class:'chip'},statTxt(f.main,r.mainV)),r.al?h('span',{class:'chip '+(r.al.k==='exact'?'asp-ex':'asp-on')},r.al.name):null,h('span',{class:'chip'},'Grade '+fragGrade(f)))));};
+      const r=fragFx(f,cid),gr=fragGrade(f);
+      return h('button',{class:'fslot'+(on?' on':''),style:'--el:'+FSETS[f.set].col,type:'button',onclick:pick2},
+        h('span',{class:'fs-top'},ico(SLOT_ICON[s]),h('b',null,inf.name),h('span',{class:'fs-lv'},'+'+f.lvl+' / '+RANK_MAXLV[f.rar])),
+        h('span',{class:'fs-mid'},gemEl(f),h('span',{class:'fs-txt'},h('span',{class:'fs-set'},FSETS[f.set].name),h('span',{class:'fs-main'},statTxt(f.main,r.mainV)))),
+        h('span',{class:'fs-tags'},r.al?h('span',{class:'ft '+(r.al.k==='exact'?'ex':'al')},r.al.name):h('span',{class:'ft no'},'Not aligned'),h('span',{class:'ft g'+gr},'Grade '+gr)));};
     const fxl=fxLines(fx),need=xpNeed(cs.lvl);
     // Keepsakes: carry Memories to any character, including ones on the bench
     function resBox(){if(cs.lvl<MAX_LVL)return h('p',{class:'bv-tip',style:'display:block'},'At Lv 20, Memories start filling Resonance ranks: +1% ATK and HP each (up to R10), and an aura from R3.');
@@ -8525,7 +8535,7 @@ function showBuilds(back){let skSel='basic';
     const setBox=(()=>{const c2=setCount(cid),act=Object.entries(c2).filter(([k,n])=>n>=2);
       const eqs=['sun','moon','rising'].map(k=>fragById(cs.slots[k])).filter(Boolean),bsc=eqs.length?Math.round(eqs.reduce((t,q)=>t+fitOf(q,cid).sc*12+fragScore(q)*0.25+q.lvl*1.5,0)/3):0,bg=bsc>=85?'S':bsc>=65?'A':bsc>=45?'B':bsc>0?'C':'–';
       return h('div',{class:'setbox'},h('b',null,'Build Score '+bg+' ('+bsc+')'+(fx.fullChart?' · ✦ Full Chart':'')),
-        act.length?h('span',null,...act.map(([k,n])=>h('span',{class:'chip',style:'border-color:'+FSETS[k].col},FSETS[k].name+' ×'+n+': '+FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:'')))):h('span',null,'Wear 2 or 3 of the same set. '+nameOf(cid)+' likes '+CHAR_FIT[cid].sets.map(k=>FSETS[k].name).join(' or ')+'.'));})();
+        act.length?h('div',{class:'fsets'},...act.map(([k,n])=>h('div',{class:'fsetrow',style:'--el:'+FSETS[k].col},h('span',{class:'pc'},n+'-PC'),h('span',null,h('b',null,FSETS[k].name+' '),FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:''))))):h('span',null,'Wear 2 or 3 of the same set. '+nameOf(cid)+' likes '+CHAR_FIT[cid].sets.map(k=>FSETS[k].name).join(' or ')+'.'));})();
     const bonusBox=h('details',{class:'bv-bonus'},h('summary',null,ico('up'),'Total bonuses ('+fxl.length+')'),
       fxl.length?h('div',{class:'bonus'},...fxl.map(t=>h('span',null,ico(fxIcon(t)),t))):h('p',{class:'lede',style:'margin:0'},'None yet — equip a fragment.'));
     const left=view==='frags'
