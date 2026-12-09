@@ -29,7 +29,7 @@ const inject=()=>E(()=>{const Q=__sf.mxQ,O=__sf.MXO(),x=()=>__sf.mx();if(Q.tq_a)
   Q.tq_day={title:'TQ Daily',desc:'r',kind:'side',when:['fugitive'],repeat:'daily',steps:[O.flag('tqday','x')],first:{keep:1},reward:{dust:5}};
   Q.tq_once={title:'TQ Once',desc:'o',kind:'side',when:['fugitive'],steps:[O.flag('tqonce','x')],reward:{dust:4}};
   Q.tq_fight={title:'TQ Fight',desc:'f',kind:'side',when:['fugitive'],steps:[O.won('mxf_roof_tq','Win the fight')],reward:{dust:1}};});
-const OLD={v:2,chars:{kairos:{xp:30,lvl:6,slots:{sun:null,moon:null,rising:null},mp:4},bram:{xp:10,lvl:3,slots:{sun:null,moon:null,rising:null}}},frags:[{id:1,src:'boss'}],dust:321,nextId:9,keep:2,
+const OLD={v:2,chars:{kairos:{xp:30,lvl:6,slots:{sun:null,moon:null,rising:null},mp:4},bram:{xp:10,lvl:3,slots:{sun:null,moon:null,rising:null}}},frags:[],dust:321,nextId:9,keep:2,
   claims:{'mxq:streets':1,'mxq:glasses':1,'renown:1':1,'chest:2026-11-24:market:0':1,'act:drill':1},bonds:{bram:2},ch1Clears:1,ch1b:{i:50,k:'Scene 14#9',roster:['kairos','ines','bram','noemi','theo','cass','dess'],flags:{x:1},done:1},
   mx:{v:1,at:'market',seen:{market:1,plaza:1,yard:1,chapel:1,ward:1,hesper:1},talk:{'market.matteo':3},found:{'market.plaque':1},q:{streets:{s:'done',n:2},glasses:{s:'done',n:2}},items:{},f:{streetsTold:1,glassesBack:1},day:{k:'2026-11-24'}}};
 const load=async sv=>{await E(sv=>sv?localStorage.setItem('starfall-ascent-save',JSON.stringify(sv)):localStorage.removeItem('starfall-ascent-save'),sv);await p.reload();await p.waitForTimeout(600);await inject();await E(()=>__sf.mxBegin());await p.waitForTimeout(900);};

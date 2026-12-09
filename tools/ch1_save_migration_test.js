@@ -10,9 +10,9 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e
 const log=[],ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);const E=(f,a)=>p.evaluate(f,a);
 const strip=s=>{const o=JSON.parse(JSON.stringify(s));delete o.ch1b;delete o.ch1b_pre_rev;delete o.v;return o;};
 // nothing the player had is lost (the game itself may add things on load: offers, rewards); this is what migration must guarantee
-const lost=(a,f)=>{const L=[];
-  for(const id in f.chars){const x=a.chars[id],y=f.chars[id];if(!x||x.lvl!==y.lvl||x.xp!==y.xp||JSON.stringify(x.slots)!==JSON.stringify(y.slots))L.push('character '+id);}
-  if(JSON.stringify(a.frags)!==JSON.stringify(f.frags))L.push('fragments');
+const lost=(a,f)=>{const L=[],oldF=(f.frags||[]).some(q=>q&&q.v!==2);
+  for(const id in f.chars){const x=a.chars[id],y=f.chars[id];if(!x||x.lvl!==y.lvl||x.xp!==y.xp||(!oldF&&JSON.stringify(x.slots)!==JSON.stringify(y.slots)))L.push('character '+id);}
+  if(oldF?(a.frags||[]).some(q=>q.v!==2):JSON.stringify(a.frags)!==JSON.stringify(f.frags))L.push('fragments');
   if((a.dust|0)<(f.dust|0))L.push('Stardust');if((a.keep|0)<(f.keep|0))L.push('Keepsakes');
   for(const k in (f.claims||{}))if(!(a.claims||{})[k])L.push('claim '+k);
   for(const k in (f.bonds||{}))if(((a.bonds||{})[k]|0)<f.bonds[k])L.push('bond '+k);

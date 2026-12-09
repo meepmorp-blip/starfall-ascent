@@ -17,15 +17,15 @@ await p.goto(url);await p.evaluate(()=>{localStorage.clear();localStorage.setIte
 await p.goto(url);await p.waitForTimeout(700);
 let s=await S();
 ok(s.v===2,'save upgraded to v2');
-ok(s.dust===123,'Stardust untouched by the migration ('+s.dust+')');
+ok(s.dust===123+83,'old fragments become Stardust (+50%) and nothing else changes ('+s.dust+')');
 ok(s.chars.kairos.lvl===6&&s.chars.bram.lvl===3&&s.chars.kairos.xp===30&&s.chars.kairos.mp===4,'levels, Memories and Mastery untouched');
-ok(s.frags.length===1&&s.frags[0].lvl===2,'fragments and Attune levels untouched');
+ok(s.frags.length===0&&s.fragMigr&&s.fragMigr.n===1,'old-style fragments are converted for Fragments 2.0');
 ok(s.keep===2,'finished quests before the update pay their Keepsakes once (got '+s.keep+')');
 ok(s.claims['mxq:glasses']&&s.claims['mxq:lanterns']&&s.claims['mxf:market.coin'],'old one-time rewards are marked claimed');
-await p.reload();await p.waitForTimeout(600);s=await S();ok(s.keep===2&&s.dust===123,'reloading does not pay the migration again');
+await p.reload();await p.waitForTimeout(600);s=await S();ok(s.keep===2&&s.dust===123+83,'reloading does not pay the migration again');
 // 2. grant() pays a key once
 const g1=await p.evaluate(()=>__sf.grant({dust:10,keep:1},'test:once')),g2=await p.evaluate(()=>__sf.grant({dust:10,keep:1},'test:once'));
-s=await S();ok(g1&&!g2&&s.dust===133&&s.keep===3,'a keyed reward pays once ('+s.dust+' / '+s.keep+')');
+s=await S();ok(g1&&!g2&&s.dust===133+83&&s.keep===3,'a keyed reward pays once ('+s.dust+' / '+s.keep+')');
 // 3. Keepsakes in Builds › Level & milestones, on a benched character (Bram, Lv 3, 30 / 260)
 const hp0=await p.evaluate(()=>{__sf.save().prefs;return null;});
 await p.evaluate(()=>__sf.builds());await p.waitForTimeout(400);

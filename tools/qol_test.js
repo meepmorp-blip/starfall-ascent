@@ -35,8 +35,8 @@ const MODE=process.argv[2]||'desk';
  ok(tabs,'Builds character tabs show the level on every screen size');
  // 6. Equip best
  const eb=await p.evaluate(async()=>{const s=__sf.save();for(const id in s.chars)s.chars[id].slots={sun:null,moon:null,rising:null};
-   s.frags=[{id:9001,sign:'Pisces',deg:10,slot:'sun',rar:1,lvl:1,traits:['tide','fury'],transits:0},{id:9002,sign:'Aries',deg:3,slot:'sun',rar:0,lvl:1,traits:['heat','breath'],transits:0},
-     {id:9003,sign:'Cancer',deg:5,slot:'moon',rar:0,lvl:1,traits:['soak','quick'],transits:0},{id:9004,sign:'Taurus',deg:5,slot:'rising',rar:0,lvl:1,traits:['stone','roots'],transits:0}];
+   const F=(id,set,slot,main,rar)=>({id,v:2,set,sign:'Pisces',rar,slot,main,subs:[{k:'crit',v:0.016,g:[1]}],lvl:0,retro:0,spent:0});
+   s.frags=[F(9001,'hour','sun','crit',1),F(9002,'bastion','sun','hp',0),F(9003,'hour','moon','atk',0),F(9004,'bastion','rising','hp',0)];
    s.chars.ines.slots.rising=9004;__sf.persist();__sf.builds();await new Promise(r=>setTimeout(r,250));
    const tab=[...document.querySelectorAll('.bv-tabs .tab')][0];tab.click();await new Promise(r=>setTimeout(r,150));
    const btn=document.querySelector('.bv-best');if(!btn)return {btn:false};btn.click();await new Promise(r=>setTimeout(r,150));const k=s.chars.kairos.slots;return {btn:true,k,ines:s.chars.ines.slots.rising};});

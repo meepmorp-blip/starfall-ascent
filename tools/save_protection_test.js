@@ -7,7 +7,7 @@ const VP={desk:{viewport:{width:1280,height:720}},phone:{viewport:{width:844,hei
 const log=[],ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m),errs=[];
 const KEY='starfall-ascent-save',PREFS={music:0,sfx:0,tutDone:1,guideSeen:1,tipsSeen:['move','attack']};
 const newPage=async(init)=>{const ctx=await b.newContext(Object.assign({acceptDownloads:true},VP));const p=await ctx.newPage();p.on('pageerror',e=>errs.push(String(e)));p.on('dialog',d=>d.accept());if(init)await p.addInitScript(init);return p;};
-const OLD={v:2,chars:{kairos:{xp:30,lvl:6,slots:{sun:null,moon:null,rising:null}}},frags:[{id:1,src:'boss'}],dust:321,nextId:9,keep:2,claims:{'mxq:streets':1},ch1Clears:1,ch1b:{done:1},mx:{v:1,at:'market',seen:{market:1},talk:{},found:{},q:{streets:{s:'done',n:2}},items:{},f:{}}};
+const OLD={v:2,chars:{kairos:{xp:30,lvl:6,slots:{sun:null,moon:null,rising:null}}},frags:[],dust:321,nextId:9,keep:2,claims:{'mxq:streets':1},ch1Clears:1,ch1b:{done:1},mx:{v:1,at:'market',seen:{market:1},talk:{},found:{},q:{streets:{s:'done',n:2}},items:{},f:{}}};
 const PRE_V2={chars:{kairos:{xp:10,lvl:3,slots:{sun:null,moon:null,rising:null}}},frags:[],dust:50,nextId:2};
 try{
 let p=await newPage();await p.goto(url);
