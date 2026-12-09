@@ -2418,7 +2418,7 @@ function playerHit(t,dmg,o={}){
     if(boss.fsh>0){const sd=dmg*(o.stag?3:1);boss.fsh-=sd;dmg*=0.2;
       if(boss.fsh<=0){boss.fsh=0;boss.idle=Math.max(boss.idle,2.5);boss.patT=0;bullets=[];addText(boss.x,boss.y-boss.r-30,'SHIELD BROKEN',C.earth,14,{life:1.4});shake(6,0.25);sfx('break');}}
     hitBoss(dmg,o.col);return;}
-  if(o.knock){const k=o.knock.f*(13/t.r)*(t.armor?0.5:1)*(t.type==='champion'?0.4:1)*(1+(sfx2.knock||0));t.kx+=o.knock.x*k;t.ky+=o.knock.y*k;}
+  if(o.knock){const k=o.knock.f*(13/t.r)*(t.armor?0.5:1)*(t.type==='champion'?0.4:1)*(1+(sfx2.knock||0)),ax=o.knock.x*k,ay=o.knock.y*k;if(isFinite(ax)&&isFinite(ay)){t.kx+=ax;t.ky+=ay;}}
   if(o.slow) t.slowT=Math.max(t.slowT,o.slow*(1+(sfx2.slow||0)));
   if(o.stun&&t.type!=='champion'){t.stunT=Math.max(t.stunT,o.stun);t.st='stun';}
   if(lsShieldUp(t)){const fx=o.from?o.from.x:(src&&src.x!=null?src.x:player.x),fy=o.from?o.from.y:(src&&src.y!=null?src.y:player.y);if(angDiff(Math.atan2(fy-t.y,fx-t.x),t.fa)<=Math.PI/3){dmg*=0.3;if(!t.blockT||t.blockT<T){t.blockT=T+0.25;addText(t.x,t.y-t.r-10,'BLOCKED',C.paper,9,{life:0.5});sfx('block');}}}
@@ -2454,6 +2454,8 @@ function killEnemy(e){
   if(e.partner&&!e.partner.dead&&!e.partner.rage){const q=e.partner;q.rage=true;q.spd*=1.6;q.dmg*=1.3;if(q.cdmg)q.cdmg*=1.3;addText(q.x,q.y-q.r-10,'ENRAGED',C.danger,11,{life:1.2});}
 }
 function clampE(e){
+  if(!isFinite(e.x)||!isFinite(e.y)){e.x=isFinite(e.lx)?e.lx:W/2;e.y=isFinite(e.ly)?e.ly:(AY0+AY1)/2;e.kx=0;e.ky=0;}else{e.lx=e.x;e.ly=e.y;}
+  if(!isFinite(e.kx))e.kx=0;if(!isFinite(e.ky))e.ky=0;
   let wall=false;
   if(e.x<AX0+e.r){e.x=AX0+e.r;wall=true;}else if(e.x>AX1-e.r){e.x=AX1-e.r;wall=true;}
   if(e.y<AY0+e.r){e.y=AY0+e.r;wall=true;}else if(e.y>AY1-e.r){e.y=AY1-e.r;wall=true;}
@@ -2783,7 +2785,7 @@ function aimPoint(p,R){const t=nearestTarget(p.x,p.y,R,null);return t?{x:t.x,y:t
 const LU_AIR='#CFEFE6';
 function airShot(p,ang,o){shard(p,ang,Object.assign({spd:620,life:0.62,col:LU_AIR,kind:'dart',r:5},o));}
 // Focus hold (and the bench shot): two enhanced bullets with +30% crit damage
-function galeBurst(p,x,y){radial(x,y,80,p.atk*2.0,{src:p,col:'#FFD166',knock:{x:0,y:0,f:0},cdmgPlus:0.3,skill:'moon',pn:1.2});zones.push({kind:'whirl',x,y,r:90,t:1,max:1,src:p});ring(x,y,80,C.gold,0.4);burstParts(x,y,LU_AIR,24,220);}
+function galeBurst(p,x,y){radial(x,y,80,p.atk*2.0,{src:p,col:'#FFD166',knock:0,cdmgPlus:0.3,skill:'moon',pn:1.2});zones.push({kind:'whirl',x,y,r:90,t:1,max:1,src:p});ring(x,y,80,C.gold,0.4);burstParts(x,y,LU_AIR,24,220);}
 // Focus 3rd shot (and the bench shot): an air bullet that bursts into a 1s mini tornado (+30% crit damage)
 function lucasCharged(p,ang,mult,from){if(!from&&p===player)kAnim(p,"gale");
   if(from){const t=nearestTarget(from.x,from.y,500,null);if(t)galeBurst(p,t.x,t.y);return;}
