@@ -10358,7 +10358,8 @@ function drawPlayer(){
   // footsteps: a puff of dust and a soft tap each stride
   if(p.moving&&p.dodgeT<=0&&!p.dash){const ph=Math.floor(T*16/Math.PI);if(ph!==p.stepPh){p.stepPh=ph;if(!vol.fxLow)part(p.x+rr(-5,5),p.y+10,-p.fx*20+rr(-10,10),-rr(5,20),0.35,'#B8AC94',2);if(ac&&ph%2===0)nz(0.035,0.012,'lowpass',500);}}
   const KAp=ANIMS[p.id]&&!cloakMode()?kanOf(p):null,KAw=KAp?(ANIMS[p.id][KAp.k](KAp.f).wy||0):0,sc0=room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2;
-  if(cloakMode()){drawCloakOrbs(c);drawCloak(c,p.x,p.y,p.face||1,T,{moving:p.moving&&p.dodgeT<=0});}else
+  const vicCam=VIC&&state==='between';
+  if(vicCam){}else if(cloakMode()){drawCloakOrbs(c);drawCloak(c,p.x,p.y,p.face||1,T,{moving:p.moving&&p.dodgeT<=0});}else
   drawCharOutlined(c,p.id,p.x,p.y+KAw,{kan:KAp,dir:KAp?'side':Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side',unarmed:!!(room&&room.m&&room.m.M&&room.m.M.type==='walk'),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
     hurt:p.flash>0?clamp(p.flash/0.15,0,1):0,ult:p.ultT>0,roll:p.dodgeT>0?1-p.dodgeT/0.17:0,pop:clamp(1-(T-(p.swapAt??-9))/0.22,0,1)});
   if(KAp)kanFx(c,p,p.kan||{t0:0},ANIMS[p.id][KAp.k](KAp.f),sc0);
@@ -11489,7 +11490,9 @@ function render(){
   if(VIC&&state==='between'&&player){vf=(T-VIC.t0)/VIC.d;const e=1-Math.pow(1-clamp(vf/0.22,0,1),3);Z=1+1.4*e;pxs=ox+player.x*scale;pys=oy+(player.y-10)*scale;
     const cx=pxs+(sw/2-pxs)*e,cy=pys+(sh*0.55-pys)*e;X0=cx+(ox-pxs)*Z+sx;Y0=cy+(oy-pys)*Z+sy;pxs=cx;pys=cy;}
   ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0,bw,bh,dpr*X0,dpr*Y0,W*scale*dpr*Z,H*scale*dpr*Z);ctx.imageSmoothingEnabled=true;
-  ctx.setTransform(dpr*scale*Z,0,0,dpr*scale*Z,dpr*X0,dpr*Y0);drawWLabels(ctx);drawTexts(ctx);
+  ctx.setTransform(dpr*scale*Z,0,0,dpr*scale*Z,dpr*X0,dpr*Y0);
+  if(vf>=0){const P=player,KA=kanOf(P);drawChar(ctx,P.id,P.x+(KA?0:0),P.y+(KA&&ANIMS[P.id][KA.k](KA.f).wy||0),{face:P.face||1,dir:'side',kan:KA,scale:1.2,t:T});}
+  drawWLabels(ctx);drawTexts(ctx);
   if(vf>=0){ctx.setTransform(dpr,0,0,dpr,0,0);const e=clamp(vf/0.22,0,1),bar=sh*0.1*e;
     // sunburst + sparkles behind the pose, letterbox bars
     ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(pxs,pys);ctx.rotate(T*0.4);for(let i=0;i<12;i++){ctx.rotate(TAU/12);ctx.fillStyle=alpha(player.ch.col,0.08*e);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.max(sw,sh),-60);ctx.lineTo(Math.max(sw,sh),60);ctx.closePath();ctx.fill();}ctx.restore();
