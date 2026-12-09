@@ -8462,6 +8462,7 @@ function showBuilds(back){let skSel='basic';
   let scEnterAt=performance.now(); // when the shown character last changed (drives the short settle-in)
   const cost={attune:attuneCost,retro:()=>60,wish:[120,400]};let wishOpen=false,setf='all';
   function spend(n){if(save.dust<n){msg='Not enough Stardust.';sfx('nope');return false;}save.dust-=n;return true;}
+  if(save.fragMigr){save.fragMigr.seen=(save.fragMigr.seen|0)+1;persist();}
   function render(){
     const cs=save.chars[cid],c=CHARS[cid],fx=memberFx(cid);
     const tabs=h('div',{class:'tabs bv-tabs',onwheel:e=>{const el=e.currentTarget;if(el.scrollWidth>el.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault();}}},...CH_ORDER.map(id=>{const s=save.chars[id],need=xpNeed(s.lvl);
@@ -8499,7 +8500,8 @@ function showBuilds(back){let skSel='basic';
         if(best&&cs.slots[sl]!==best.id){cs.slots[sl]=best.id;n++;}}
       persist();msg=n?'Equipped the best fit in '+n+' slot'+(n>1?'s':'')+' (fragments on other characters were left alone).':'Already wearing the best fits you have free.';sfx(n?'confirm':'select');render();}
     const setBox=(()=>{const c2=setCount(cid),act=Object.entries(c2).filter(([k,n])=>n>=2);
-      return h('div',{class:'setbox'},h('b',null,fx.fullChart?'✦ Full Chart · +5% ATK and HP':'Sets'),
+      const eqs=['sun','moon','rising'].map(k=>fragById(cs.slots[k])).filter(Boolean),bsc=eqs.length?Math.round(eqs.reduce((t,q)=>t+fitOf(q,cid).sc*12+fragScore(q)*0.25+q.lvl*1.5,0)/3):0,bg=bsc>=85?'S':bsc>=65?'A':bsc>=45?'B':bsc>0?'C':'–';
+      return h('div',{class:'setbox'},h('b',null,'Build Score '+bg+' ('+bsc+')'+(fx.fullChart?' · ✦ Full Chart':'')),
         act.length?h('span',null,...act.map(([k,n])=>h('span',{class:'chip',style:'border-color:'+FSETS[k].col},FSETS[k].name+' ×'+n+': '+FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:'')))):h('span',null,'Wear 2 or 3 of the same set. '+nameOf(cid)+' likes '+CHAR_FIT[cid].sets.map(k=>FSETS[k].name).join(' or ')+'.'));})();
     const bonusBox=h('details',{class:'bv-bonus'},h('summary',null,ico('up'),'Total bonuses ('+fxl.length+')'),
       fxl.length?h('div',{class:'bonus'},...fxl.map(t=>h('span',null,ico(fxIcon(t)),t))):h('p',{class:'lede',style:'margin:0'},'None yet — equip a fragment.'));
@@ -8600,7 +8602,7 @@ function showBuilds(back){let skSel='basic';
       h('div',{class:'row',style:'margin:0 0 6px;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px'},
         h('span',{class:'bv-for'},ico(SLOT_ICON[filter]||'bag'),'Choosing for ',h('b',null,nameOf(cid)+(filter==='all'?'':'’s '+SLOT_INFO[filter].name+' slot'))),h('span',{class:'dustpill'},ico('star'),save.dust+' Stardust')),
       h('p',{class:'note',style:'margin:0 0 6px'},'Meteor Shower today: '+SIGN_GLYPH[meteorSign()]+' '+meteorSign()+' drops Radiant more often · Radiant pity '+pity+' / 10 rift clears'),
-      save.fragMigr?h('p',{class:'note',style:'color:var(--res-ink);margin:0 0 6px'},'Star Fragments were rebuilt. Your '+save.fragMigr.n+' old fragments became '+save.fragMigr.dust+' Stardust (+50% bonus).'):null,
+      save.fragMigr&&!(save.fragMigr.seen>2)?h('p',{class:'note',style:'color:var(--res-ink);margin:0 0 6px'},'Star Fragments were rebuilt. Your '+save.fragMigr.n+' old fragments became '+save.fragMigr.dust+' Stardust (+50% bonus).'):null,
       msg?h('p',{class:'note',style:'color:var(--res-ink);margin:0 0 6px'},msg):null,
       wishBox||h('div',{class:'row',style:'margin:0 0 6px;gap:6px;flex-wrap:wrap'},h('button',{class:'btn small',type:'button',onclick:()=>{wishOpen={set:CHAR_FIT[cid].sets[0],slot:filter==='all'?'sun':filter};render();}},ico('star'),' Starlight Wish'),
         salv?null:h('button',{class:'btn ghost small',type:'button',onclick:()=>{salv=true;picked.clear();sel=null;msg='';render();}},ico('salvage'),' Salvage')),
