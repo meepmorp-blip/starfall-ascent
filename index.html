@@ -3637,9 +3637,9 @@ function riftSub(){
 // stars: 1 = clear, 2 = under par time, 3 = nobody went down
 function stageStars(ok){
   if(!ok||!run||run.practice)return null;
-  const id=run.stage,par=RIFT_PAR[id];if(!par)return null;
+  const id=run.stage,par=RIFT_PAR[id]&&Math.round(RIFT_PAR[id]*(run.opt&&run.opt.rematch?0.6:1));if(!par)return null;
   const n=1+(room&&room.t<=par?1:0)+(team.members.every(m=>!m.down)&&!run.downs?1:0);
-  const k=starKey(id,run.tier||1,run.diff||0);save.stars=save.stars||{};const before=save.stars[k]|0;
+  const k=run.opt&&run.opt.ctrial?'ct:'+run.opt.ctrial:run.opt&&run.opt.rematch?'rm:'+id:starKey(id,run.tier||1,run.diff||0);save.stars=save.stars||{};const before=save.stars[k]|0;
   let bonus=0;if(n>before){bonus=(n-before)*20;save.dust+=bonus;save.stars[k]=n;}
   save.best=save.best||{};if(room&&(!save.best[k]||room.t<save.best[k]))save.best[k]=Math.round(room.t*10)/10;
   persist();return {n,bonus,time:room?room.t:0,par,best:save.best[k]};
@@ -3678,7 +3678,8 @@ function rbSpawn(){const B=rbDef(),tier=run.tier||1;const e=makeEnemy(B.type,W/2
   e.maxHp=e.hp=Math.round(e.hp*RB_HP[tier]);e.r=Math.round(e.r*1.5);if(e.dmg)e.dmg=Math.round(e.dmg*RB_DMG[tier]);e.riftBoss=B.name;e.bounty=true;
   if(room.def.mech==='water')e.rt=true;
   enemies.push(e);room.rbE=e;room.rbT=0;bossIntro(B.name,B.sub,colorOf(e));shake(6,0.35);sfx('killBig');}
-function rbUpdate(dt){if(!room||!room.def||room.def.kind!=='rift')return;if(rbReady())rbSpawn();const e=room.rbE;if(!e||e.dead||e.spawnT>0)return;
+function rbUpdate(dt){if(!room||!room.def||room.def.kind!=='rift')return;if(rbReady())rbSpawn();const e=room.rbE;
+  if(run.opt&&run.opt.rematch&&e&&e.dead&&!room.rmDone&&state==='play'){room.rmDone=1;for(const x of enemies)if(!x.dead)x.dead=true;finishRoom(true,'CLEARED');return;}if(!e||e.dead||e.spawnT>0)return;
   room.rbT+=dt;const k=room.def.baseId||room.def.id,tier=run.tier||1;
   if(k==='rift_fire'&&room.rbT>0.8){room.rbT=0;room.rbN=(room.rbN|0)+1;tels.push({x:e.x,y:e.y,r:30,t:0,dur:1.3,dmg:6+3*tier});}
   else if((k==='rift_air'&&room.rbT>7)||(k==='rift_xp'&&room.rbT>6)){room.rbT=0;const n=k==='rift_xp'?3:2;
@@ -3726,11 +3727,13 @@ function dailyInit(){const D=room.def.daily;if(!D)return;const tw=D.twist.id;
 function dailyFeatPick(){const d=room.def;if(!d.daily)return null;const f=d.daily.feat;
   return rand()<room.featP&&viceAlive(f)<DAILY_FEAT[f]?f:null;}
 // called once from the result screen; only the first clear of the day counts
+function dailySet(){return FSET_IDS[Math.floor(Date.now()/86400000)%FSET_IDS.length];}
 function dailyClaim(ok){
   if(!ok||!run||run.practice||run.stage!=='daily'||dailyDone())return null;
   const s=dailyS(),nx=dailyNextStreak(),tier=run.tier||1,out={tier,dust:30*tier,mp:[0,3,5,7][tier],streak:nx.n};
   s.last=mxDay();s.streak=nx.n;s.best=Math.max(s.best|0,nx.n);s.clears=(s.clears|0)+1;if(nx.grace!=null)s.grace=nx.grace;
   save.dust+=out.dust;giveMp(run.party,out.mp);
+  {const sid=dailySet(),f=rollFrag('rift'+tier,{set:sid,rar:rand()<[0,0.08,0.2,0.35][tier]?2:1});save.frags.push(f);out.setName=FSETS[sid].name;}
   const ms=dailyMilestone(nx.n);if(ms){out.ms=ms.t;if(ms.keep)save.keep=(save.keep|0)+1;if(ms.star)gainFrag('star');}
   persist();return out;}
 // ═══ Daily Commissions: three small jobs a day, rewarded the moment they're done
@@ -3977,12 +3980,15 @@ function playCutscene(panels,done){
   const autoB=h('button',{class:'skip'+(cutAuto?' on':''),type:'button','aria-pressed':String(cutAuto),onclick:e=>{e.stopPropagation();cutAuto=!cutAuto;savePrefs({cutAuto});autoB.classList.toggle('on',cutAuto);autoB.setAttribute('aria-pressed',String(cutAuto));autoB.textContent=cutAuto?'Auto ▶':'Auto';if(cut)cut.wait=0;sfx('select');}},cutAuto?'Auto ▶':'Auto');
   const menuB=h('button',{class:'skip',type:'button',onclick:e=>{e.stopPropagation();if(menuB.dataset.arm){leaveStory();return;}menuB.dataset.arm='1';menuB.textContent='Tap again: main menu';sfx('nope');setTimeout(()=>{delete menuB.dataset.arm;menuB.textContent='Menu';},2600);}},'Menu');
   const box=h('div',{class:'dlg cut-dlg'},h('div',{class:'dlg-top'},who,h('div',{class:'cut-btns'},autoB,menuB,skip)),h('div',{class:'dlg-body'},face,say),more);
+  const ffB=h('button',{class:'skip',type:'button',title:'Hold to fast-forward (or hold Ctrl)',onpointerdown:e=>{e.stopPropagation();if(cut)cut.hold=1;},onpointerup:e=>{e.stopPropagation();if(cut)cut.hold=0;},onpointerleave:()=>{if(cut)cut.hold=0;},onclick:e=>e.stopPropagation()},'Hold ⏩');
+  box.querySelector('.cut-btns').prepend(ffB);
   const wrap=h('div',{class:'cut-wrap',onclick:cutAdvance},h('div',{class:'cut-stage'},cv2,cap,chs),box);
   openOverlay(wrap,'mode-cut');
   cut={panels,pi:-1,li:0,done,chs,choice:null,lines:[],cv:cv2,who,say,face,more,cap,box,skip,t:0,n:0,full:'',raf:0,last:performance.now()};
   cutNextPanel();
   const loop=now=>{if(!cut)return;const dt=Math.min(0.1,(now-cut.last)/1000);cut.last=now;cut.t+=dt;
     if(cut.n<cut.full.length){const before=Math.floor(cut.n);cut.n=Math.min(cut.full.length,cut.n+dt*48);if(Math.floor(cut.n)!==before){cut.say.textContent=cut.full.slice(0,Math.floor(cut.n));if(Math.floor(cut.n)%3===0)sfx('tick');}}
+    if((cut.hold||cutCtrl)&&!cut.choice){cut.ff=(cut.ff||0)+dt;if(cut.ff>=0.09){cut.ff=0;cutAdvance();if(!cut)return;}}
     if(cutAuto&&!cut.choice&&cut.n>=cut.full.length){cut.wait=(cut.wait||0)+dt;const need=cut.full?Math.min(7,1.2+cut.full.length*0.045):1.6;if(cut.wait>=need){cut.wait=0;cutAdvance();if(!cut)return;}}
     drawCutPanel();cut.raf=requestAnimationFrame(loop);};
   cut.raf=requestAnimationFrame(loop);
@@ -4003,9 +4009,14 @@ function cutLine(){
   cut.wait=0;
   if(!L){cut.full='';cut.n=0;cut.more.textContent='';return;}
   speakerInto(L,cut.who,cut.say,cut.face);lineMurmur(L[0]);
-  cut.full=L[1];cut.n=reduceMotion?L[1].length:0;cut.say.textContent=reduceMotion?L[1]:'';
-  cut.more.textContent=(isTouch?'Tap':'Click / Space')+' · scene '+(cut.pi+1)+' of '+cut.panels.length;
+  const seen=lineSeen(L[1]);
+  cut.full=L[1];cut.n=(reduceMotion||seen)?L[1].length:0;cut.say.textContent=(reduceMotion||seen)?L[1]:'';
+  cut.more.textContent=(seen?'Seen · ':'')+(isTouch?'Tap · hold ⏩ to fast-forward':'Click / Space · hold Ctrl to fast-forward')+' · scene '+(cut.pi+1)+' of '+cut.panels.length;
 }
+let cutCtrl=0,seenSet=null,seenDirty=0;
+addEventListener('keydown',e=>{if(e.key==='Control')cutCtrl=1;});addEventListener('keyup',e=>{if(e.key==='Control')cutCtrl=0;});addEventListener('blur',()=>{cutCtrl=0;});
+function lineSeen(t){if(!seenSet){try{seenSet=new Set(JSON.parse(localStorage.getItem('starfall-ascent-seen')||'[]'));}catch(e){seenSet=new Set();}}
+  const k=hashStr(t).toString(36);if(seenSet.has(k))return true;seenSet.add(k);if(!seenDirty){seenDirty=1;setTimeout(()=>{seenDirty=0;try{localStorage.setItem('starfall-ascent-seen',JSON.stringify([...seenSet]));}catch(e){}},1500);}return false;}
 function cutAdvance(){
   if(!cut)return;
   if(cut.n<cut.full.length){cut.n=cut.full.length;cut.say.textContent=cut.full;return;}
@@ -4076,7 +4087,7 @@ const MISSIONS={
     brief:'Time has stopped. Follow the light, and push the falling beam away from Tessa.'},
   carry:{type:'escort',name:'Carry Him',place:'Ash Lane, toward St. Lucia’s',theme:'street',party:['ines','bram'],carrier:'bram',cargo:'kairos',lvl:2,hard:1,
     brief:'Bram carries Kairos to the hospital. Keep the rifts off him. Switch to Bram to carry him yourself.',pool:['gossip','hothead','gossip','waxer']},
-  lucia:{type:'defense',name:'St. Lucia’s',place:'St. Lucia’s · east ward',theme:'hospital',lvl:3,dur:60,tough:1.6,noBack:1,
+  lucia:{type:'defense',name:'St. Lucia’s',place:'St. Lucia’s · east ward',theme:'hospital',lvl:3,dur:48,twist:1,tough:1.6,noBack:1,
     brief:'Hold the ward. Do not let the Vices reach the patients’ beds.',pool:['hothead','gossip','waxer','gossip','devourer','deadline']},
   sneak:{type:'stealth',name:'Breakout',place:'Institute sub-level',theme:'lab',party:['kairos'],lvl:4,
     brief:'Slip past the guards and cameras. Stop time to walk through their sight lines.'},
@@ -4219,6 +4230,7 @@ function updateMission(dt){
     const o=m.obj;m.timer-=dt;
     if(m.M.doors){const per=m.M.dur/m.M.doors,dn=Math.min(m.M.doors-1,Math.floor((m.M.dur-m.timer)/per));if(dn>(m.door|0)){m.door=dn;sfx('spark');setBanner('Seal door '+dn+' open',dn<m.M.doors-1?'Dess moves to the next door. Hold the room.':'Last door. Hold on.',2);o.hp=Math.min(o.max,o.hp+15);}}
     for(const e of enemies)if(!e.dead&&e.spawnT<=0&&dist(e,o)<e.r+o.r+4){o.hp-=5*dt*(e.st==='charge'?3:1)/(m.M.tough||1);m.objHit=0.25;}
+    if(m.M.twist&&!m.twisted&&m.timer<m.M.dur*0.5){m.twisted=1;for(const e of enemies)if(!e.dead&&!e.elite)e.dead=true;sfx('spark');shake(6,0.4);setBanner('A second rift!','It tore open by the far beds. Hold the ward.',2);for(let i=0;i<3;i++)missionSpawn(room.def.pool,0.6);const el=spawnEdge('hothead',{elite:'hasted'});el.maxHp=el.hp=Math.round(el.maxHp*1.8);el.goal=true;enemies.push(el);o.hp=Math.min(o.max,o.hp+20);}
     const late=m.t>m.M.dur*0.5;m.spawnCd-=dt;
     if(m.spawnCd<=0&&aliveCount()<(late?7:5)){missionSpawn(late?room.def.pool:room.def.pool.slice(0,4),0.55);m.spawnCd=late?1.5:2.2;}
     if(o.hp<=0){finishRoom(false,'BREACHED');return;}
@@ -7888,7 +7900,36 @@ function seqFind(q,sv){
 function startCh1(fresh){
   ensureAudio();CH1=CH1||ch1Seq();
   const sv=!fresh&&save.ch1b&&!save.ch1b.done?save.ch1b:null;
-  runSeq(CH1,{roster:sv?sv.roster:['kairos'],met:sv?(sv.met||sv.roster):['kairos'],flags:sv?sv.flags:{},i:sv?seqFind(CH1,sv):0,save:'ch1b',end:showCh1End});
+  const go=()=>runSeq(CH1,{roster:sv?sv.roster:['kairos'],met:sv?(sv.met||sv.roster):['kairos'],flags:sv?sv.flags:{},i:sv?seqFind(CH1,sv):0,save:'ch1b',end:showCh1End});
+  if(sv&&sv.i>0&&!navigator.webdriver)showRecap(ch1Label(seqFind(CH1,sv)),go);else go();
+}
+const CH1_RECAP=[
+ ['Cold open','Twenty years ago, a man in a black cloak stopped time, left a baby on the orphanage steps, and vanished.'],
+ ['Scene 1','Kairos, an errand boy, noticed the Sky Seam growing — and saw a vision of a crane beam falling on Tessa.'],
+ ['Scene 2','Time stopped. A clock of light gave Kairos two blades, and he pushed the beam away from Tessa.'],
+ ['Scene 3','The Seam tore open and Vices poured into the market. Kairos fought beside Sergeant Agnes and Bram.'],
+ ['Scene 4','A handless clock mark glowed on Kairos’s chest, and he collapsed.'],
+ ['Scene 5','Bram carried him through the streets to St. Lucia’s Hospital.'],
+ ['Scene 6','Dr. Naomi and her inventor husband Theo found the lost minute started with Kairos. They held the ward against a rift.'],
+ ['Scene 7','The Concord Office had no record of Kairos. His old friend Lucas didn’t remember him. Dr. Marr took him to the Institute.'],
+ ['Scene 8','Marr experimented on Kairos and locked him away. Marr’s daughter Dess stole back a core holding her mother’s voice.'],
+ ['Scene 9 ','Lucas remembered: as kids, Kairos pulled him out of a kitchen fire. Then a silver cup made him forget.'],
+ ['Scene 9.5','The team planned a breakout using Naomi’s laundry cart.'],
+ ['Scene 9.6','They broke Kairos out of the Institute with help from Lucas and Dess, and freed the cores.'],
+ ['Scene 9.8','Lucas confronted his father, the Chancellor, and left home.'],
+ ['PART','The team hid in the old clock tower.'],
+ ['Scene 11 ','At the clock tower the team rested. Cassie, a Church inspector, warned them off. A girl named Lyra said: don’t drink anything.'],
+ ['Scene 11.5','Naomi warned that the whole city would drink from one cup at the Festival.'],
+ ['Scene 12','The Festival water erases feelings and memories. Cassie left the Church and joined. The Vices moved toward the Registry.'],
+ ['Scene 13','The team snuck into the Registry of Births.'],
+ ['Scene 14','Horaios, the Moon, took Lucas in Kairos’s place. Kairos swore to get him back.']];
+function showRecap(label,go){
+  let idx=-1;CH1_RECAP.forEach((r,i)=>{if((label+' ').startsWith(r[0]))idx=i;});
+  if(idx<0){go();return;}
+  const items=CH1_RECAP.slice(Math.max(0,idx-2),idx+1).map(r=>h('li',{style:'margin:.45em 0;line-height:1.45'},r[1]));
+  openOverlay(h('div',{class:'ss ss-sm'},h('p',{class:'eyebrow'},'Previously'),h('h2',{class:'ss-title'},'Chapter 1'),
+    h('ul',{class:'ss-info',style:'text-align:left;padding-left:1.2em;max-width:34em'},...items),
+    h('nav',{class:'tm-menu'},h('button',{class:'tm-item primary',type:'button','data-primary':'1',onclick:()=>{sfx('select');go();}},h('span',{class:'tm-l'},'Continue'),h('span',{class:'tm-s'},label)))),'mode-select');
 }
 function ch1Label(i){const q=CH1||(CH1=ch1Seq());let l='Cold open';for(let k=0;k<=i&&k<q.length;k++)if(q[k].sc)l=q[k].sc;return l;}
 function showCh1Menu(){
@@ -8214,7 +8255,7 @@ function showBattleMenu(party,tab){
     const fv=VICE_INFO[D.feat]?VICE_INFO[D.feat][0]:D.feat;
     const week=Array.from({length:7},(_,i)=>{const n=(done?s.streak-((s.streak-1)%7):nx.n-((nx.n-1)%7))+i,got=done?n<=s.streak:n<nx.n,ms=dailyMilestone(n);
       return h('span',{class:'dl-day'+(got?' on':'')+(ms?' ms':''),title:ms?ms.t:'Day '+n},h('b',null,String(n)),h('i',null,ms?(ms.star?'★':'🎁'):got?'✓':''));});
-    const bd=h('div',{class:'dl-badges'},h('span',{class:'chip'},'Today · '+niceDay(D.day)+' · new rift at midnight'),h('span',{class:'chip'},ico('star'),D.twist.name),h('span',{class:'chip'},ico('skull'),'Featured: '+fv),h('span',{class:'chip'},'Tier '+['','I','II','III'][t]+' (from party Lv '+avg+')'));
+    const bd=h('div',{class:'dl-badges'},h('span',{class:'chip'},'Today · '+niceDay(D.day)+' · new rift at midnight'),h('span',{class:'chip'},ico('star'),D.twist.name),h('span',{class:'chip'},ico('skull'),'Featured: '+fv),h('span',{class:'chip',style:'border-color:'+FSETS[dailySet()].col},'◆ Set of the day: '+FSETS[dailySet()].name),h('span',{class:'chip'},'Tier '+['','I','II','III'][t]+' (from party Lv '+avg+')'));
     body=h('div',null,
       h('div',{class:'dl-streak'},h('b',null,'🔥 Streak '+live+(s.best>live?' · best '+s.best:'')),
         h('span',null,done?'Done for today. Come back tomorrow to keep it going.':nx.broke?'Your streak ended. Clear today to start again.':'Clear today’s rift to make it '+nx.n+'.'),
@@ -8222,7 +8263,7 @@ function showBattleMenu(party,tab){
         h('p',{class:'seglabel',style:'margin:4px 0 0'},'Day 3 of each week: Keepsake · Day 7: Star-born Fragment · miss 1 day a week and the streak still holds')),
       bd,
       h('div',{class:'choices'},card((done?'Cleared today · replay for fun':'Daily · first clear today'),def.name,def.ruleText,
-        (done?'Normal rift drops only':'Bonus: +'+30*t+' Stardust · +'+[0,3,5,7][t]+' Mastery each · plus normal rift drops')+' · par '+RIFT_PAR.daily+'s',
+        (done?'Normal rift drops only':'Bonus: a sure '+FSETS[dailySet()].name+' Fragment · +'+30*t+' Stardust · +'+[0,3,5,7][t]+' Mastery each')+' · par '+RIFT_PAR.daily+'s',
         ()=>startBattle(party,'daily',0,{tier:t}),def.theme),
         (()=>{const bd2=bountyDef(),B=bd2.bounty,bdone=bountyDone(),bt2=Math.max(2,t);return card((bdone?'Bounty claimed this week · replay for fun':'Weekly Bounty · new one each Monday')+' · Tier '+['','I','II','III'][bt2],bd2.name,bd2.ruleText,
           (bdone?'Normal rift drops only':'First kill this week: Star-born Fragment + 80 Stardust')+' · par '+RIFT_PAR.bounty+'s',()=>startBattle(party,'bounty',0,{tier:bt2}),bd2.theme);})()),
@@ -8250,7 +8291,11 @@ function showBattleMenu(party,tab){
       return card(d.num+' · '+stars(id),d.place,d.ruleText,(b?'Best '+b+'s':'No best time yet')+' · par '+RIFT_PAR[id]+'s · drops a Fragment',()=>startBattle(party,id,0,{}),d.theme);}).concat([
       (()=>{const M=MISSIONS.cass_hoard,won=save.claims&&save.claims['hoard:won'];return card('Trial · Hard'+(won?' · cleared':''),M.name+' · Old Chapel',M.brief,(won?'Cleared · replay for fun':'First clear: Star-born Fragment + 60 Stardust')+' · scales to your party',()=>{
         const avg=party.reduce((a,id)=>a+save.chars[id].lvl,0)/party.length;M.lvl=Math.max(6,Math.ceil(avg)+1);
-        startMission('cass_hoard',party,ok=>{if(ok){save.claims=save.claims||{};if(!save.claims['hoard:won']){save.claims['hoard:won']=1;save.dust+=60;gainFrag('star');persist();}}showBattleMenu(party,'trials');});},'oldchapel');})()]));
+        startMission('cass_hoard',party,ok=>{if(ok){save.claims=save.claims||{};if(!save.claims['hoard:won']){save.claims['hoard:won']=1;save.dust+=60;gainFrag('star');persist();}}showBattleMenu(party,'trials');});},'oldchapel');})()]
+      .concat(Object.entries(RIFT_BOSS).map(([id,B])=>{const b=save.best&&save.best['rm:'+id],st=(save.stars&&save.stars['rm:'+id])|0;
+        return card('Boss Rematch · Tier III · '+'★'.repeat(st)+'☆'.repeat(3-st),B.name,B.sub+' It appears right away. Beat it fast: your best time is kept.',(b?'Best '+b+'s':'No best time yet')+' · par '+Math.round(RIFT_PAR[id]*0.6)+'s · Tier III drops',()=>startBattle(party,id,0,{tier:3,bossNow:true,rematch:true}),ROOMS[id].theme);}))
+      .concat(CH_ORDER.filter(cid=>save.chars[cid]&&save.chars[cid].lvl>0).map(cid=>{const b=save.best&&save.best['ct:'+cid],st=(save.stars&&save.stars['ct:'+cid])|0;
+        return card('Solo Trial · '+'★'.repeat(st)+'☆'.repeat(3-st),nameOf(cid)+' alone','Five waves in the Market, Tier II, with only '+nameOf(cid)+'. No switching: learn the whole kit.',(b?'Best '+b+'s':'No best time yet')+' · par '+RIFT_PAR.rift_xp+'s',()=>startBattle([cid],'rift_xp',0,{tier:2,ctrial:cid}),ROOMS.rift_xp.theme);}))));
   } else if(tab==='climb'){
     body=h('div',{class:'choices'},card('Full run','The climb','All six districts, Blessings, the Mercy Fountain and Horaios in one run.','Memories, Stardust and Fragments',()=>startBattle(party,'climb',lvl),'night'));
   } else {
@@ -8318,7 +8363,7 @@ function showBattleResult(ok){
   if(st&&st.bonus)tiles.push(tile('star','+'+st.bonus,'First-time stars','gold'));
   if(found.length)tiles.push(tile('gem','×'+found.length,'Star Fragments','gold'));
   if(run.weekly)tiles.push(tile('gem','★','Weekly Star-born','gold'));
-  if(dl){tiles.push(tile('star','🔥 '+dl.streak,'Day streak','gold'),tile('star','+'+dl.dust,'Daily Stardust'),tile('up','+'+dl.mp,'Daily Mastery each'));if(dl.ms)tiles.push(tile('gem','🎁',dl.ms,'gold'));}
+  if(dl){tiles.push(tile('star','🔥 '+dl.streak,'Day streak','gold'),tile('star','+'+dl.dust,'Daily Stardust'),tile('up','+'+dl.mp,'Daily Mastery each'));if(dl.setName)tiles.push(tile('gem','◆',dl.setName+' Fragment','gold'));if(dl.ms)tiles.push(tile('gem','🎁',dl.ms,'gold'));}
   if(bt)tiles.push(tile('gem','★','Bounty Star-born','gold'),tile('star','+'+bt.dust,'Bounty Stardust'));
   const head=ok==='died'?'Defeated':lost?'Failed':'Victory';
   openOverlay(h('div',{class:'vr'+(lost?' lost':'')},
