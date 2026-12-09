@@ -464,6 +464,18 @@ html{background:var(--void);min-height:100lvh}
 .ss-head{font:800 9.5px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .ss-row{background:rgba(255,255,255,.04)}.ss-row b{font:800 12.5px var(--f-ui)}.ss-row .ss-add{opacity:.45}.ss-row.up .ss-add{opacity:1;color:#7BE0A8;font-weight:800}.ss-row .ss-tot{font-weight:900;text-align:right}
 .ss-sets{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.setlabel{margin:4px 0 2px;font:600 12px var(--f-ui)}.setlabel b{color:var(--el,#FFD166);font-weight:900}
+.fprog{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.fprog .fp{font:800 10px var(--f-ui);padding:2px 8px;border-radius:999px;border:1.5px dashed var(--el);color:var(--el)}
+.bv-bonus2{margin-top:8px;display:flex;flex-direction:column;gap:5px}.bv-bonus2 b{font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.bchips{display:flex;flex-wrap:wrap;gap:4px}.bchips span{font:700 11px var(--f-ui);padding:3px 8px;border-radius:999px;background:rgba(123,224,168,.14);color:#9BEBC0}
+.loadbox{margin-top:8px;display:flex;flex-direction:column;gap:5px}.loadbox>b{font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.lb-row{display:flex;flex-direction:column;gap:4px}.lb{display:flex;gap:4px;align-items:center}.lb .btn{flex:1;min-width:0}.lb-s{font:800 10px var(--f-ui);padding:5px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer}
+.cmp{margin:6px 0;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:5px}.cmp>b{font:800 10px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.cmp-rows{display:flex;flex-wrap:wrap;gap:4px}.cmp-rows span{font:800 11.5px var(--f-ui);padding:2px 8px;border-radius:999px}.cmp-rows .up{background:rgba(123,224,168,.16);color:#8EEBB8}.cmp-rows .down{background:rgba(255,107,107,.15);color:#FF9A9A}
+.cmp-set{font:700 11px var(--f-ui);color:#FFD166}.cmp-none{margin:6px 0;font:600 12px var(--f-ui);opacity:.7}
+.nextstar{margin:0 0 4px;font:600 11.5px var(--f-ui);opacity:.75}
+.ftile.fcard .tlock{position:absolute;right:4px;bottom:18px;font-size:10px}
+.bv-right .ftiles{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important}
 .fstars,.fsets{display:flex;flex-direction:column;gap:5px;margin:2px 0 6px}
 .fstar{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font:600 13px var(--f-ui)}
 .fstar .fs-ic{color:#FFD166}.fstar b{font:800 13px var(--f-ui);letter-spacing:.01em}
@@ -8425,7 +8437,8 @@ function showDeath(){
 }
 // ═══════════════════════════════════════════ Builds screen: Recollection + Star Fragments
 function fxLines(fx){
-  const L=[],pc=v=>Math.round(v*100)+'%';
+  const L=[],pc=v=>Math.round(v*1000)/10+'%';
+  if(fx.crit)L.push('Crit Rate +'+pc(fx.crit));if(fx.cdmg)L.push('Crit DMG +'+pc(fx.cdmg));if(fx.ess)L.push('Essence +'+Math.round(fx.ess));if(fx.basicPct)L.push('Basic DMG +'+pc(fx.basicPct));if(fx.healOut)L.push('Healing +'+pc(fx.healOut));if(fx.shieldOut)L.push('Shield +'+pc(fx.shieldOut));
   if(fx.atk)L.push('ATK +'+pc(fx.atk));if(fx.hp)L.push('HP +'+pc(fx.hp));if(fx.def)L.push('DEF +'+pc(fx.def));if(fx.cdRed)L.push('Cooldowns −'+pc(Math.min(0.4,fx.cdRed)));
   if(fx.dmgPct)L.push('Damage +'+pc(fx.dmgPct));if(fx.aspd)L.push('Atk speed +'+pc(fx.aspd));if(fx.spd)L.push('Move speed +'+pc(fx.spd));
   if(fx.burnMult)L.push('Burn damage +'+pc(fx.burnMult));if(fx.ignite)L.push('Ignite chance '+pc(fx.ignite));if(fx.heat)L.push('Vs burning +'+pc(fx.heat));
@@ -8532,7 +8545,7 @@ function showBuilds(back){let skSel='basic';
   let cid=CH_ORDER.includes(prefs.buildChar)?prefs.buildChar:'kairos',filter=['sun','moon','rising'].includes(prefs.buildSlot)?prefs.buildSlot:'sun',view='frags',sel=null,msg='',elf='all',sortBy=prefs.fragSort||'fit',goodOnly=!!prefs.goodOnly,showAll=false;
   const root=h('div',{class:'vault'});
   let scEnterAt=performance.now(); // when the shown character last changed (drives the short settle-in)
-  const cost={attune:attuneCost,retro:()=>60,wish:[120,400]};let wishOpen=false,setf='all';
+  const cost={attune:attuneCost,retro:()=>60,wish:[120,400]};let wishOpen=false,setf='all',mainf='all',alf='all';const tipSeen=!!prefs.buildTipSeen;if(!tipSeen)savePrefs({buildTipSeen:1});
   function spend(n){if(save.dust<n){msg='Not enough Stardust.';sfx('nope');return false;}save.dust-=n;return true;}
   if(save.fragMigr){save.fragMigr.seen=(save.fragMigr.seen|0)+1;persist();}
   function render(){
@@ -8572,17 +8585,27 @@ function showBuilds(back){let skSel='basic';
         for(const f of save.frags){if(f.slot!==sl)continue;const eq=equippedBy(f);if(eq&&eq!==cid)continue;const sc=fitOf(f,cid).sc+f.lvl*0.08;if(sc>bs){bs=sc;best=f;}}
         if(best&&cs.slots[sl]!==best.id){cs.slots[sl]=best.id;n++;}}
       persist();msg=n?'Equipped the best fit in '+n+' slot'+(n>1?'s':'')+' (fragments on other characters were left alone).':'Already wearing the best fits you have free.';sfx(n?'confirm':'select');render();}
-    const setBox=(()=>{const c2=setCount(cid),act=Object.entries(c2).filter(([k,n])=>n>=2);
+    const setBox=(()=>{const c2=setCount(cid),act=Object.entries(c2).filter(([k,n])=>n>=2),part=Object.entries(c2).filter(([k,n])=>n===1);
       const eqs=['sun','moon','rising'].map(k=>fragById(cs.slots[k])).filter(Boolean),bsc=eqs.length?Math.round(eqs.reduce((t,q)=>t+fitOf(q,cid).sc*12+fragScore(q)*0.25+q.lvl*1.5,0)/3):0,bg=bsc>=85?'S':bsc>=65?'A':bsc>=45?'B':bsc>0?'C':'–';
       return h('div',{class:'setbox'},h('b',null,'Build Score '+bg+' ('+bsc+')'+(fx.fullChart?' · ✦ Full Chart':'')),
-        act.length?h('div',{class:'fsets'},...act.map(([k,n])=>h('div',{class:'fsetrow',style:'--el:'+FSETS[k].col},h('span',{class:'pc'},n+'-PC'),h('span',null,h('b',null,FSETS[k].name+' '),FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:''))))):h('span',null,'Wear 2 or 3 of the same set. '+nameOf(cid)+' likes '+CHAR_FIT[cid].sets.map(k=>FSETS[k].name).join(' or ')+'.'));})();
-    const bonusBox=h('details',{class:'bv-bonus'},h('summary',null,ico('up'),'Total bonuses ('+fxl.length+')'),
-      fxl.length?h('div',{class:'bonus'},...fxl.map(t=>h('span',null,ico(fxIcon(t)),t))):h('p',{class:'lede',style:'margin:0'},'None yet — equip a fragment.'));
+        act.length?h('div',{class:'fsets'},...act.map(([k,n])=>h('div',{class:'fsetrow',style:'--el:'+FSETS[k].col},h('span',{class:'pc'},n+'-PC'),h('span',null,h('b',null,FSETS[k].name+' '),FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:''))))):h('span',null,'Wear 2 or 3 of the same set. '+nameOf(cid)+' likes '+CHAR_FIT[cid].sets.map(k=>FSETS[k].name).join(' or ')+'.'),
+        part.length?h('div',{class:'fprog'},...part.map(([k])=>h('span',{class:'fp',style:'--el:'+FSETS[k].col},FSETS[k].name+' 1/2'))):null,
+        ...Object.entries(c2).filter(([k,n])=>n===2).map(([k])=>h('div',{class:'fprog'},h('span',{class:'fp',style:'--el:'+FSETS[k].col},FSETS[k].name+' 2/3 · one more for the 3-PC'))));})();
+    // loadouts: save up to 3 named builds per character and swap in one tap
+    const loadBox=(()=>{cs.loads=cs.loads||[];const L=cs.loads;
+      const save1=i=>{L[i]={name:(L[i]&&L[i].name)||['Main','Boss','Rift'][i],slots:{...cs.slots}};persist();msg='Saved loadout “'+L[i].name+'”.';sfx('confirm');render();};
+      const load1=i=>{const lo=L[i];if(!lo)return;let miss=0;for(const k of ['sun','moon','rising']){const id=lo.slots[k];if(id!=null&&!fragById(id)){miss++;continue;}for(const o of CH_ORDER)if(o!==cid&&id!=null&&save.chars[o].slots[k]===id)save.chars[o].slots[k]=null;cs.slots[k]=id;}
+        persist();msg='Equipped loadout “'+lo.name+'”'+(miss?' ('+miss+' fragment'+(miss>1?'s':'')+' no longer held)':'')+'.';sfx('confirm');render();};
+      return h('div',{class:'loadbox'},h('b',null,'Loadouts'),h('div',{class:'lb-row'},...[0,1,2].map(i=>h('div',{class:'lb'},
+        h('button',{class:'btn small'+(L[i]?'':' ghost'),type:'button',disabled:L[i]?null:'disabled',onclick:()=>load1(i),title:L[i]?'Equip':'Empty'},L[i]?L[i].name:'Empty'),
+        h('button',{class:'lb-s',type:'button',title:'Save the current build here',onclick:()=>save1(i)},'Save'),
+        L[i]?h('button',{class:'lb-s',type:'button',title:'Rename',onclick:()=>{const n=prompt('Loadout name',L[i].name);if(n){L[i].name=n.slice(0,14);persist();render();}}},'✎'):null))));})();
+    const bonusBox=h('div',{class:'bv-bonus2'},h('b',null,'Fragment bonuses'),fxl.length?h('div',{class:'bchips'},...fxl.map(t=>h('span',null,t))):h('span',{class:'lede'},'None yet. Equip a fragment.'));
     const left=view==='frags'
       ?h('div',{class:'form bv-left',style:'max-width:none'},formHead(nameOf(cid)+' · Lv '+cs.lvl,c.role),
-        h('p',{class:'bv-tip'},'1. Pick a slot   2. Pick a fragment   3. Equip'),
+        tipSeen?null:h('p',{class:'bv-tip'},'1. Pick a slot   2. Pick a fragment   3. Equip'),
         h('button',{class:'btn small bv-best',type:'button',onclick:equipBest},ico('check'),' Equip best'),
-        slotCard('sun'),slotCard('moon'),slotCard('rising'),setBox,bonusBox)
+        slotCard('sun'),slotCard('moon'),slotCard('rising'),setBox,bonusBox,loadBox)
       :h('div',{class:'form',style:'max-width:none'},
       formHead('Recollection · '+c.name,c.role),
       h('div',{class:'bigstat'},h('b',null,'Lv '+cs.lvl+((cs.res|0)?' · R'+cs.res:'')),h('span',null,cs.lvl>=MAX_LVL?'max level · Resonance below':cs.xp+' / '+need+' Memories')),
@@ -8602,19 +8625,24 @@ function showBuilds(back){let skSel='basic';
     let list=save.frags.filter(f=>f.v===2&&(filter==='all'||f.slot===filter));
     if(setf!=='all')list=list.filter(f=>f.set===setf);
     if(goodOnly)list=list.filter(f=>fitOf(f,cid).tier>0||equippedBy(f)===cid);
+    if(mainf!=='all')list=list.filter(f=>f.main===mainf);
+    if(alf!=='all')list=list.filter(f=>{const a=alignOf(f,cid);return alf==='exact'?a&&a.k==='exact':!!a;});
     const SORTS={fit:(a,b)=>fitOf(b,cid).sc-fitOf(a,cid).sc||b.rar-a.rar||b.id-a.id,rar:(a,b)=>b.rar-a.rar||b.lvl-a.lvl||b.id-a.id,lvl:(a,b)=>b.lvl-a.lvl||b.rar-a.rar||b.id-a.id,score:(a,b)=>fragScore(b)-fragScore(a)||b.rar-a.rar,new:(a,b)=>b.id-a.id};
     list.sort(SORTS[sortBy]||SORTS.fit);
     const total=list.length,LIMIT=60,shown=showAll?list:list.slice(0,LIMIT);
     const setBar=h('div',{class:'fbar'},
       h('div',{class:'elchips'},h('button',{type:'button',class:'elchip','aria-pressed':String(setf==='all'),onclick:()=>{setf='all';render();}},'All'),
-        ...FSET_IDS.map(k=>h('button',{type:'button',class:'elchip setchip','aria-pressed':String(setf===k),title:FSETS[k].name,onclick:()=>{setf=k;showAll=false;render();}},gemEl({id:'f'+k,set:k,rar:0,sign:'Aries'})))),
+        ...FSET_IDS.map(k=>h('button',{type:'button',class:'elchip setchip','aria-pressed':String(setf===k),title:FSETS[k].name+' · '+FSETS[k].for,'data-tip':FSETS[k].name,onclick:()=>{setf=k;showAll=false;render();}},gemEl({id:'f'+k,set:k,rar:0,sign:'Aries'})))),
       h('button',{type:'button',class:'elchip wide','aria-pressed':String(goodOnly),onclick:()=>{goodOnly=!goodOnly;savePrefs({goodOnly});showAll=false;render();}},ico('check'),' Good fits'),
+      (()=>{const mains=[...new Set((filter==='all'?['sun','moon','rising']:[filter]).flatMap(k=>MAIN_POOL[k]))];const sm=h('select',{class:'fsort','aria-label':'Main stat',onchange:e=>{mainf=e.target.value;render();}},...[['all','Any main stat'],...mains.map(k=>[k,STAT_NAME[k]])].map(([v,t])=>{const o=h('option',{value:v},t);if(v===mainf)o.selected=true;return o;}));return sm;})(),
+      (()=>{const sa=h('select',{class:'fsort','aria-label':'Alignment',onchange:e=>{alf=e.target.value;render();}},...[['all','Any alignment'],['al','Aligned or Exact'],['exact','Exact only']].map(([v,t])=>{const o=h('option',{value:v},t);if(v===alf)o.selected=true;return o;}));return sa;})(),
       (()=>{const sel2=h('select',{class:'fsort','aria-label':'Sort fragments',onchange:e=>{sortBy=e.target.value;savePrefs({fragSort:sortBy});render();}},
         ...[['fit','Best fit'],['rar','Rank'],['lvl','Level'],['score','Roll quality'],['new','Newest']].map(([v,t])=>{const o=h('option',{value:v},t);if(v===sortBy)o.selected=true;return o;}));return sel2;})());
+    const setLabel=h('p',{class:'setlabel'},setf==='all'?h('span',null,'All sets · tap a shape to filter'):h('span',{style:'--el:'+FSETS[setf].col},h('b',null,FSETS[setf].name),' · '+FSETS[setf].for+' · 2-PC: '+FSETS[setf].t2));
     let bestId=null;{let bs=-1;for(const f of list){const sc2=fitOf(f,cid).sc+f.lvl*0.05;if(sc2>bs){bs=sc2;bestId=f.id;}}}
     const grid=h('div',{class:'ftiles'+(salv?' salv':'')},...shown.map(f=>{const eq=equippedBy(f),ft=fitOf(f,cid);
       return h('button',{style:'--el:'+FSETS[f.set].col,class:'ftile fcard rar'+f.rar+(f.id===bestId?' best':'')+(f.id===sel?' sel':'')+(salv&&picked.has(f.id)?' pick':'')+(salv&&eq?' locked':''),type:'button','aria-pressed':String(f.id===sel),title:fragLabel(f),
-        onclick:()=>{if(salv){if(equippedBy(f)){msg='Unequip it first to salvage it.';sfx('nope');}else if(picked.has(f.id))picked.delete(f.id);else picked.add(f.id);render();return;}sel=f.id;msg='';render();}},
+        onclick:()=>{if(salv){if(f.lock){msg='It is locked. Unlock it first.';sfx('nope');}else if(equippedBy(f)){msg='Unequip it first to salvage it.';sfx('nope');}else if(picked.has(f.id))picked.delete(f.id);else picked.add(f.id);render();return;}sel=f.id;msg='';render();}},
         gemEl(f),
         h('span',{class:'fc-rank'},'★'.repeat(f.rar+1)),
         h('span',{class:'tl'},STAT_NAME[f.main]),
@@ -8622,7 +8650,7 @@ function showBuilds(back){let skSel='basic';
         ft.tier?h('span',{class:'tfit t'+ft.tier,title:FIT_NAME[ft.tier]},ft.tier===2?'★':'✓'):null,
         f.id===bestId?h('span',{class:'tshine','aria-label':'Best in your bag for this slot'},h('i'),h('i'),h('i')):null,
         eq?h('span',{class:'teq'+(eq===cid?' me':''),title:'On '+nameOf(eq)},nameOf(eq)[0]):null,
-        f.lvl>0?h('span',{class:'tlv'},'+'+f.lvl):null);}));
+        f.lvl>0?h('span',{class:'tlv'},'+'+f.lvl):null,f.lock?h('span',{class:'tlock',title:'Locked'},'🔒'):null);}));
     const more=total>LIMIT?h('button',{class:'btn ghost small',type:'button',style:'margin-top:8px;width:100%',onclick:()=>{showAll=!showAll;render();}},showAll?'Show less':'Show all '+total):null;
     let detail=null;const f=fragById(sel);
     if(f&&f.v===2){
@@ -8647,7 +8675,12 @@ function showBuilds(back){let skSel='basic';
             r.al?h('span',{class:'chip '+(r.al.k==='exact'?'asp-ex':'asp-on')},r.al.name+' with '+nameOf(cid)):null,
             eq?h('span',{class:'chip on'},'On '+nameOf(eq)):null))),
         h('div',{class:'main-stat'},ico(STAT_ICON[f.slot]),statTxt(B.k,r.baseV)+' · '+statTxt(f.main,r.mainV),h('small',null,'for '+nameOf(cid))),
+        (()=>{if(mine)return h('p',{class:'cmp-none'},'Worn by '+nameOf(cid)+'.');const a=cur?fragFx(cur,cid).fx:{},b=r.fx,keys=[...new Set([...Object.keys(a),...Object.keys(b)])];
+          const rows=keys.map(k=>[k,(b[k]||0)-(a[k]||0)]).filter(([k,d])=>Math.abs(d)>1e-4).sort((x,y)=>y[1]-x[1]);
+          const c0=setCount(cid),c1={...c0};if(cur)c1[cur.set]=(c1[cur.set]||1)-1;c1[f.set]=(c1[f.set]||0)+1;const setNote=(c1[f.set]>=2&&(c0[f.set]||0)<c1[f.set])?'Turns on '+FSETS[f.set].name+' '+Math.min(3,c1[f.set])+'-PC':cur&&(c0[cur.set]||0)>=2&&c1[cur.set]<2?'Breaks '+FSETS[cur.set].name+' set':null;
+          return h('div',{class:'cmp'},h('b',null,cur?'Compared with your '+FSETS[cur.set].name:'Slot is empty'),h('div',{class:'cmp-rows'},...rows.map(([k,d])=>h('span',{class:d>0?'up':'down'},(d>0?'▲ ':'▼ ')+statTxt(k,Math.abs(d)).replace(/^[+−]/,'')))),setNote?h('span',{class:'cmp-set'},setNote):null);})(),
         h('div',{class:'sect',style:'margin-top:6px'},ico('star'),'Stars ('+(f.subs||[]).length+' / '+RANK_MAXSUB[f.rar]+')'),
+        f.lvl<maxLv?h('p',{class:'nextstar'},'At +'+toNext+': '+((f.subs||[]).length<RANK_MAXSUB[f.rar]?'a new random Star':'one of these Stars grows (random)')+'.'):h('p',{class:'nextstar'},'Max level reached.'),
         h('div',{class:'fstars'},...(f.subs||[]).map(q=>h('div',{class:'fstar'},h('span',{class:'fs-ic'},'✦'),h('b',null,statTxt(q.k,q.v)),h('span',{class:'fs-rolls',title:'Roll quality: low / mid / high'},...q.g.map(g=>h('i',{class:'r'+g},['L','M','H'][g])))))),
         h('div',{class:'sect'},ico('team'),'Set · '+S.name+' ('+S.for+')'),
         h('div',{class:'fsets'},h('div',{class:'fsetrow'},h('span',{class:'pc'},'2-PC'),h('span',null,S.t2)),h('div',{class:'fsetrow'},h('span',{class:'pc'},'3-PC'),h('span',null,S.t3))),
@@ -8659,9 +8692,11 @@ function showBuilds(back){let skSel='basic';
               :act('Equip to '+SLOT_INFO[f.slot].name,'equip','Put on '+nameOf(cid)+(eq&&eq!==cid?' (takes it from '+nameOf(eq)+')':'')+(cur&&cur!==f?' · replaces '+FSETS[cur.set].name:''),null,()=>{for(const id of CH_ORDER)if(save.chars[id].slots[f.slot]===f.id)save.chars[id].slots[f.slot]=null;save.chars[cid].slots[f.slot]=f.id;msg='Equipped on '+nameOf(cid)+'.';sfx('confirm');},false,true),
           act('Attune','up',f.lvl<maxLv?'+1 level · every +3 adds or grows a Star':'Max level',f.lvl<maxLv?attuneCost(f):null,()=>attune(1),f.lvl>=maxLv),
           act('Attune to +'+toNext,'up',f.lvl<maxLv?'Up to the next Star':'Max level',f.lvl<maxLv?costNext:null,()=>attune(toNext-f.lvl),f.lvl>=maxLv),
+          (()=>{let cm=0;for(let l=f.lvl;l<maxLv;l++)cm+=(f.rar+1)*3*(l+1);return act('Attune to max','up',f.lvl<maxLv?'All the way to +'+maxLv:'Max level',f.lvl<maxLv?cm:null,()=>attune(maxLv-f.lvl),f.lvl>=maxLv);})(),
+          act(f.lock?'Unlock':'Lock','lock',f.lock?'Allow salvaging again':'Protect it from Salvage',null,()=>{f.lock=!f.lock;msg=f.lock?'Locked.':'Unlocked.';sfx('select');},false),
           act('Retrograde','retro',f.retro?'Already used on this fragment':weakest?'Reroll the weakest Star ('+STAT_NAME[weakest.k]+') · once per fragment':'No Stars yet',f.retro||!weakest?null:cost.retro(),()=>{if(f.retro||!weakest)return;if(save.dust<cost.retro()){msg='Not enough Stardust.';sfx('nope');return;}save.dust-=cost.retro();f.spent=(f.spent|0)+cost.retro();f.retro=1;
             const i=f.subs.indexOf(weakest),n=weakest.g.length;f.subs.splice(i,1);const nb=rollSub(f);if(nb){for(let k=1;k<n;k++){const g=Math.floor(rand()*3);nb.v+=SUB_ROLL[nb.k][g];nb.g.push(g);}f.subs.splice(i,0,nb);msg=STAT_NAME[weakest.k]+' became '+statTxt(nb.k,nb.v)+'.';}else f.subs.splice(i,0,weakest);sfx('spark');},!!f.retro||!weakest),
-          act('Salvage','salvage','Break into +'+salvageOf(f)+' Stardust (80% of upgrades back)',null,()=>{for(const id of CH_ORDER)if(save.chars[id].slots[f.slot]===f.id)save.chars[id].slots[f.slot]=null;save.dust+=salvageOf(f);save.frags=save.frags.filter(x=>x!==f);sel=null;msg='Salvaged into Stardust.';sfx('break');},false)));
+          act('Salvage','salvage',f.lock?'Locked':'Break into +'+salvageOf(f)+' Stardust (80% of upgrades back)',null,()=>{if(f.lock)return;for(const id of CH_ORDER)if(save.chars[id].slots[f.slot]===f.id)save.chars[id].slots[f.slot]=null;save.dust+=salvageOf(f);save.frags=save.frags.filter(x=>x!==f);sel=null;msg='Salvaged into Stardust.';sfx('break');},false)));
     }
     const wishBox=!wishOpen?null:h('div',{class:'bv-salv',style:'flex-wrap:wrap;gap:6px'},h('b',{style:'width:100%'},'Starlight Wish · pick a set and slot (sign and Stars stay random)'),
       ...FSET_IDS.map(k=>h('button',{type:'button',class:'elchip setchip','aria-pressed':String(wishOpen.set===k),title:FSETS[k].name,onclick:()=>{wishOpen.set=k;render();}},gemEl({id:'w'+k,set:k,rar:2,sign:'Leo'}))),
@@ -8678,13 +8713,15 @@ function showBuilds(back){let skSel='basic';
       save.fragMigr&&!(save.fragMigr.seen>2)?h('p',{class:'note',style:'color:var(--res-ink);margin:0 0 6px'},'Star Fragments were rebuilt. Your '+save.fragMigr.n+' old fragments became '+save.fragMigr.dust+' Stardust (+50% bonus).'):null,
       msg?h('p',{class:'note',style:'color:var(--res-ink);margin:0 0 6px'},msg):null,
       wishBox||h('div',{class:'row',style:'margin:0 0 6px;gap:6px;flex-wrap:wrap'},h('button',{class:'btn small',type:'button',onclick:()=>{wishOpen={set:CHAR_FIT[cid].sets[0],slot:filter==='all'?'sun':filter};render();}},ico('star'),' Starlight Wish'),
-        salv?null:h('button',{class:'btn ghost small',type:'button',onclick:()=>{salv=true;picked.clear();sel=null;msg='';render();}},ico('salvage'),' Salvage')),
+        salv?null:h('button',{class:'btn ghost small',type:'button',onclick:()=>{salv=true;picked.clear();sel=null;msg='';render();}},ico('salvage'),' Salvage'),
+        h('button',{class:'btn ghost small',type:'button',onclick:()=>{const fs=save.frags.filter(f=>f.rar===0&&!equippedBy(f)&&!f.lock);if(!fs.length){msg='No unworn, unlocked ★ Faint fragments.';sfx('nope');render();return;}const d=fs.reduce((t,f)=>t+salvageOf(f),0);
+          if(!confirm('Salvage '+fs.length+' ★ Faint fragment'+(fs.length>1?'s':'')+' (not worn, not locked) for '+d+' Stardust?'))return;save.frags=save.frags.filter(f=>!fs.includes(f));save.dust+=d;persist();msg='Salvaged '+fs.length+' Faint fragments into '+d+' Stardust.';sfx('break');render();}},'Salvage all ★ Faint')),
       (()=>{if(!salv)return null;const sum=[...picked].map(fragById).filter(Boolean).reduce((t,f)=>t+salvageOf(f),0);
         return h('div',{class:'bv-salv'},h('b',null,picked.size+' selected · +'+sum+' Stardust'),
           h('button',{class:'btn ghost small',type:'button',onclick:()=>{for(const f of list)if(!equippedBy(f)&&fitOf(f,cid).tier===0&&f.rar===0&&f.lvl===0)picked.add(f.id);render();}},'Select weak Faint'),
-          h('button',{class:'btn small',type:'button',disabled:picked.size?null:'disabled',onclick:()=>{let n=0,d=0;for(const id of picked){const f=fragById(id);if(!f||equippedBy(f))continue;d+=salvageOf(f);n++;save.frags=save.frags.filter(x=>x!==f);}save.dust+=d;persist();picked.clear();salv=false;msg='Salvaged '+n+' fragment'+(n===1?'':'s')+' into '+d+' Stardust.';sfx('break');render();}},'Salvage'),
+          h('button',{class:'btn small',type:'button',disabled:picked.size?null:'disabled',onclick:()=>{let n=0,d=0;for(const id of picked){const f=fragById(id);if(!f||equippedBy(f)||f.lock)continue;d+=salvageOf(f);n++;save.frags=save.frags.filter(x=>x!==f);}save.dust+=d;persist();picked.clear();salv=false;msg='Salvaged '+n+' fragment'+(n===1?'':'s')+' into '+d+' Stardust.';sfx('break');render();}},'Salvage'),
           h('button',{class:'btn ghost small',type:'button',onclick:()=>{salv=false;picked.clear();render();}},'Cancel'));})(),
-      setBar,h('p',{class:'fcount'},total?('★ great · ✓ good fit · gold glow = best in your bag · letter = who wears it'):'Nothing matches these filters.'),
+      setBar,setLabel,h('p',{class:'fcount'},total?('★ great · ✓ good fit · gold glow = best in your bag · letter = who wears it'):'Nothing matches these filters.'),
       h('div',{class:'bv-scroll'},list.length?grid:h('p',{class:'lede'},'No fragments here yet. Rifts, elites, Trials and Horaios drop them, or make a Starlight Wish.'),more));
     const sheet=detail?h('div',{class:'bv-detail form',style:'max-width:none;padding:8px',onclick:e=>{if(e.target===e.currentTarget){sel=null;render();}}},detail):h('div',{class:'bv-detail empty form',style:'max-width:none'},h('p',{class:'lede'},'Tap a fragment to see it here.'));
     const vtabs=h('div',{class:'seg bv-view'},h('button',{type:'button','aria-pressed':String(view==='frags'),onclick:()=>{view='frags';render();}},ico('gem'),' Fragments'),
