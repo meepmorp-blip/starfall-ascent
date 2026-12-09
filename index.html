@@ -455,6 +455,15 @@ html{background:var(--void);min-height:100lvh}
 .ftile.fcard .tfit{background:#3E8E6A!important;color:#fff!important;border:0!important;width:16px!important;height:16px!important;font-size:9px!important}.ftile.fcard .tfit.t1{background:rgba(62,142,106,.55)!important}
 .ftile.fcard .teq{background:#4A3E5E!important;width:16px!important;height:16px!important;font-size:9px!important}.ftile.fcard .teq.me{background:#FFD166!important;color:#2A1B10!important}
 .ftile.fcard .tshine{display:none}
+.ss-open{margin-top:6px;align-self:flex-start}
+.ss-ov{position:fixed;inset:0;z-index:60;background:rgba(5,4,10,.6);display:grid;place-items:center;padding:14px;animation:mtIn .25s ease both}
+.ss-box{width:min(460px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#221C2C,#16121E);border:1.5px solid rgba(255,209,102,.45);border-radius:14px;padding:12px 14px;color:#FFF3DC;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.ss-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.ss-title b{font:900 15px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:#FFD166}.ss-title .bv-x{position:static}
+.ssheet{display:flex;flex-direction:column;gap:3px}
+.ss-head,.ss-row{display:grid;grid-template-columns:1.3fr 1fr 1.25fr 1fr;gap:6px;align-items:center;padding:5px 8px;border-radius:7px;font:600 12.5px var(--f-ui)}
+.ss-head{font:800 9.5px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.ss-row{background:rgba(255,255,255,.04)}.ss-row b{font:800 12.5px var(--f-ui)}.ss-row .ss-add{opacity:.45}.ss-row.up .ss-add{opacity:1;color:#7BE0A8;font-weight:800}.ss-row .ss-tot{font-weight:900;text-align:right}
+.ss-sets{margin-top:6px;display:flex;flex-direction:column;gap:4px}
 .fstars,.fsets{display:flex;flex-direction:column;gap:5px;margin:2px 0 6px}
 .fstar{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font:600 13px var(--f-ui)}
 .fstar .fs-ic{color:#FFD166}.fstar b{font:800 13px var(--f-ui);letter-spacing:.01em}
@@ -1808,7 +1817,7 @@ const isA=(p,L)=>cst(p.id,L)===0, isB=(p,L)=>cst(p.id,L)===1;
 function memberFx(id){const fx={},sl=save.chars[id].slots;let ex=0;
   for(const s of ['sun','moon','rising']){const f=fragById(sl[s]);if(!f||!f.set)continue;const r=fragFx(f,id);if(r.al&&r.al.k==='exact')ex++;for(const k in r.fx)fx[k]=(fx[k]||0)+r.fx[k];}
   const c=setCount(id);fx.sets={};for(const k in c){const n=c[k],S=FSETS[k];if(n>=2){fx.sets[k]=n;const add=Object.assign({},S.fx2||{});if(n>=3)for(const q in (S.fx3||{}))add[q]=(add[q]||0)+S.fx3[q];for(const q in add)fx[q]=(fx[q]||0)+add[q];}}
-  if(ex>=3){fx.fullChart=1;fx.atk=(fx.atk||0)+0.05;fx.hp=(fx.hp||0)+0.05;fx.def=(fx.def||0)+0.02;}
+  const need=['sun','moon','rising'].filter(k=>placement(id,k)).length;if(need>=2&&ex>=need){fx.fullChart=1;fx.atk=(fx.atk||0)+0.05;fx.hp=(fx.hp||0)+0.05;fx.def=(fx.def||0)+0.02;}
   return fx;}
 const hasSet=(m,k,n)=>!!(m&&m.bfx&&m.bfx.sets&&(m.bfx.sets[k]||0)>=n);
 const teamSet=(k,n)=>!!(team&&team.members.some(m=>!m.down&&hasSet(m,k,n)));
@@ -2112,8 +2121,8 @@ const ELITE_INFO={hasted:['Hasted elite','Moves 40% faster.'],shielded:['Shielde
 const RUMORS=['heard she’s a Virgo rising','typical Gemini','your Ledger has pencil marks','the Serpent sells fakes','don’t sign anything','she drank twice','who reads the fine print','Mercury’s in retrograde','he has no birth hour','Horaios can’t read'];
 
 // ═══════════════════════════════════════════ run / team
-function makeMember(id){
-  const c=CHARS[id],L=save.chars[id].lvl,w=ROLE_W[c.roleKey],fx=memberFx(id);
+function makeMember(id,noFx){
+  const c=CHARS[id],L=save.chars[id].lvl,w=ROLE_W[c.roleKey],fx=noFx?{}:memberFx(id);
   let hp=c.hp*(1+w.hp*(L-1)),atk=c.atk*(1+w.atk*(L-1)),def=c.def+0.003*(L-1);
   if(L>=20&&msOn(id,20)){hp*=1.1;atk*=1.1;def+=0.03;}
   {const R=save.chars[id].res|0;if(R){hp*=1+0.01*R;atk*=1+0.01*R;}}
@@ -8158,6 +8167,20 @@ function showPartySelect(mode,tab){
   render();
   openOverlay(wrap,'mode-select');
 }
+// Stats sheet: base (level, milestones, Resonance) + bonus (fragments and sets) = total
+function statSheet(cid){const c=CHARS[cid],m=makeMember(cid),b=makeMember(cid,true),fx=m.bfx||{},pc=v=>(Math.round(v*1000)/10)+'%',sg=v=>v>0?'+':'';
+  const rows=[['HP',b.maxHp,m.maxHp-b.maxHp,m.maxHp,v=>Math.round(v)],['ATK',b.atk,+(m.atk-b.atk).toFixed(1),m.atk,v=>(+v).toFixed(1)],['DEF',b.def,m.def-b.def,m.def,pc],
+    ['Crit Rate',0,fx.crit||0,fx.crit||0,pc],['Crit DMG',1,fx.cdmg||0,1+(fx.cdmg||0),pc],['Essence',b.ess,m.ess-b.ess,m.ess,v=>Math.round(v)],
+    ['Attack Speed',c.aspd,c.aspd*(fx.aspd||0),c.aspd*(1+(fx.aspd||0)),v=>(+v).toFixed(2)+'/s'],['DMG Bonus',0,fx.dmgPct||0,fx.dmgPct||0,pc],['Basic DMG',0,fx.basicPct||0,fx.basicPct||0,pc],
+    ['Healing',0,fx.healOut||0,fx.healOut||0,pc],['Shield',0,fx.shieldOut||0,fx.shieldOut||0,pc],['Cooldown',0,Math.min(0.4,fx.cdRed||0),Math.min(0.4,fx.cdRed||0),v=>'−'+pc(v)],['Pneuma Gain',0,fx.pn||0,fx.pn||0,pc]];
+  const relp=(base,add)=>base>0&&add?' ('+sg(add)+Math.round(add/base*100)+'%)':'';
+  const sets=Object.entries(fx.sets||{});
+  return h('div',{class:'ssheet'},h('div',{class:'ss-head'},h('span',null,'Stat'),h('span',null,'Base'),h('span',null,'Bonus'),h('span',null,'Total')),
+    ...rows.filter(r=>r[0]==='HP'||r[0]==='ATK'||r[0]==='DEF'||r[0]==='Crit Rate'||r[0]==='Crit DMG'||r[0]==='Essence'||r[0]==='Attack Speed'||r[2]).map(([k,base,add,tot,f])=>h('div',{class:'ss-row'+(add?' up':'')},h('b',null,k),h('span',null,f(base)),
+      h('span',{class:'ss-add'},add?sg(add)+f(add)+(['HP','ATK','Essence'].includes(k)?relp(base,add):''):'—'),h('span',{class:'ss-tot'},f(tot)))),
+    sets.length?h('div',{class:'ss-sets'},...sets.map(([k,n])=>h('div',{class:'fsetrow',style:'--el:'+FSETS[k].col},h('span',{class:'pc'},n+'-PC'),h('span',null,h('b',null,FSETS[k].name+' '),FSETS[k].t2+(n>=3?' · '+FSETS[k].t3:''))))):null,
+    fx.fullChart?h('p',{class:'note',style:'margin:6px 0 0;color:#FFD166'},'✦ Full Chart: +5% ATK and HP, +2% DEF (included above)'):null,
+    h('p',{class:'note',style:'margin:6px 0 0;opacity:.7'},'Base = level, milestones and Resonance. Bonus = fragments and sets. Team buffs in battle come on top.'));}
 function meteorize(d,c){if(d&&d.el&&d.el===SIGN_EL[meteorSign()]){c.classList.add('meteor-card');c.append(h('span',{class:'mbadge'},h('i',null,'☄'),' METEOR · '+SIGN_GLYPH[meteorSign()]+' '+meteorSign()));}return c;}
 function showBattleMenu(party,tab){
   state='title';room=null;tab=tab||(dailyDone()?'rifts':'daily');
@@ -8693,7 +8716,8 @@ function showBuilds(back){let skSel='basic';
           h('div',{class:'sc-role'},c.role),
           h('div',{class:'sc-lv'},h('b',null,'Lv '+cs.lvl),h('span',null,'/ '+MAX_LVL),h('div',{class:'sc-xp'},h('i',{style:'width:'+(cs.lvl<MAX_LVL?Math.round(cs.xp/xpNeed(cs.lvl)*100):100)+'%'}))),
           h('div',{class:'sc-pills'},pill('☉',sun),pill('☽',moon),pill('↑',ris||'—')),
-          h('div',{class:'sc-stats'},pill('HP',m.maxHp),pill('ATK',m.atk),pill('DEF',Math.round(m.def*100)+'%'),pill('ESS',m.ess||0),pill('SPD',c.aspd.toFixed(1)+'/s'))));
+          h('div',{class:'sc-stats'},pill('HP',m.maxHp),pill('ATK',m.atk),pill('DEF',Math.round(m.def*100)+'%'),pill('CRIT',Math.round(((m.bfx&&m.bfx.crit)||0)*1000)/10+'%'),pill('CDMG',Math.round((1+((m.bfx&&m.bfx.cdmg)||0))*100)+'%'),pill('ESS',m.ess||0),pill('SPD',(c.aspd*(1+((m.bfx&&m.bfx.aspd)||0))).toFixed(1)+'/s')),
+          h('button',{class:'btn small ss-open',type:'button',onclick:()=>{const ov=h('div',{class:'ss-ov',onclick:e=>{if(e.target===ov)ov.remove();}},h('div',{class:'ss-box'},h('div',{class:'ss-title'},h('b',null,nameOf(cid)+' · Stats'),h('button',{class:'bv-x',type:'button',onclick:()=>ov.remove()},'×')),statSheet(cid)));document.body.append(ov);}},ico('up'),' All stats')));
     }
     function skillsView(){
       const mp=cs.mp|0,K=c.kit,mm=makeMember(cid),atk=mm.atk,w=ROLE_W[c.roleKey],L=cs.lvl,KI=KIT_INFO[cid]||{};
