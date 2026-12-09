@@ -4103,10 +4103,12 @@ function initMission(def){
       m.goals=[{go:{x:W*0.33,y:H*0.28},t:'Follow the light'},{go:{x:W*0.56,y:H*0.74},t:'Follow the light'},{push:1,t:'Push the falling beam away from Tessa'},{go:{x:AX1-40,y:H*0.4},t:'Reach the light'}];
     } else {
       m.exit={x:AX0+40,y:H/2,r:44};p.x=AX0+70;
-      for(let i=0;i<9;i++)m.fires.push({x:rr(W*0.3,W*0.9),y:rr(AY0+40,AY1-40),r:rr(22,38)});
+      if(M.lucas){m.people.push({x:W*0.86,y:H*0.52,got:false,safe:false,who:'Lucas'});
+        for(let i=0;i<14;i++){const x=rr(W*0.25,W*0.8),y=rr(AY0+30,AY1-30);if(Math.hypot(x-p.x,y-p.y)>70&&Math.hypot(x-W*0.86,y-H*0.52)>60)m.fires.push({x,y,r:rr(20,34)});}}
+      else for(let i=0;i<9;i++)m.fires.push({x:rr(W*0.3,W*0.9),y:rr(AY0+40,AY1-40),r:rr(22,38)});
       for(let i=0;i<60&&m.people.length<(M.civ||3);i++){const x=rr(W*0.55,W*0.92),y=rr(AY0+40,AY1-40);if(free(x,y,10))m.people.push({x,y,got:false,safe:false});}
       for(let i=0;i<60&&m.solids.length<10;i++){const x=rr(W*0.25,W*0.9),y=rr(AY0+30,AY1-30);if(free(x,y,10)&&m.people.every(q=>Math.hypot(q.x-x,q.y-y)>40))m.solids.push({x,y,r:rr(7,11),deb:1,rot:R()*TAU,k:Math.floor(R()*3)});}
-      m.goals=[{civ:1,t:'Carry people out of the fire'}];
+      m.goals=[{civ:1,t:M.lucas?'Get Lucas out through the kitchen door':'Carry people out of the fire'}];
     }
   } else if(M.type==='escort'){
     m.path=[[AX0+70,H*0.7],[W*0.28,H*0.42],[W*0.5,H*0.62],[W*0.72,H*0.38],[AX1-50,H*0.5]].map(([x,y])=>({x,y}));
@@ -4186,6 +4188,7 @@ function updateMission(dt){
   const g=m.goals[m.gi];
   if(m.type==='frozen'){
     if(m.timer){m.timer-=dt;if(m.timer<=0){m.timer=0;m.partial=m.saved<(m.M.civ||0);finishRoom(true,m.partial?'TIME':'CLEAR');return;}}
+    if(m.M.lucas)for(const f of m.fires){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy)||1,mn=f.r*0.8+p.r;if(d<mn){p.x=f.x+dx/d*mn;p.y=f.y+dy/d*mn;if(!m.burnT||T-m.burnT>1.2){m.burnT=T;addText(p.x,p.y-30,'TOO HOT',C.sun||'#FF9A4A',10);}}}
     if(m.beam&&g&&!g.go&&g.push){const b=m.beam,d=dist(b,p),mn=b.r+p.r;if(d<mn){const dx=b.x-p.x,dy=b.y-p.y,l=Math.hypot(dx,dy)||1;b.x=p.x+dx/l*mn;b.y=p.y+dy/l*mn;b.x=clamp(b.x,AX0+b.r,AX1-b.r);b.y=clamp(b.y,AY0+b.r,AY1-b.r);if(rand()<0.3)part(b.x,b.y,rr(-20,20),rr(-20,20),0.3,C.moon,2);}
       if(Math.hypot(b.x-m.tessa.x,b.y-m.tessa.y)>78){m.gi++;sfx('bless');addText(b.x,b.y-24,'SAFE',C.gold,12,{life:1});burstParts(b.x,b.y,C.moon,16,140);}}
     else if(g&&g.go){if(Math.hypot(g.go.x-p.x,g.go.y-p.y)<28){m.gi++;sfx('spark');burstParts(g.go.x,g.go.y,C.gold,14,120);}}
@@ -4279,7 +4282,7 @@ function drawMission(c){
     c.save();c.translate(s.x,s.y-6+Math.sin(s.rot)*2);c.rotate(s.rot);c.fillStyle='rgba(0,0,0,0.2)';c.fillRect(-s.r,s.r+6,s.r*2,2);
     c.fillStyle=s.k===0?'#8A9AB8':s.k===1?'#A9B6CF':'#7887A6';c.fillRect(-s.r*0.8,-s.r*0.6,s.r*1.6,s.r*1.2);c.fillStyle='#5E6A82';c.fillRect(-s.r*0.8,-s.r*0.6,s.r*1.6,2);c.restore();}
   if(m.beam){const b=m.beam;c.fillStyle='rgba(0,0,0,0.25)';ell(c,b.x,b.y+30,30,5);c.fill();c.save();c.translate(b.x,b.y);c.rotate(0.3);c.fillStyle='#7E8BA6';c.fillRect(-34,-6,68,12);c.fillStyle='#5E6A82';c.fillRect(-34,-6,68,3);c.fillRect(-34,3,68,3);c.restore();}
-  for(const q of m.people)if(!q.safe&&q!==m.carry)drawNPC(c,q.x,q.y,{frozen:true,col:'#C96F4A'});
+  for(const q of m.people)if(!q.safe&&q!==m.carry){drawNPC(c,q.x,q.y,{frozen:true,col:q.who?'#5B6E96':'#C96F4A'});if(q.who){c.fillStyle=alpha(C.gold,0.6+0.4*Math.sin(T*5));c.font='bold 10px sans-serif';c.textAlign='center';c.fillText(q.who.toUpperCase(),q.x,q.y-30);}}
   const g=m.goals[m.gi];
   if(g&&g.go){drawVoice(c,g.go.x,g.go.y,T,1,true);}
   else if(g&&g.push&&m.beam){drawVoice(c,m.beam.x+50,m.beam.y-30,T,0.7,true);c.strokeStyle=alpha(C.gold,0.5+0.4*Math.sin(T*6));c.lineWidth=2;circ(c,m.beam.x,m.beam.y,m.beam.r+8);c.stroke();}
@@ -4809,6 +4812,8 @@ addMission('cloak_hold',{type:'fight',name:'Midnight',place:'St. Hesper’s Orph
 addMission('lucas_alone',{type:'fight',name:'Forgotten Memory',place:'St. Hesper’s · the roof',theme:'orphanage',party:['lucan'],lvl:2,kills:20,max:4,
   pool:['collector','gossip','gossip'],memory:['Bread, still warm. Someone laughing with his mouth full.','Someone counting to sixty under a blanket. Out loud. For him.','Smoke. A hand that won’t let go.'],
   brief:'A Vice that carries pieces of you. Stay at range. Every memory it drops makes you stronger.'});
+addMission('kitchen',{type:'frozen',kid:1,lucas:1,name:'The Kitchen Fire',place:'St. Hesper’s kitchen · eleven years ago',theme:'orphanage',party:['kairos'],lvl:1,timer:30,noFail:true,civ:1,
+  brief:'The fire has stopped. Reach Lucas, take his hand, and get him out the kitchen door before the minute runs out.'});
 addMission('morning',{type:'walk',kid:1,name:'The Morning After',place:'St. Hesper’s, eleven years ago',theme:'orphanage',party:['lucan'],lvl:1,count:false,
   brief:'The morning after the fire. A carriage is waiting at the gate.',goal:'Your bag · the window · the carriage',start:[0.1,0.7],
   hint:m=>{const n=m.npcs.filter(x=>x.need&&!x.done).length;return n?'':'';},
@@ -7121,8 +7126,7 @@ const CH1_SEQ=[
       ['theo','I’ve been waiting six years for something weird enough to prove I’m not crazy.'],
       ['theo','One more thing. The Seam on my scope grew a hand’s width at 9:04. Right when the minute went missing.'],
       ['th','“Every time I hold the minute, the sky tears a little more.” I didn’t think it meant a hand’s width.'],
-      ['theo','What?'],
-      ['kairos','Nothing. Later.']],{...NIGHT,mus:'tense'}),
+      ],{...NIGHT,mus:'tense'}),
     pn('hospital',[['noemi',0.36,0.66,1],['theo',0.5,0.66,-1],['kairos',0.64,0.7,-1],['ines',0.78,0.7,-1]],[
       ['kairos','Three rifts in one day. That’s never happened, right?'],
       ['ines','Not inside the walls. Not in my lifetime.'],
@@ -7141,19 +7145,14 @@ const CH1_SEQ=[
   {cut:[
     pn('hospital',[['noemi',0.45,0.7,1],['theo',0.55,0.7,-1]],[
       ['n','The rift closes. Every patient is still in their bed.'],
-      ['noemi','You enjoyed that.'],
-      ['theo','Parts of it.'],
-      ['noemi','Me too. Don’t tell anyone.']],{...NIGHT,mus:'warm'})]},
+      ],{...NIGHT,mus:'warm'})]},
   {mission:'ward'},
   {cut:[
     pn('hospital',[['theo',0.3,0.7,1],['kairos',0.44,0.7,1],['noemi',0.6,0.7,-1],['ines',0.74,0.7,-1],['bram',0.18,0.7,1]],[
       ['theo','Sixty seconds, everywhere, and the centre was you. I can measure where. I can’t tell you why.'],
       ['theo','But the Concord Office keeps every clock log in Meridian. And every birth chart.'],
-      ['theo','If your chart says anything about this, it’s there.'],
       ['kairos','I’ve never seen my chart. Nobody ever showed me mine.'],
       ['ines','And they’ll want to see him.'],
-      ['kairos','Is that bad?'],
-      ['ines','I don’t know yet. That’s why I’m coming.'],
       ['theo','Also. You need a job? I need an assistant who remembers where I put things. You found the minute faster than I did.'],
       ['kairos','…Does it pay?'],
       ['theo','In money. Mostly real.'],
@@ -7168,8 +7167,6 @@ const CH1_SEQ=[
       ['kairos','Somebody has to.',{if:'c_earnest'}],
       ['n','Theo digs in his bag and comes up with two brass boxes the size of prayer books, each with a little key on top.'],
       ['theo','Tickers. One for you, one for me. They tap down the speaking-horn wires. Short messages. Slow ones.'],
-      ['noemi','You built these for the Festival so you could find me in the crowd.'],
-      ['theo','I built them because I was bored. The Festival thing is a coincidence.'],
       ['noemi','Tomorrow. Everyone sleeps first. That’s a prescription.']],{...NIGHT,mus:'warm'})]},
   {leave:'noemi'},
 
@@ -7207,7 +7204,7 @@ const CH1_SEQ=[
       ['lucan','Do I know you?'],
       ['?',[
         {t:'We shared a room for nine years.',f:'c_truth',r:[['lucan','Everyone in this building has a story about knowing the Chancellor’s son.'],['kairos','You used to steal bread and blame the cat.'],['lucan','How charming.'],['kairos','There wasn’t a cat.']]},
-        {t:'…No. Sorry. Wrong person.',f:'c_lie',r:[['lucan','Clearly.'],['th','It hurts more to say it than I thought it would.']]}],'He really doesn’t remember me.'],
+        {t:'…No. Sorry. Wrong person.',f:'c_lie',r:[['lucan','Clearly.'],]}],'He really doesn’t remember me.'],
       ['lucan','What happened to your hands?'],
       ['kairos','A kitchen fire. A long time ago. I pulled someone out.'],
       ['lucan','How heroic.'],
@@ -7221,16 +7218,13 @@ const CH1_SEQ=[
       ['n','His eyes go to Kairos’s collar, pulled open in the scuffle. To the clock-shaped mark on his chest.'],
       ['marr','Dr. Ezekiel Marr. The Institute. I study Vices, and what they leave behind in people.'],
       ['marr','St. Lucia’s couldn’t tell you what’s wrong with you. I can.'],
-      ['marr','A consultation. This afternoon, if you like. No queue.'],
-      ['kairos','…You know what this is?'],
-      ['marr','I know what it isn’t. That’s further than anyone else has got.'],
       ['ines','We’ll wait for Mr. Lark.'],
       ['marr','Of course. Though I leave in five minutes, and I’m not back for a month.'],
       ['th','Twenty years of not knowing. He says it like he’s holding the answer behind his back.'],
       ['kairos','I’m going.'],
       ['ines','You’re not under arrest. I can’t stop you.'],
       ['ines','I don’t like how fast he smiles.'],
-      ['marr','Sergeant. A pleasure.']],{mus:'tense'}),
+      ],{mus:'tense'}),
     pn('office',[['theo',0.3,0.7,1,{moving:1}],['bram',0.46,0.7,-1],['ines',0.58,0.7,-1]],[
       ['theo','Clock report filed, witness statement filed, nobody arrested me. Where’s Kairos?'],
       ['bram','He went with a doctor. A Dr. Marr. He said he could help.'],
@@ -7242,7 +7236,6 @@ const CH1_SEQ=[
       ['n','The Institute gate. Bronze, closed, and very polite.'],
       ['iporter','The patient signed in voluntarily. Visiting is by appointment.'],
       ['bram','I could open it.'],
-      ['n','Bram moves for the gate. Agnes grabs his arm.'],
       ['ines','Not here. We fight Institute guards at the Institute gate, we all go to a cell, and nobody gets him out.'],
       ['theo','Then we find another way in.']],{mus:'sorrow'})]},
 
@@ -7252,7 +7245,7 @@ const CH1_SEQ=[
       ['th','White tiles. Glass tanks full of smoky crystals. Very clean, very quiet.'],
       ['marr','Sit anywhere. I need ten minutes with the Council’s paperwork, and then you have my full attention.'],
       ['marr','Dess will keep you company. My daughter. Dess, don’t bore him.'],
-      ['n','The young woman at the console doesn’t look up.']],{cap:'The Institute. Third sub-level. That afternoon.',mus:'tense'})]},
+      ],{cap:'The Institute. Third sub-level. That afternoon.',mus:'tense'})]},
   {mission:'lab_wait'},
   {cut:[
     pn('lab',[['kairos',0.45,0.7,1,{hurt:1}],['npc',0.6,0.68,-1,{col:MARRC}],['dess',0.76,0.7,-1]],[
@@ -7262,7 +7255,7 @@ const CH1_SEQ=[
       ['dess','His heart rate is one-forty. If we go in now the reading’s useless, it’ll be all adrenaline—'],
       ['marr','In the lab you speak when the numbers are interesting, Dess.'],
       ['dess','…These are interesting.'],
-      ['th','He doesn’t answer that. She doesn’t take it back.']],{mus:'tense'}),
+      ],{mus:'tense'}),
     pn('lab',[['kairos',0.45,0.7,1,{hurt:1}],['npc',0.58,0.68,-1,{col:MARRC}],['dess',0.76,0.7,-1]],[
       ['marr','Relax. This won’t hurt.'],
       ['kairos','It hurts.'],
@@ -7285,8 +7278,6 @@ const CH1_SEQ=[
       ['dess','…'],
       ['dess','My mother called me that.'],
       ['marr','Every mother in Meridian says “little star,” Dess. Put it back on the shelf.'],
-      ['dess','The resonance doubles every time the clock ticks. No— it isn’t the clock. It’s syncing to his pulse.'],
-      ['marr','There. Now the numbers are interesting.'],
       ['th','He took the core away from her very fast. Faster than he does anything else.'],
       ['th','She watched which shelf he put it on.'],
       ['marr','Let’s see if it’s you or the crystal. Three cores, Mr…. Kairos. Hold the one that feels warm.']],{...NIGHT,fx:'flash',mus:'sorrow'})]},
@@ -7303,10 +7294,8 @@ const CH1_SEQ=[
     pn('lab',[['kairos',0.45,0.7,1,{hurt:1}],['npc',0.6,0.68,-1,{col:MARRC}],['dess',0.76,0.7,-1]],[
       ['n','The white room comes back. The core in his hand is cold and dark.'],
       ['kairos','There was a kitchen. A man. He was going to be back by supper.'],
-      ['th','I can still see the drawing. The sun had a face.',{if:'g7_seen'}],
       ['n','Marr’s pen has stopped.'],
       ['marr','You went inside it.'],
-      ['marr','Nobody goes inside it. We read them. We listen. Nobody goes in.'],
       ['dess','Doctor. The cabinet.'],
       ['n','Every core in the cabinet is pulsing now. In time with his heart. The glass cracks from the top down.']],{...NIGHT,fx:'shake',mus:'disaster'})]},
   {mission:'containment'},
@@ -7314,10 +7303,8 @@ const CH1_SEQ=[
     pn('lab',[['kairos',0.45,0.7,1,{hurt:1}],['npc',0.62,0.68,-1,{col:MARRC}],['dess',0.78,0.7,-1]],[
       ['n','The last Vice comes apart into smoke and a new, small core. The alarms wind down.'],
       ['n','Marr was behind the observation glass the whole time. He hasn’t stopped writing.'],
-      ['marr','Remarkable. Truly.'],
       ['marr','Change the order, Dess. Not a consultation. Observation, retained indefinitely.'],
       ['marr','Transfer him to the retention wing tonight. Twenty-three fifteen, once the night shift has signed in.'],
-      ['dess','Retained indefinitely.'],
       ['dess','He came in for a consultation. He walked in.'],
       ['marr','And the numbers are interesting. Write it up.'],
       ['th','She writes it. Her pen stops on the word “retained.” I watch her read it twice.'],
@@ -7325,7 +7312,6 @@ const CH1_SEQ=[
     pn('lab',[['dess',0.5,0.7,1]],[
       ['n','Later. The lab is dark. Dess stands at the shelf where Marr put the gold core.'],
       ['n','She takes a blank from the drawer. Same size. Same weight. No song.'],
-      ['n','She puts the blank on the shelf.'],
       ['n','She puts the gold core in her coat, and buttons it.'],
       ['dess','…Little star.']],{...NIGHT,focus:[0.5,0.55],zoom:0.12,mus:'sorrow'})]},
 
@@ -7370,10 +7356,7 @@ const CH1_SEQ=[
     pn('orphanage',[['kairos',0.44,0.72,1,KID],['lucan',0.56,0.72,-1,KID]],[
       ['kidl','If Sister Agathe catches us, we say the cat did it.'],
       ['kidk','There isn’t a cat.'],
-      ['kidl','Then she can’t prove it wasn’t the cat.'],
-      ['kidk','That’s the worst plan I’ve ever heard.'],
-      ['kidl','You say that about all my plans.'],
-      ['kidk','Because I remember all of them.']],{...NIGHT,cap:'Eleven years ago. The night before Adoption Day.',mus:'warm'}),
+      ],{...NIGHT,cap:'Eleven years ago. The night before Adoption Day.',mus:'warm'}),
     pn('orphanage',[['kairos',0.44,0.72,1,{...KID,moving:1}],['lucan',0.58,0.74,-1,{...KID,fall:1}]],[
       ['n','A lamp tips over. The kitchen curtains catch.'],
       ['kidl','Kairos— the door’s stuck— I can’t—'],
@@ -7383,6 +7366,7 @@ const CH1_SEQ=[
       ['n','The flames hang still like paper cutouts. The smoke stops in the air. Only one boy is still moving.'],
       ['kidk','That sound again… tick, tick, tick. Not now. Please, not now.'],
       ['kidk','…Okay. Whatever this is, it’s helping. Lucas, give me your hand. Don’t let go.']],{...FROZEN,fire:1})]},
+  {mission:'kitchen'},
   {mission:'morning'},
   {cut:[
     pn('orphanage',[['lucan',0.5,0.72,1,KID]],[
@@ -7397,14 +7381,12 @@ const CH1_SEQ=[
       ['lucan','When I woke up he was just… gone. I thought that’s what growing up felt like.']],{...NIGHT,fx:'flash',mus:'sorrow'}),
     pn('orphanage',[['lucan',0.5,0.7,1]],[
       ['n','The roof of St. Hesper’s. The core in his hand has gone cold.'],
-      ['lucan','And eleven years of being someone else’s son, which I also remember perfectly well.'],
       ['lucan','I said I’d come back.',{if:'c_lucas_door'}],
       ['lucan','I walked past his window.',{if:'lucas_walked'}],
       ['lucan','He’s at the Institute. Marr has him.']],{...NIGHT,mus:'sorrow'}),
     pn('office',[['lucan',0.45,0.7,1]],[
       ['n','The Concord Office again, past nine. His clearance opens the transfer register.'],
       ['n','“Subject K. Order of Dr. E. Marr: observation, retained indefinitely. Transfer to the retention wing, 23:15, after night sign-in.”'],
-      ['lucan','Retained indefinitely.'],
       ['n','He takes a courier pass from the drawer and signs it. Under his own name, in ink, where anyone could read it.'],
       ['lucan','Twenty-three hundred, courier lift. That gives me fifteen minutes before they move him.'],
       ['th','Eleven years without an error. This is the first one, and I’m signing it.']],{...NIGHT,cap:'21:30.',mus:'tense'})]},
@@ -10538,7 +10520,7 @@ function drawPlayer(){
   const KAp=ANIMS[p.id]&&!cloakMode()?kanOf(p):null,KAw=KAp?(ANIMS[p.id][KAp.k](KAp.f).wy||0):0,sc0=room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2;
   const vicCam=VIC&&state==='between';
   if(vicCam){}else if(cloakMode()){drawCloakOrbs(c);drawCloak(c,p.x,p.y,p.face||1,T,{moving:p.moving&&p.dodgeT<=0});}else
-  drawCharOutlined(c,p.id,p.x,p.y+KAw,{kan:KAp,dir:(p.kanDir=Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side'),unarmed:!!(room&&room.m&&room.m.M&&room.m.M.type==='walk'),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
+  drawCharOutlined(c,p.id,p.x,p.y+KAw,{kan:KAp,dir:(p.kanDir=Math.abs(p.fy||0)>Math.abs(p.fx||0)*1.15?((p.fy||0)>0?'down':'up'):'side'),unarmed:!!(room&&room.m&&room.m.M&&(room.m.M.type==='walk'||room.m.M.kid)),face:p.face,moving:p.moving&&p.dodgeT<=0,alpha:blink?0.4:1,flash:p.flash>0,scale:room&&room.m&&room.m.M&&room.m.M.kid?0.86:1.2,lunge:clamp(1-(T-(p.lastAtkT??-9))/0.16,0,1),
     hurt:p.flash>0?clamp(p.flash/0.15,0,1):0,ult:p.ultT>0,roll:p.dodgeT>0?1-p.dodgeT/0.17:0,pop:clamp(1-(T-(p.swapAt??-9))/0.22,0,1)});
   if(KAp)kanFx(c,p,p.kan||{t0:0},ANIMS[p.id][KAp.k](KAp.f),sc0);
 }

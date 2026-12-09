@@ -123,7 +123,9 @@ ok(JSON.stringify(await E(()=>__sf.team().members.map(m=>m.id)))==='["lucan"]','
 let maxBuff=0;for(let i=0;i<40&&await E(()=>__sf.st())==='play';i++){await E(()=>__sf.kill());await p.waitForTimeout(350);maxBuff=Math.max(maxBuff,await E(()=>__sf.team()?__sf.team().atkBuffV||0:0));}
 ok(maxBuff>=0.29,'each returning memory makes him stronger (attack buff reached +'+Math.round(maxBuff*100)+'%)');
 await p.waitForTimeout(1500);
-s=await advance();ok(s&&s.m==='walk'&&await E(()=>__sf.m().M.name)==='The Morning After','the fire, then the playable morning after');
+s=await advance();ok(s&&await E(()=>__sf.room().def.mission)==='kitchen','the fire is playable: young Kairos carries Lucas out');
+await shot('r9_kitchen');await E(async()=>{const m=__sf.room().m,P=__sf.p(),q=m.people[0];P.x=q.x;P.y=q.y;await new Promise(r=>setTimeout(r,300));P.x=m.exit.x;P.y=m.exit.y;});await p.waitForTimeout(1500);
+s=await advance();ok(s&&s.m==='walk'&&await E(()=>__sf.m().M.name)==='The Morning After','then the playable morning after');
 ok(await E(()=>__sf.m().M.kid)===1,'…as nine-year-old Lucas');
 await shot('r9_morning');await completeWalk();
 s=await advance({choose:[/Knock on the glass/],until:/^Scene 9\.5/});
