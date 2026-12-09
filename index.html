@@ -707,6 +707,18 @@ body{font-weight:600}
 /* compact fragment tiles */
 .fbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px}
 .elchips{display:inline-flex;gap:3px;flex-wrap:wrap;max-width:100%}.elchip.setchip{padding:2px 3px!important;min-width:0}.elchip.setchip .gem{width:24px;height:24px}.fbar{flex-wrap:wrap;row-gap:6px}
+.meteor{position:relative;overflow:hidden;animation:mtIn .6s cubic-bezier(.2,1.4,.4,1) both;}
+.meteor .mstreak{position:absolute;top:-30px;left:var(--x);width:3px;height:46px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,0),#FFE7A0 70%,#fff);transform:rotate(-35deg);opacity:0;animation:mtFall 1.1s ease-in var(--d) 2 both;pointer-events:none}
+.meteor .mstreak::after{content:'';position:absolute;bottom:-3px;left:-3px;width:9px;height:9px;border-radius:50%;background:#FFF6D8;box-shadow:0 0 10px 4px #FFD166}
+.meteor .mi{animation:mtPulse 1.6s ease-in-out infinite}
+@keyframes mtIn{0%{transform:translateY(-18px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
+@keyframes mtFall{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}15%{opacity:1}100%{opacity:0;transform:translate(-120px,170px) rotate(-35deg)}}
+@keyframes mtPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #FFD166)}50%{transform:scale(1.15);filter:drop-shadow(0 0 6px #FFD166)}}
+.bm-card.meteor-card{box-shadow:0 0 0 2px #FFD166,0 0 18px rgba(255,209,102,.45);animation:mcGlow 2.4s ease-in-out infinite}
+.bm-card .mbadge{position:absolute;top:36px;right:8px;z-index:3;font:900 10px var(--f-ui);letter-spacing:.08em;color:#2A1B10;background:linear-gradient(90deg,#FFE7A0,#FFD166);padding:3px 8px;border-radius:999px;box-shadow:0 0 10px rgba(255,209,102,.7);animation:mbIn .5s .35s cubic-bezier(.2,1.6,.4,1) both}
+.bm-card .mbadge i{font-style:normal}
+@keyframes mbIn{0%{transform:scale(0) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes mcGlow{0%,100%{box-shadow:0 0 0 2px #FFD166,0 0 12px rgba(255,209,102,.35)}50%{box-shadow:0 0 0 2px #FFE7A0,0 0 24px rgba(255,209,102,.7)}}
 .meteor{display:flex;gap:10px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1.5px solid #FFD166;background:linear-gradient(90deg,rgba(255,209,102,.18),rgba(120,90,200,.12))}.meteor .mi{font-size:24px;line-height:1}.meteor b{color:#FFD166}.meteor span{display:block;font-size:12px;opacity:.9}
 .elchip{min-width:34px;height:30px;padding:0 8px;border-radius:999px;border:2px solid var(--ink-line);background:#FFF8E6;color:var(--ink);font:800 11px var(--f-ui);display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 .elchip .ic{font-size:15px;color:var(--el,var(--ink))}
@@ -8115,6 +8127,7 @@ function showPartySelect(mode,tab){
   render();
   openOverlay(wrap,'mode-select');
 }
+function meteorize(d,c){if(d&&d.el&&d.el===SIGN_EL[meteorSign()]){c.classList.add('meteor-card');c.append(h('span',{class:'mbadge'},h('i',null,'☄'),' METEOR · '+SIGN_GLYPH[meteorSign()]+' '+meteorSign()));}return c;}
 function showBattleMenu(party,tab){
   state='title';room=null;tab=tab||(dailyDone()?'rifts':'daily');
   const prefs=loadPrefs();let lvl=[0,1,3].includes(prefs.bless)?prefs.bless:0;
@@ -8148,12 +8161,12 @@ function showBattleMenu(party,tab){
     body=h('div',null,
       h('div',{class:'row',style:'margin:0 0 6px'},h('span',{class:'seglabel'},'Tier'),seg([1,2,3],t,['I','II','III'],v=>battleSel.tier=v),
         h('span',{class:'seglabel',style:'margin-left:8px'},'Recommended Lv '+TT.rec+' · your party Lv '+avg)),
-      (()=>{const ms=meteorSign(),el=SIGN_EL[ms];return h('div',{class:'meteor'},h('span',{class:'mi'},'☄'),h('div',null,h('b',null,'Meteor Shower today: '+SIGN_GLYPH[ms]+' '+ms),
+      (()=>{const ms=meteorSign(),el=SIGN_EL[ms];return h('div',{class:'meteor'},...[0,1,2,3,4].map(i=>h('i',{class:'mstreak',style:'--d:'+(i*0.18)+'s;--x:'+(12+i*19)+'%'})),h('span',{class:'mi'},'☄'),h('div',null,h('b',null,'Meteor Shower today: '+SIGN_GLYPH[ms]+' '+ms),
         h('span',null,ms+' fragments come out ★★★ Radiant more often. '+ms+' is a '+el+' sign: the '+el+' rift drops it.'),h('span',null,'Radiant pity: '+(save.pity|0)+' / 10 rift clears (the 10th is a sure Radiant).')));})(),
       h('p',{class:'serpent'},h('b',null,'Today’s rift condition: '),riftMod().t),
       h('div',{class:'choices'},...RIFTS.map(id=>{const d=ROOMS[id];
-        return card(d.drop+' · '+stars(starKey(id,t)),d.name,d.ruleText,(d.el?'Drops '+t+' '+d.el+' Fragment'+(t>1?'s':'')+(t===3?' · best Star-born odds':''):d.mech==='xp'?'Up to '+Math.round(62.5*t)+' Memories':d.mech==='drill'?'+'+[0,4,7,10][t]+' Skill Mastery each':'Up to '+45*t+' Stardust')+' · par '+RIFT_PAR[id]+'s'+(t>=2&&RIFT_BOSS[id]?' · Boss: '+RIFT_BOSS[id].name:''),
-          ()=>startBattle(party,id,0,{tier:t}),d.theme);})));
+        return meteorize(d,card(d.drop+' · '+stars(starKey(id,t)),d.name,d.ruleText,(d.el?'Drops '+t+' '+d.el+' Fragment'+(t>1?'s':'')+(t===3?' · best Star-born odds':''):d.mech==='xp'?'Up to '+Math.round(62.5*t)+' Memories':d.mech==='drill'?'+'+[0,4,7,10][t]+' Skill Mastery each':'Up to '+45*t+' Stardust')+' · par '+RIFT_PAR[id]+'s'+(t>=2&&RIFT_BOSS[id]?' · Boss: '+RIFT_BOSS[id].name:''),
+          ()=>startBattle(party,id,0,{tier:t}),d.theme));})));
   } else if(tab==='boss'){
     const df=battleSel.diff,wk=Math.floor(Date.now()/604800000),done=save.bossWeek&&save.bossWeek[df]===wk;
     body=h('div',null,
