@@ -431,6 +431,13 @@ html{background:var(--void);min-height:100lvh}
 .detail .top{display:flex;gap:12px;align-items:center}
 .detail .main-stat{display:flex;align-items:center;gap:8px;font:700 20px var(--f-display);padding:6px 8px;background:var(--el-bg,rgba(27,26,46,.06));border-radius:2px}
 .detail .main-stat small{font:600 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-left:auto}
+.fstars,.fsets{display:flex;flex-direction:column;gap:5px;margin:2px 0 6px}
+.fstar{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font:600 13px var(--f-ui)}
+.fstar .fs-ic{color:#FFD166}.fstar b{font:800 13px var(--f-ui);letter-spacing:.01em}
+.fs-rolls{margin-left:auto;display:flex;gap:3px}.fs-rolls i{font:800 9px var(--f-ui);font-style:normal;width:16px;height:16px;border-radius:4px;display:grid;place-items:center;color:#14101C}
+.fs-rolls i.r0{background:#8E8A9A}.fs-rolls i.r1{background:#7FC8F0}.fs-rolls i.r2{background:#FFD166;box-shadow:0 0 6px rgba(255,209,102,.7)}
+.fsetrow{display:flex;align-items:flex-start;gap:9px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid var(--el,#FFD166);font:500 13px/1.35 var(--f-ui)}
+.fsetrow .pc{flex:none;font:900 10px var(--f-ui);letter-spacing:.08em;padding:3px 7px;border-radius:999px;background:var(--el,#FFD166);color:#14101C;margin-top:1px}
 .trait{display:grid;grid-template-columns:22px 1fr;gap:0 6px;align-items:start;padding:3px 0}
 .trait .ic{color:var(--el);font-size:17px;margin-top:2px}
 .trait b{font:700 14px var(--f-display);display:block}.trait span{font:12px/1.35 var(--f-form);color:var(--ink-soft)}
@@ -8590,10 +8597,9 @@ function showBuilds(back){let skSel='basic';
             eq?h('span',{class:'chip on'},'On '+nameOf(eq)):null))),
         h('div',{class:'main-stat'},ico(STAT_ICON[f.slot]),statTxt(B.k,r.baseV)+' · '+statTxt(f.main,r.mainV),h('small',null,'for '+nameOf(cid))),
         h('div',{class:'sect',style:'margin-top:6px'},ico('star'),'Stars ('+(f.subs||[]).length+' / '+RANK_MAXSUB[f.rar]+')'),
-        ...(f.subs||[]).map(q=>h('div',{class:'trait'},h('span',{class:'ic'},'✦'),h('div',null,h('b',null,statTxt(q.k,q.v)),h('span',null,'Rolls: '+q.g.map(g=>['low','mid','HIGH'][g]).join(' · '))))),
+        h('div',{class:'fstars'},...(f.subs||[]).map(q=>h('div',{class:'fstar'},h('span',{class:'fs-ic'},'✦'),h('b',null,statTxt(q.k,q.v)),h('span',{class:'fs-rolls',title:'Roll quality: low / mid / high'},...q.g.map(g=>h('i',{class:'r'+g},['L','M','H'][g])))))),
         h('div',{class:'sect'},ico('team'),'Set · '+S.name+' ('+S.for+')'),
-        h('div',{class:'trait'},h('div',null,h('b',null,'2 pieces'),h('span',null,S.t2))),
-        h('div',{class:'trait'},h('div',null,h('b',null,'3 pieces'),h('span',null,S.t3))),
+        h('div',{class:'fsets'},h('div',{class:'fsetrow'},h('span',{class:'pc'},'2-PC'),h('span',null,S.t2)),h('div',{class:'fsetrow'},h('span',{class:'pc'},'3-PC'),h('span',null,S.t3))),
         (()=>{const w=fitWhy(f,cid),ft=w.fit,b=bestFor(f);return h('div',{class:'fitbox t'+ft.tier},ico(ft.tier===2?'star':ft.tier?'check':'team'),h('div',null,h('b',null,FIT_NAME[ft.tier]+' for '+nameOf(cid)),w.text,
           b.id!==cid&&b.tier>ft.tier?h('span',{class:'alt'},'Better on '+nameOf(b.id)+'.'):null));})(),
         h('div',{class:'sect'},ico('up'),'Actions'),
