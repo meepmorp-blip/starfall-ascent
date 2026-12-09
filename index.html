@@ -7092,10 +7092,7 @@ const CH1_SEQ=[
       ['n','St. Lucia’s Hospital, east ward. Every bed is full. Half the city came in short of breath after the stopped minute.'],
       ['noemi','Pulse normal. Oxygen normal. And “patient was glowing.”'],
       ['n','She writes it on the inside of her forearm, in small neat letters, under a column of other small neat letters.'],
-      ['noemi','By tonight I’ll have talked myself out of it. This way I can’t.'],
-      ['ines','He was glowing. Like a lamp.'],
-      ['noemi','People don’t glow, Sergeant.'],
-      ['ines','Agreed. Write that down too.']],{...NIGHT,mus:'warm'}),
+      ['noemi','By tonight I’ll have talked myself out of it. This way I can’t.']],{...NIGHT,mus:'warm'}),
     pn('hospital',[['noemi',0.42,0.66,1],['kairos',0.58,0.7,-1],['bram',0.74,0.66,-1]],[
       ['kairos','The girl. Tessa. Is she okay?'],
       ['noemi','Everyone from your square is fine. I’m Dr. Naomi Lark. What do you remember?'],
@@ -7129,7 +7126,6 @@ const CH1_SEQ=[
     pn('hospital',[['noemi',0.36,0.66,1],['theo',0.5,0.66,-1],['kairos',0.64,0.7,-1],['ines',0.78,0.7,-1]],[
       ['kairos','Three rifts in one day. That’s never happened, right?'],
       ['ines','Not inside the walls. Not in my lifetime.'],
-      ['theo','She skips the Festival every year. I go for the fried dough.'],
       ['noemi','He doesn’t drink anything there. I check.'],
       ['kairos','Why?'],
       ['noemi','Habit.']],{...NIGHT,mus:'tense'}),
@@ -7188,7 +7184,7 @@ const CH1_SEQ=[
   {cut:[
     pn('office',[['kairos',0.42,0.7,1],['npc',0.62,0.68,-1,{col:CLERK}],['ines',0.26,0.7,1],['bram',0.32,0.7,1]],[
       ['n','The clerk pulls a drawer. Then another. Then the first one again, slower, as if that might help.'],
-      ['clerk','St. Hesper’s intake, eleven years back. Foundlings. No Kairos.'],
+      ['clerk','St. Hesper’s intake, twenty years back. Foundlings. No Kairos.'],
       ['clerk','Every child in Meridian is registered within the hour. There is no record of you, young man.'],
       ['kairos','I’m standing right here.'],
       ['clerk','I can see that. I can’t file it.'],
@@ -7230,7 +7226,7 @@ const CH1_SEQ=[
       ['marr','I know what it isn’t. That’s further than anyone else has got.'],
       ['ines','We’ll wait for Mr. Lark.'],
       ['marr','Of course. Though I leave in five minutes, and I’m not back for a month.'],
-      ['th','Nine years of not knowing. He says it like he’s holding the answer behind his back.'],
+      ['th','Twenty years of not knowing. He says it like he’s holding the answer behind his back.'],
       ['kairos','I’m going.'],
       ['ines','You’re not under arrest. I can’t stop you.'],
       ['ines','I don’t like how fast he smiles.'],
@@ -7245,13 +7241,9 @@ const CH1_SEQ=[
     pn('street',[['npc',0.62,0.66,-1,{col:'#3A4A6A'}],['bram',0.42,0.7,1],['ines',0.3,0.7,1],['theo',0.2,0.7,1]],[
       ['n','The Institute gate. Bronze, closed, and very polite.'],
       ['iporter','The patient signed in voluntarily. Visiting is by appointment.'],
-      ['theo','He signed a consultation form. Ask to see the second page.'],
-      ['iporter','There is no second page, sir.'],
       ['bram','I could open it.'],
       ['n','Bram moves for the gate. Agnes grabs his arm.'],
       ['ines','Not here. We fight Institute guards at the Institute gate, we all go to a cell, and nobody gets him out.'],
-      ['bram','But Sarge—'],
-      ['ines','I know, Bram.'],
       ['theo','Then we find another way in.']],{mus:'sorrow'})]},
 
   // ───────── SCENE 8: the lab
@@ -7259,7 +7251,7 @@ const CH1_SEQ=[
     pn('lab',[['kairos',0.4,0.7,1],['npc',0.6,0.68,-1,{col:MARRC}],['dess',0.78,0.7,-1]],[
       ['th','White tiles. Glass tanks full of smoky crystals. Very clean, very quiet.'],
       ['marr','Sit anywhere. I need ten minutes with the Council’s paperwork, and then you have my full attention.'],
-      ['marr','Dess will keep you company. Dess, don’t bore him.'],
+      ['marr','Dess will keep you company. My daughter. Dess, don’t bore him.'],
       ['n','The young woman at the console doesn’t look up.']],{cap:'The Institute. Third sub-level. That afternoon.',mus:'tense'})]},
   {mission:'lab_wait'},
   {cut:[
@@ -7331,7 +7323,7 @@ const CH1_SEQ=[
       ['th','She writes it. Her pen stops on the word “retained.” I watch her read it twice.'],
       ['th','Like she’s seen it somewhere before. Somewhere she wasn’t allowed to look.']],{...NIGHT,mus:'sorrow'}),
     pn('lab',[['dess',0.5,0.7,1]],[
-      ['n','Later. The lab is dark. Dess stands at the shelf where her father put the gold core.'],
+      ['n','Later. The lab is dark. Dess stands at the shelf where Marr put the gold core.'],
       ['n','She takes a blank from the drawer. Same size. Same weight. No song.'],
       ['n','She puts the blank on the shelf.'],
       ['n','She puts the gold core in her coat, and buttons it.'],
@@ -7405,8 +7397,6 @@ const CH1_SEQ=[
       ['lucan','When I woke up he was just… gone. I thought that’s what growing up felt like.']],{...NIGHT,fx:'flash',mus:'sorrow'}),
     pn('orphanage',[['lucan',0.5,0.7,1]],[
       ['n','The roof of St. Hesper’s. The core in his hand has gone cold.'],
-      ['lucan','The fire. His hands. A window. The tower.'],
-      ['lucan','That’s all. Not the years. Not what he was to me. Just that he was something.'],
       ['lucan','And eleven years of being someone else’s son, which I also remember perfectly well.'],
       ['lucan','I said I’d come back.',{if:'c_lucas_door'}],
       ['lucan','I walked past his window.',{if:'lucas_walked'}],
@@ -7571,6 +7561,7 @@ const CH1_SEQ=[
 
   // ═════════ ACT IV · THE THINGS WE KEEP
   // ───────── SCENE 11: the clock tower (Scene 10, the rooftop ambush, is retired; its fight is kept for a later Cassie trial)
+  {cut:[pn('black',[],[['n','PART TWO'],['n','The Festival of the Mercy']],{cap:'PART TWO',mus:'title'})]},
   {sc:'Scene 11 · The Clock Tower',cut:[
     pn(CAMPB,[['kairos',0.3,0.7,1],['ines',0.56,0.7,1],['bram',0.64,0.7,-1],['theo',0.84,0.7,-1],['dess',0.18,0.66,1]],[
       ['kairos','The old clock tower over St. Hesper’s. Lucas and I used to hide up here. Nobody climbs it anymore.'],
