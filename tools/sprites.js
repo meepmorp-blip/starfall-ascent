@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),serve=require('./serve');
 const size=+process.argv[2]||96,out=path.join(__dirname,'out','sprites');fs.mkdirSync(out,{recursive:true});
 (async()=>{
-  const {server,url}=await serve();const b=await chromium.launch();const p=await b.newPage();await p.goto(url);await p.waitForTimeout(600);
+  const {server,url}=await serve();const b=await chromium.launch();const p=await b.newPage();await p.goto(url+(process.env.SF_PAGE||''));await p.waitForTimeout(600);
   const ids=await p.evaluate(()=>__sf.ids());
   const sheet=async(name,frames)=>{
     const data=await p.evaluate(async({frames,size})=>{const c=document.createElement('canvas');c.width=size*frames.length;c.height=size;const g=c.getContext('2d');

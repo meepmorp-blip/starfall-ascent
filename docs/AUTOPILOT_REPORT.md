@@ -51,3 +51,65 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
 **Risk:** Cain still dips very low (3–28% HP) in every rift and had one 2-down run on Saturn's Border. His single-target numbers vary 79–99% of Kairos between runs.
 
 **Test results:** regression set + `ch2_act1`: **ALL PASSED · 24 runs · 772 checks**. A run made while the balance bot was also running had one phone failure (rift_dust boss move, timing under CPU load); a clean re-run passed. No test had to be changed.
+
+## Phase 3 · Art polish
+
+**What changed**
+- **Back views** (`CHDIR==='up'`), via a new `c2Back` pass drawn over the figure:
+  - Zoe: quiver across her back with fletchings over the shoulder, plus her leaf-cape tips.
+  - Nia: long hair down her back and the jar-chain strap. Her jars are hidden from behind.
+  - Moth: the moth-wing cape spreads over her back, with eye spots.
+  - Basil: robe seam, a moss patch, and the kettle strap.
+  - Seth: the coat's centre seam, split tails and a half-belt. The front rivet ring no longer shows from behind (it used to, because of an `||true`).
+  - Cain: back vent showing the oxblood lining, and the chain coiled at his hip. His white shirt collar is hidden from behind.
+  - Faces were already hidden from behind.
+- **Menu idle poses** (`IDLE_ACT`), the same keyframe style as Cassie's and Dess's:
+  - Zoe spins an arrow and tosses it once.
+  - Nia taps her jars, one then another, and looks down.
+  - Moth flips her dagger twice.
+  - Basil sips tea with his eyes closed (with steam).
+  - Seth opens his pocket watch, checks it and snaps it shut.
+  - Cain tugs his glove cuff, then flexes his hand.
+  - Like the Chapter 1 cast, weapons are put away in the menus (`unarmed`).
+- **Chapter 2 enemies** (all 16 Vices, elites and bosses share one wrapper, `c2DrawPolished`):
+  - **Silhouette:** a dark plate behind every body, so they read on bright floors at phone size.
+  - **Wind-up tell before every attack:** a pulsing red ring, plus a "!" when the hit is close. It triggers on the enemy's own telegraph, on contact range (the bite is coming), on the Overdue's last 3 seconds, and on Cain's Misfortune at 80+.
+  - **Hurt state:** cracks and a glint below 35% HP. Every hit also gives a squash and a white flash.
+  - The existing hand-drawn bodies are kept. Nothing was redrawn from scratch.
+- Ultimates are untouched (still unanimated).
+
+**Screenshots** (`docs/art/`):
+- `ch2_art_before_cast.png` / `ch2_art_after_cast.png`: front, side, back and 4 idle frames for each of the 6.
+- `ch2_art_before_vices.png` / `ch2_art_after_vices.png`: the 16 enemies in normal / tell / hurt rows.
+- `sprites_before/` and `sprites_after/`: `tools/sprites.js` sheets (6 idle sheets and `vices.png`).
+
+**New tool:** `tools/art_ch2.js <tag> [page]` makes the two comparison sheets. `sprites.js` can now take `SF_PAGE` to render an older snapshot.
+
+**Risks / unfinished**
+- The enemy work is an overlay on the existing art (plate, tell, cracks), not new drawings. A per-enemy pose for each attack would be the next step.
+- The contact-range tell can show on several enemies at once in a crowd. That's honest (they can all bite), but it's busy.
+
+**Test results:** regression set + `ch2_act1`: **ALL PASSED · 24 runs · 772 checks**. `art_ch2.js` drew every back view, idle frame and enemy state with no page errors.
+
+---
+
+## Summary for the owner
+- **Chapter 2 Act 1 is playable.** Finish Chapter 1, then open Story. The Chapter 1 menu now has a "Chapter 2 · Act 1" button. There are 4 scenes plus a cold open, about 25 minutes. It has its own save, and your Chapter 1 save is never touched.
+- **Balance is now measured, not guessed.** A new bot plays in game time. Kairos is still the strongest. Lucas was secretly stronger than Kairos, so he was toned down. Nia and Cain sit at about 88–90% of Kairos. Cain teams used to lose every Tier III Chapter 2 rift; now they win.
+- **Art:** the 6 new characters have real back views and their own menu idle moves (arrow spin, jar taps, dagger flip, tea, pocket watch, glove tug). Chapter 2 enemies are easier to read: a dark outline plate, a red "!" warning before attacks, and cracks when they're low.
+
+## What to test first on the phone
+1. **Story → Chapter 2 · Act 1** (with a finished Chapter 1 save). Play the whole act. Check the walk in the sign-up line, the stealth raid (use the Sun button to stop time), the yard fight with the gold-masked Inquisitor, and Moth's tunnel.
+2. **Close the game mid-chapter and reopen it.** It should say "Previously" and continue from the same scene.
+3. **Cain + Moth + Seth in a Tier III Chapter 2 rift.** Does Cain feel risky but fair now? He should drop low but rarely die.
+4. **Lucas.** Does he still feel good after the ATK cut (16.5 → 14.5)?
+5. **Party Setup / Builds screens:** watch the 6 new idle moves. Check whether the red "!" on enemies is readable or too busy in big fights.
+
+## Open questions for you
+- **Lucas nerf:** I lowered Lucas (a Chapter 1 character) because he out-damaged Kairos. OK, or would you rather buff Kairos instead?
+- **Cain's risk level:** he still drops to 3–28% HP in every rift. Do you want him safer (for example, the Ultimate drops him to 40% instead of 30%)?
+- **Dess** fights in the yard and is then caught. She is not added to the Chapter 2 roster. Correct?
+- **Moth's favor:** she asks Kairos for "one favor, I pick when". I meant this as setup for her Act 5 betrayal. Keep it?
+- **Bram's mother:** she can't remember her son's name and says "Tomas" (from Lore v1.1: "called Bram by his brother's name"). Is Tomas the right name for the brother?
+- **Stealth raid and tunnel art:** they reuse the Institute stealth layout and the street background. Do you want custom maps for these?
+- **Enemy art:** do you want full new attack poses per enemy next, or is the overlay (plate + tell + cracks) enough for now?
