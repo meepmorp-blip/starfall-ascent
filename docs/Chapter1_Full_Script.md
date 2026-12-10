@@ -894,7 +894,7 @@ _(after solving)_
 **Big Boy Bram:** It’s because she hates carrying things.
 **Sgt. Agnes:** I heard that. _()_
 **Big Boy Bram:** Love you, Sarge.
-**Big Boy Bram:** My mom never misses a Sunday. Last week she called me Tomas. That’s my brother.
+**Big Boy Bram:** My mom never misses a Sunday. Last week she called me Benno. That’s my brother.
 **Kairos:** …Does it hurt?
 **Big Boy Bram:** She’s just tired. Everybody’s tired.
 *He burns the next piece of toast and eats it himself without saying anything.*
@@ -997,7 +997,7 @@ _(before it opens)_
 **bmom:** Hello, dear. Are you a friend of my boy’s?
 _(then)_
 **Kairos:** From Bram. Sweet bread.
-**bmom:** Oh, bless you. Tomas, say thank you to your friend.
+**bmom:** Oh, bless you. Benno, say thank you to your friend.
 **Big Boy Bram:** Thank you.
 *Bram doesn’t correct her. He holds her bag while she waits, and fixes her scarf when the wind takes it.*
 **Big Boy Bram:** She made me a quilt every year I was in the Garrison. I still have all of them.

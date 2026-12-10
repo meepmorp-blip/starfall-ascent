@@ -110,6 +110,25 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
 - **Cain's risk level:** he still drops to 3–28% HP in every rift. Do you want him safer (for example, the Ultimate drops him to 40% instead of 30%)?
 - **Dess** fights in the yard and is then caught. She is not added to the Chapter 2 roster. Correct?
 - **Moth's favor:** she asks Kairos for "one favor, I pick when". I meant this as setup for her Act 5 betrayal. Keep it?
-- **Bram's mother:** she can't remember her son's name and says "Tomas" (from Lore v1.1: "called Bram by his brother's name"). Is Tomas the right name for the brother?
+- **Bram's mother:** she can't remember her son's name and says "Benno" (from Lore v1.1: "called Bram by his brother's name"). Is Benno the right name for the brother?
 - **Stealth raid and tunnel art:** they reuse the Institute stealth layout and the street background. Do you want custom maps for these?
 - **Enemy art:** do you want full new attack poses per enemy next, or is the overlay (plate + tell + cracks) enough for now?
+
+## Round 2 (owner feedback)
+- **Targets:** Kairos = 100%. Other DPS aim for about 90% of his damage, and supports aim for about 90% total value.
+- **New value calculator:** `docs/value_calculator.html` (live at `/docs/value_calculator.html`). For each character it has measured DPS, plus sustain, buff, off-field and ease ratings with notes. Everything is editable.
+- **Measured (single target, best team):** Kairos ≈284, Lucas 261 (92%), Nia 252 (89%), Cain 194–268 (≈81–94%).
+- **DEF scaling:**
+  - Bram's, Dess's and Seth's shields now scale off DEF (×current DEF ÷ base DEF).
+  - Seth's Question gives team +12 DEF for 10s instead of +20% ATK.
+  - Cain is the first DPS that scales off DEF: +1% damage per DEF point. His DEF went 0.12 → 0.28 and ATK 14 → 11.
+  - Result: Cain now stays at 22%+ HP in every Tier III rift (before: 0–28%), and every run is won with no downs.
+- **Lucas:** his 3rd Focus shot (Gale Shot) now has a 0.8s wind-up where he can't attack. His ATK went 14.5 → 17.5 to keep him at about 92%.
+- **Bram's brother** is renamed Tomas → **Benno** everywhere, including the Chapter 1 lines and script.
+- **Chapter 2 enemies are more visible and detailed:**
+  - Drawn 1.3× bigger (hitboxes unchanged).
+  - A two-layer outline: their own color outside, dark inside.
+  - Top light and bottom shade on the body.
+  - The tells and hurt cracks from earlier stay.
+  - Close-up: `tools/vice_zoom.js`.
+- **Open:** at the default weight, Seth's value is about 74%, the lowest. He does almost no damage by design. Should he get more utility, or some damage?

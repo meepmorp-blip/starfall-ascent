@@ -1561,14 +1561,14 @@ const CHARS={
   lucan:{id:'lucan',name:'Lucas Crane',short:'Lucas',role:'Main DPS · Long range',roleKey:'burst',col:'#BFE6FF',who:'20 · senior clerk at the Concord Office, the Chancellor’s adopted son',
     blurb:'Cold, controlled, and hard to reach. Grew up with Kairos in the orphanage, forgot him, and swore never to again.',
     sun:'Taurus',moon:'Virgo',rising:'Aquarius',aspect:'Trine',atkLabel:'GALE',
-    hp:90,atk:14.5,def:0.1,aspd:1.9,spd:160,range:'Long',bars:{HP:3,ATK:5,DEF:2,ASPD:1,SPD:4,RANGE:5},
+    hp:90,atk:17.5,def:0.1,aspd:1.9,spd:160,range:'Long',bars:{HP:3,ATK:5,DEF:2,ASPD:1,SPD:4,RANGE:5},
     rulers:{venus:'Taurus Sun',mercury:'Virgo Moon',uranus:'Aquarius Rising'},
     mech:'Vow: with Kairos in the party, switching between them shields the one coming in, and Drowsy enemies take +25% from Lucas.',
     kit:{
       entrance:{name:'Crosswind',el:'Air',desc:'Arrives in a whirlwind that pulls small enemies in for 3s.'},
       basic:{name:'Gale Pistol',tap:'Slow, light air shots that aim themselves at the nearest enemy in mid range.',hold:'Hold 2s: fires 2 heavy air bullets.'},
       sun:{name:'Ricochet',short:'RICOCHET',el:'Earth',cd:9,dur:0,desc:'A round (220%) that bounces between up to 3 enemies. With only one enemy, it bounces off them again.'},
-      moon:{name:'Focus',short:'FOCUS',el:'Earth',cd:14,dur:10,desc:'For 10s his taps become enhanced shots and he hops a short way with each. Every 3rd tap is a Gale Shot: an air bullet that bursts on impact (200% area, +30% crit damage) and leaves a mini tornado for 1s.'},
+      moon:{name:'Focus',short:'FOCUS',el:'Earth',cd:14,dur:10,desc:'For 10s his taps become enhanced shots and he hops a short way with each. Every 3rd tap is a Gale Shot (0.8s wind-up: he can’t attack while it charges): an air bullet that bursts on impact (200% area, +30% crit damage) and leaves a mini tornado for 1s.'},
       combo:{name:'Trine · Tailwind',desc:'Using both skills in a row: +20% attack and attack speed for 6s.'},
       ult:{name:'Tempest',short:'TEMPEST',dur:6,desc:'A tornado for 6s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%. When it ends it bursts for big area damage (400%).'},
       p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
@@ -1673,7 +1673,7 @@ const CHARS={
       entrance:{name:'Checkpoint',el:'Earth',desc:'Shields the team for 10% of Seth’s HP (10s).'},
       basic:{name:'Clock Staff',tap:'Earth strikes (110%, 3rd 160%). Each hit winds the Clock on enemies: +3% Ultimate damage taken per stack (10 max, 10s). Every 3rd hit gives the rest of the team +5 Pneuma (Cain: Misfortune).',hold:'Halt: freezes one enemy in time for 1.5s (not bosses).'},
       sun:{name:'Order',short:'ORDER',el:'Earth',cd:12,dur:10,desc:'A staff slam (240% area). Team +15% crit rate for 10s.'},
-      moon:{name:'Question',short:'QUESTION',el:'Air',cd:14,dur:10,desc:'A vortex (120%) that pulls enemies together. Team +20% ATK for 10s.'},
+      moon:{name:'Question',short:'QUESTION',el:'Air',cd:14,dur:10,desc:'A vortex (120%) that pulls enemies together. Team +12 DEF for 10s (shields and Cain scale off DEF).'},
       combo:{name:'Semi-sextile · Rewritten',desc:'Using both skills in a row gives the whole team +10 Pneuma and a small shield (6% of his HP).'},
       ult:{name:'Slow Hour',short:'HOUR',dur:1,desc:'One heavy strike (250%) that always crits and slows the enemies around it. Gives 20 Pneuma back to Seth.'},
       p1:{name:'Warden’s Patience',desc:'While he is in the party, everyone gets +30% crit damage.'},
@@ -1681,9 +1681,9 @@ const CHARS={
   cain:{id:'cain',name:'Cain',short:'Cain',role:'Ultimate Main DPS',roleKey:'burst',col:'#9A2A3A',who:'27 · enforcer of Pleroma House',
     blurb:'Calm, polite and cruel. Never lies, because the truth hurts more. Travels with you because the Church wants him dead.',
     sun:'Scorpio',moon:'Capricorn',rising:'Cancer',aspect:'Sextile',atkLabel:'CHAIN',
-    hp:125,atk:14,def:0.12,aspd:1.6,spd:160,range:'Close',bars:{HP:4,ATK:5,DEF:2,ASPD:2,SPD:4,RANGE:1},
+    hp:125,atk:11,def:0.28,aspd:1.6,spd:160,range:'Close',bars:{HP:4,ATK:4,DEF:4,ASPD:2,SPD:4,RANGE:1},
     rulers:{mars:'Scorpio Sun',saturn:'Capricorn Moon'},
-    mech:'Misfortune: his Ultimate bar is Misfortune. Hits (+3), HP he loses (1 per 2%), Pneuma at half rate and every ally Ultimate (+25) fill it. On the field he loses 0.5% HP every second (not while shielded) and can’t be healed above 70%. Every shield he gets also heals him 2% HP.',
+    mech:'Scales off DEF: every point of DEF is +1% damage, so DEF buffs and shields make him hit harder. Misfortune: his Ultimate bar is Misfortune. Hits (+3), HP he loses (1 per 2%), Pneuma at half rate and every ally Ultimate (+25) fill it. On the field he loses 0.5% HP every second (not while shielded) and can’t be healed above 70%. Every shield he gets also heals him 2% HP.',
     kit:{
       entrance:{name:'Polite Visit',el:'Water',desc:'A slow chain pull (200%) that drags the nearest enemy to him.'},
       basic:{name:'Hooked Chain',tap:'A 3-hit combo (110%, 110%, 180%). +2 Misfortune per hit.',hold:'Hook: pulls every enemy in front of him in (200%). +5 Misfortune.'},
@@ -2277,7 +2277,10 @@ const blv=k=>run?run.bl[k]:0;
 const rul=k=>!!(player&&player.ch.rulers[k]);
 const memberOf=id=>team&&team.members.find(m=>m.id===id);
 const inParty=id=>{const m=memberOf(id);return !!(m&&!m.down);};
-function effDef(p){return Math.min(0.85,p.def+(team.benedT>0?0.2:0));}
+function effDef(p){return Math.min(0.85,p.def+(team.benedT>0?0.2:0)+(team.defUntil>T?team.defV||0:0));}
+// shields and Cain scale off DEF: 1.0 at the character's base DEF, more with DEF fragments, levels and DEF buffs
+function defScale(p){return p?effDef(p)/((CHARS[p.id]&&CHARS[p.id].def)||0.1):1;}
+function buffDef(v,t){team.defV=team.defUntil>T?Math.max(team.defV||0,v):v;team.defUntil=Math.max(team.defUntil||0,T+t);}
 function effAspd(p){return p.aspd*(p.galeT>0?1.2:1)*(team&&team.windT>0?1.15:1)*(team&&inParty('noemi')&&inParty('theo')?1.1:1)*(1+(p.bfx.aspd||0))*(team.tailwind>0?1.15:1)*1*(team.stim>0?1.15:1)*(team.overclock>0?1.1:1);}
 function effSpeed(p){return missionSpeed(p)*p.speed*(team&&team.windT>0?1.15:1)*(1+(p.bfx.spd||0))*(team.tailwind>0?1.1:1)*(room&&room.def.rule==='rush'?1.25:1);}
 // every character has their own Ultimate meter: the active one fills at full rate, the bench at 40%
@@ -2499,6 +2502,7 @@ function playerHit(t,dmg,o={}){
   if(o.summon&&src&&src.id==='theo'&&team.eurekaT>0)m*=1.3;
   if(sfx2.dmgPct)bonus+=sfx2.dmgPct;
   if(src&&src.perfUntil>T)bonus+=0.30;
+  if(src&&src.id==='cain')bonus+=effDef(src); // Cain scales off DEF: +1% damage per DEF point
   if(o.basic&&sfx2.basicPct)bonus+=sfx2.basicPct;
   if(team.chordT>0)bonus+=0.15;
   if(src&&src.haloT>T)bonus+=0.10;
@@ -3059,7 +3063,7 @@ const KITS={
       meleeArc(a,54,0.95,p.atk*1.0,{basic:true,knock:90,stag:30*starFx(p).basicMul,pn:1.2,col:C.earth,src:p});p.atkCd=1/effAspd(p);sfx('thud');},
     hold(p){kAnim(p,'hold');stunWave(p.x,p.y,85,1.1,40,200,p,p.atk*2.2);burstParts(p.x,p.y,C.earth,18,150);shake(3,0.1);p.atkCd=0.5;sfx('stamp');},
     sun(p,combo){kAnim(p,'slap');shake(2,0.08);const g=spawnGuard(p.x+p.fx*60,p.y+p.fy*60,true,(combo?12:8)*starFx(p).sunMul);g.clayBram=true;g.hp=g.max=240*starFx(p).sunMul;g.fort=combo;burstParts(g.x,g.y,'#A0703D',18,140);addText(g.x,g.y-34,'MINI BRAM!',C.earth,11,{life:1});sfx('thud');shake(3,0.1);},
-    moon(p,combo){kAnim(p,'plant');shake(3,0.1);addShield(p.maxHp*0.40*starFx(p).shieldMul,combo?15:10,true);ring(player.x,player.y,50,C.gold,0.5);sfx('block');},
+    moon(p,combo){kAnim(p,'plant');shake(3,0.1);addShield(p.maxHp*0.40*starFx(p).shieldMul*defScale(p),combo?15:10,true);ring(player.x,player.y,50,C.gold,0.5);sfx('block');},
     ult(p){radial(p.x,p.y,140,p.atk*5*starFx(p).ultMul,{skill:'ult',stag:80,knock:60,col:C.earth,src:p});ring(p.x,p.y,140,C.earth,0.6);burstParts(p.x,p.y,C.earth,40,240);shake(8,0.3);sfx('stamp');
       team.stand=6+starFx(p).ultDur;team.standT=0.35;sfx('ult');},
     entrance(p,pw){kAnim(p,'ent');radial(p.x,p.y,105,p.atk*2.4*pw,{stun:0.6,stag:55*pw,knock:320,col:C.earth,src:p});burstParts(p.x,p.y,C.earth,22,160);shake(4,0.12);sfx('thud');addText(p.x,p.y-36,'COMING THROUGH!',C.earth,10,{life:0.8});},
@@ -3098,7 +3102,7 @@ const KITS={
     tap(p){kAnim(p,'shot');const R=380,t=nearestTarget(p.x,p.y,R,null);let a;if(t){const dx=t.x-p.x,dy=t.y-(p.y-8),d=Math.hypot(dx,dy)||1;a={x:dx/d,y:dy/d};}else a=aimDir(R);faceTo(a);comboN(p,4);
       const ang=Math.atan2(a.y,a.x),mult=1+consumeSwift();
       if(p.focusT>0){p.gstep=(p.gstep||0)+1;
-        if(p.gstep>=3){p.gstep=0;lucasCharged(p,ang,mult);p.atkCd=0.9/effAspd(p);return;}
+        if(p.gstep>=3){p.gstep=0;p.lwind={t:0.8,ang,mult};p.atkCd=0.8+0.9/effAspd(p);addText(p.x,p.y-40,'CHARGING…',LU_AIR,10,{life:0.8});ring(p.x,p.y-8,26,LU_AIR,0.8);sfx('spark');return;}
         const v=inputVec(),m=Math.hypot(v.x,v.y),hx=m>0.2?v.x/m:p.fx||1,hy=m>0.2?v.y/m:p.fy||0;p.dodgeT=Math.max(p.dodgeT,0.12);p.dvx=hx*300;p.dvy=hy*300;
         airShot(p,ang,{dmg:p.atk*1.1,mult,basic:true,skill:'moon',r:6,big:true,pn:1});p.atkCd=0.9/effAspd(p);sfx('dart');return;}
       airShot(p,ang,{dmg:p.atk*0.7,mult,basic:true,pn:0.7});p.atkCd=1.25/effAspd(p);sfx('dart');},
@@ -3110,7 +3114,7 @@ const KITS={
     moon(p,combo){kAnim(p,'focus');p.focusT=10;p.gstep=0;ring(p.x,p.y,40,LU_AIR,0.5);burstParts(p.x,p.y,LU_AIR,16,140);addText(p.x,p.y-40,'FOCUS',LU_AIR,11,{life:0.8});if(combo)p.galeT=6;sfx('spark');},
     ult(p){const at=aimPoint(p,360);zones.push({kind:'tornado',x:at.x,y:at.y,r:170,t:6+starFx(p).ultDur,max:6+starFx(p).ultDur,acc:0,src:p});sfx('ult');shake(4,0.15);},
     entrance(p,pw){kAnim(p,'ent');zones.push({kind:'whirl',x:p.x,y:p.y,r:150*Math.min(1.3,pw),t:3,max:3,src:p});burstParts(p.x,p.y,LU_AIR,20,180);sfx('splash');},
-    update(p,dt){if(p.focusT>0){p.focusT-=dt;if(p.focusT<=0)p.gstep=0;}if(p.galeT>0)p.galeT-=dt;if(p.steadyT>0)p.steadyT-=dt;},
+    update(p,dt){if(p.lwind){p.lwind.t-=dt;if(p.down||p!==player)p.lwind=null;else if(p.lwind.t<=0){const w=p.lwind;p.lwind=null;const t=nearestTarget(p.x,p.y,420,null);lucasCharged(p,t?Math.atan2(t.y-(p.y-8),t.x-p.x):w.ang,w.mult);}else if(rand()<0.5)part(p.x+rr(-6,6),p.y-10+rr(-6,6),0,-20,0.3,LU_AIR,2);}if(p.focusT>0){p.focusT-=dt;if(p.focusT<=0)p.gstep=0;}if(p.galeT>0)p.galeT-=dt;if(p.steadyT>0)p.steadyT-=dt;},
     status(p){const l=[];if(p.focusT>0)l.push([LU_AIR,'FOCUS '+p.focusT.toFixed(1)+'s · GALE SHOT IN '+(2-(p.gstep||0))]);if(p.galeT>0)l.push(['#D8C08A','TAILWIND +20% '+p.galeT.toFixed(1)+'s']);if(p.steadyT>0)l.push([C.gold,'STEADY HAND '+p.steadyT.toFixed(1)+'s']);if(inParty('kairos'))l.push(['#BFE6FF',team.vowUsed?'VOW · spent':'VOW · ready']);return l;},
     sunUp:p=>0, moonUp:p=>p.focusT||0},
   // ───────── Cassie: holy fire, healing, censer
@@ -3135,7 +3139,7 @@ const KITS={
     sun(p,combo){kAnim(p,'burst');shake(2,0.08);radial(p.x,p.y,90,p.atk*0.8,{skill:'sun',col:C.water,src:p});team.dessPulseT=10*starFx(p).sunMul;team.dessPulseNext=0;if(combo)team.crT=10;ring(player.x,player.y,60,C.water,0.5);burstParts(player.x,player.y,C.water,16,120);setBanner('Undertow','Ally attacks set off a water pulse every 2s',1);sfx('splash');},
     moon(p,combo){kAnim(p,'push');shake(2,0.08);radial(p.x,p.y,90,p.atk*0.6,{skill:'moon',knock:160,col:'#CFEAFF',src:p});ring(p.x,p.y,90,'#CFEAFF',0.4);team.cdmgT=10*starFx(p).moonMul;if(combo)team.crT=10;ring(player.x,player.y,60,'#CFEAFF',0.5);burstParts(player.x,player.y,'#CFEAFF',16,120);setBanner('Clear Sky','Team +30% crit damage',1);sfx('bless');},
     ult(p){team.dessDmgT=12+starFx(p).ultDur;setBanner('Recollection','Team +20% damage for 12s',1.2);radial(p.x,p.y,280,p.atk*1.2*starFx(p).ultMul,{skill:'ult',col:'#9BD4FF',src:p});burstParts(p.x,p.y,'#9BD4FF',50,280);ring(p.x,p.y,280,'#9BD4FF',0.6);shake(4,0.15);sfx('bless');},
-    entrance(p,pw){kAnim(p,'ent');addShield(player.maxHp*0.10*pw,6,false);ring(player.x,player.y,40,'#9BD4FF',0.4);},
+    entrance(p,pw){kAnim(p,'ent');addShield(player.maxHp*0.10*pw*defScale(p),6,false);ring(player.x,player.y,40,'#9BD4FF',0.4);},
     update(p,dt){},
     status(p){const l=[];if(team.dessPulseT>0)l.push([C.water,'UNDERTOW '+team.dessPulseT.toFixed(1)+'s']);if(team.dessDmgT>0)l.push(['#7FD0FF','RECOLLECTION +20% '+team.dessDmgT.toFixed(1)+'s']);if(team.cdmgT>0)l.push(['#CFEAFF','CRIT DMG +30% '+team.cdmgT.toFixed(1)+'s']);if(team.crT>0)l.push([C.gold,'CRIT +15% '+team.crT.toFixed(1)+'s']);return l;},
     sunUp:p=>team.dessPulseT||0, moonUp:p=>team.cdmgT||0},
@@ -3258,10 +3262,10 @@ Object.assign(KITS,{
       else if(t)playerHit(t,p.atk*1.2,{src:p,col:EL_COL.earth});p.atkCd=0.6;sfx('clock');},
     sun(p,combo){kAnim(p,'slap');radial(p.x,p.y,100,p.atk*2.4,{skill:'sun',src:p,col:EL_COL.earth,knock:120});ring(p.x,p.y,100,EL_COL.earth,0.5);team.sethCrT=10;addText(p.x,p.y-40,'TEAM CRIT +15%',C.gold,10,{life:0.9});if(combo)sethRewritten(p);shake(3,0.1);sfx('stamp');},
     moon(p,combo){kAnim(p,'plant');const at=aimPoint(p,260);for(const t of c2Near(at.x,at.y,240)){if(t===boss)continue;const dx=at.x-t.x,dy=at.y-t.y,d=Math.hypot(dx,dy)||1;t.kx+=dx/d*Math.min(500,d*4);t.ky+=dy/d*Math.min(500,d*4);}
-      radial(at.x,at.y,110,p.atk*1.2,{skill:'moon',src:p,col:'#CFEFE6'});ring(at.x,at.y,110,'#CFEFE6',0.5);buffAtk(0.2,10);if(combo)sethRewritten(p);sfx('skill');},
+      radial(at.x,at.y,110,p.atk*1.2,{skill:'moon',src:p,col:'#CFEFE6'});ring(at.x,at.y,110,'#CFEFE6',0.5);buffDef(0.12,10);addText(player.x,player.y-44,'TEAM DEF +12%','#C8CCE8',10,{life:0.9});if(combo)sethRewritten(p);sfx('skill');},
     ult(p){kAnim(p,'slap');const t=nearestTarget(p.x,p.y,600,null)||boss;if(t){playerHit(t,p.atk*2.5,{skill:'ult',src:p,crit:true,col:EL_COL.earth,knock:{x:0,y:-1,f:120}});for(const o of c2Near(t.x,t.y,140))if(o!==t)o.slowT=Math.max(o.slowT||0,3);}
       c2UltFx((t||p).x,(t||p).y,'#C8CCE8','#2A2630',140,'clock');p.sethRefund=1;},
-    entrance(p,pw){kAnim(p,'ent');addShield(p.maxHp*0.10*pw,10,true);if(team.shield)team.shield.seth=1;ring(player.x,player.y,50,'#C8CCE8',0.5);sfx('block');},
+    entrance(p,pw){kAnim(p,'ent');addShield(p.maxHp*0.10*pw*defScale(p),10,true);if(team.shield)team.shield.seth=1;ring(player.x,player.y,50,'#C8CCE8',0.5);sfx('block');},
     update(p,dt){if(p.sethRefund){p.sethRefund=0;p.pn=Math.min(team.maxPn,(p.pn||0)+20);}},
     status(p){const l=[];if(team.sethCrT>0)l.push([C.gold,'ORDER · CRIT +15% '+team.sethCrT.toFixed(1)+'s']);if(team.atkBuffT>0)l.push(['#CFEFE6','QUESTION · ATK +'+Math.round(team.atkBuffV*100)+'% '+team.atkBuffT.toFixed(1)+'s']);return l;},
     sunUp:p=>team.sethCrT||0,moonUp:p=>team.atkBuffT||0},
@@ -5355,7 +5359,7 @@ addMission('tower',{type:'walk',name:'The Clock Tower',place:'St. Hesper’s clo
       ['bram','Toast?'],['kairos','Please.'],
       ['bram','Sarge lets me carry the heavy things. She says it’s because I’m strong.'],['bram','It’s because she hates carrying things.'],
       ['ines','I heard that.',{}],['bram','Love you, Sarge.'],
-      ['bram','My mom never misses a Sunday. Last week she called me Tomas. That’s my brother.'],['kairos','…Does it hurt?'],
+      ['bram','My mom never misses a Sunday. Last week she called me Benno. That’s my brother.'],['kairos','…Does it hurt?'],
       ['bram','She’s just tired. Everybody’s tired.'],
       ['n','He burns the next piece of toast and eats it himself without saying anything.']]},
     {id:'theo',fx:0.68,fy:0.78,ch:'theo',face:-1,bond:['theo'],label:'Theo',lines:[['theo','Assistant! Perfect timing. Hold this. No, that. Hand me the— the thing.']],
@@ -5439,7 +5443,7 @@ addMission('fest',{type:'walk',name:'Festival of the Mercy',place:'Festival Squa
     {id:'stall',fx:0.48,fy:0.2,col:'#E8DCC0',hair:'#3A2A1A',apron:1,face:-1,after:'bram',label:'Baker’s stall',wait:[['baker','Kairos! Sweet bread’s for customers with a reason. Find yourself one.']],
       lines:[['baker','Sweet bread for Bram’s mother? On the house. She’s been coming to this stall for thirty years.'],['baker','She used to know my name.']]},
     {id:'bmom',fx:0.62,fy:0.82,col:'#B07A5A',hair:'#9A8A7A',long:1,face:-1,after:'stall',bond:['bram'],label:'Bram’s mother',wait:[['bmom','Hello, dear. Are you a friend of my boy’s?']],
-      lines:[['kairos','From Bram. Sweet bread.'],['bmom','Oh, bless you. Tomas, say thank you to your friend.'],['bram','Thank you.'],
+      lines:[['kairos','From Bram. Sweet bread.'],['bmom','Oh, bless you. Benno, say thank you to your friend.'],['bram','Thank you.'],
         ['n','Bram doesn’t correct her. He holds her bag while she waits, and fixes her scarf when the wind takes it.'],
         ['bram','She made me a quilt every year I was in the Garrison. I still have all of them.'],['bram','She remembers the quilts. That’s enough. Most days.']]},
     {id:'rosa',fx:0.12,fy:0.82,col:'#A0607A',hair:'#2A1A12',long:1,face:1,label:'Rosa',lines:[['rosa','Not drinking, are you, dear?'],['kairos','Someone told me not to.'],['rosa','Smart someone. Tastes like pennies.']]},
@@ -5724,7 +5728,7 @@ const MX_POST={
     {q:'agnes_handmade',lines:[[['ines','The sling’s holding. I checked it twice this morning. Then once more. …Don’t.']],[['ines','Bram found the star. He didn’t say anything. He just did a very small nod. I’ll take it.']],[['ines','Still have the practice piece? Good. Neither of us mentions it.']]]},
     {q:'bram_bread',lines:[[['ines','Corporal baked six loaves. I had two. That information is classified.']]]}],
   'tower.h_bram':[
-    {q:'bram_bread',lines:[[['bram','I wrote Gran’s recipe on the inside of my shield strap. In case I forget again. Cardamom first. Well. Cardamom somewhere.']],[['bram','The oven bricks are still warm in the mornings. I keep it lit a little. Makes it feel like somebody lives here.']],[['bram','Next time I see Mum, I’ll bring her a loaf. Even if she calls me Tomas. Maybe especially then.']]]},
+    {q:'bram_bread',lines:[[['bram','I wrote Gran’s recipe on the inside of my shield strap. In case I forget again. Cardamom first. Well. Cardamom somewhere.']],[['bram','The oven bricks are still warm in the mornings. I keep it lit a little. Makes it feel like somebody lives here.']],[['bram','Next time I see Mum, I’ll bring her a loaf. Even if she calls me Benno. Maybe especially then.']]]},
     {q:'agnes_handmade',lines:[[['bram','Sarge has a new sling. There’s a star on it. I did not see the star. I am a very good soldier.']]]},
     {q:'lucas_mem_bread',lines:[[['bram','Lucas blamed PIGEONS? When he gets back I am never letting him forget that.'],['bram','…Sorry. Bad word. I’m never letting him not remember that.']]]}],
   'tower.h_noemi':[
@@ -8457,7 +8461,7 @@ addMission('c2_lines',{type:'walk',name:'The Long Line',place:'Meridian · Festi
   npcs:()=>[
     {id:'cups',spot:1,fx:0.28,fy:0.2,need:1,label:'Mercy table',lines:[['n','A long table. Rows of small silver cups. A nun fills them from a barrel with a brass tap.'],['n','Sign the book. Drink the cup. Next.'],['th','Nobody even looks at the cup anymore.']]},
     {id:'boy',fx:0.42,fy:0.72,col:'#5A7FB0',small:1,face:-1,label:'Boy',lines:[['boy','My mom says the cup is good for you.'],['boy','I drank it last week. I don’t remember if I liked it.']]},
-    {id:'mother',fx:0.55,fy:0.34,col:BRAMMA,long:1,face:-1,need:1,label:'Woman with bread',lines:[['mother','Want a roll? I always bake too many.'],['mother','My boy used to eat them all. Big lad. Bakes too.'],['mother','His name is… it’s…'],['mother','Tomas. No. Tomas was… no.'],['n','She laughs, a small embarrassed laugh, and looks at the cups.'],['mother','I’ll remember after Sunday. I always feel better after Sunday.'],['th','She has Bram’s hands.']],on:F=>{F.c2_mother=true;}},
+    {id:'mother',fx:0.55,fy:0.34,col:BRAMMA,long:1,face:-1,need:1,label:'Woman with bread',lines:[['mother','Want a roll? I always bake too many.'],['mother','My boy used to eat them all. Big lad. Bakes too.'],['mother','His name is… it’s…'],['mother','Benno. No. Benno was… no.'],['n','She laughs, a small embarrassed laugh, and looks at the cups.'],['mother','I’ll remember after Sunday. I always feel better after Sunday.'],['th','She has Bram’s hands.']],on:F=>{F.c2_mother=true;}},
     {id:'clerk',fx:0.7,fy:0.62,col:CLERK,face:-1,label:'Clerk',lines:[['regclerk','Name. Date of birth. Hour of birth.'],['kairos','I’m just looking.'],['regclerk','Nobody is “just looking.” No name, no bread card. Next.']]},
     {id:'cass',fx:0.9,fy:0.5,ch:'cass',face:-1,need:1,after:'mother',label:'Cassie',wait:[['cass','Keep walking. Look at the whole line first. Then come back.']],lines:[['cass','You came. Hood up, Kairos. Your face is on every wall.'],['cass','Naomi wants us at her lab. She says she has something.'],['cass','She wouldn’t say what. She just said: “Don’t drink anything on the way.”']]}]});
 addMission('c2_raid',{type:'stealth',name:'The Mercy Barrel',place:'Church storehouse · night',theme:'lab',party:['kairos'],lvl:5,goalText:'Reach the barrel store',
@@ -11767,11 +11771,27 @@ function c2Tell(e){if(C2E_EL(e.type)||e.dummy)return 0;
   if(e.type==='cainboss'&&(e.mis||0)>=80)return 0.5+(e.mis-80)/40;
   if(player&&!player.down){const d=Math.hypot(player.x-e.x,player.y-e.y)-e.r-(player.r||10);if(d<26&&(e.dmg||0)>0)return Math.max(0,0.25+(26-d)/26*0.5);}
   return 0;}
+// draw the body once to an offscreen canvas, then stamp it bigger with a colour rim, a dark outline and light/shade
+const C2K=3,C2VIS=1.3;let c2OC=null,c2SC=null;
+function c2Sprite(c,e,D,hit){const r=e.r||10,half=Math.ceil(Math.max(40,r*3.6)),S=half*2*C2K;
+  if(!c2OC){c2OC=document.createElement('canvas');c2SC=document.createElement('canvas');}
+  for(const cv of [c2OC,c2SC])if(cv.width<S){cv.width=cv.height=S;}
+  const o=c2OC.getContext('2d'),s=c2SC.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,S,S);
+  o.setTransform(C2K,0,0,C2K,half*C2K,half*C2K);if(hit)o.scale(1.08,0.92);
+  const sv=ctx;ctx=o;try{D.draw(o,e);}finally{ctx=sv;}
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-atop';
+  const gr=o.createLinearGradient(0,half*C2K-r*C2K,0,half*C2K+r*C2K);gr.addColorStop(0,'rgba(255,255,255,0.22)');gr.addColorStop(0.45,'rgba(255,255,255,0)');gr.addColorStop(0.7,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,0.28)');
+  o.fillStyle=gr;o.fillRect(0,0,S,S);o.globalCompositeOperation='source-over';
+  const stamp=col=>{s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,S,S);s.drawImage(c2OC,0,0);s.globalCompositeOperation='source-in';s.fillStyle=col;s.fillRect(0,0,S,S);s.globalCompositeOperation='source-over';};
+  const w=half*2*C2VIS,x0=-w/2,y0=-w/2+r*0.15*(C2VIS-1)*-1;const dw=(img,dx,dy)=>c.drawImage(img,0,0,S,S,x0+dx,y0+dy,w,w);
+  stamp(alpha(C2E_COL[e.type]||'#FFFFFF',0.95));for(const [dx,dy] of [[-2.4,0],[2.4,0],[0,-2.4],[0,2.4],[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]])dw(c2SC,dx,dy);
+  stamp('#120E16');for(const [dx,dy] of [[-1.2,0],[1.2,0],[0,-1.2],[0,1.2]])dw(c2SC,dx,dy);
+  dw(c2OC,0,0);}
 function c2DrawPolished(c,e){const D=C2E[e.type],r=e.r||10,hurt=e.maxHp>0&&e.hp<e.maxHp*0.35&&!C2E_EL(e.type),hit=e.flash>0||e.hitT>0,tell=c2Tell(e);
   c.fillStyle='rgba(12,10,18,0.32)';circ(c,0,0,r*1.18);c.fill();
   if(tell>0){const p=0.5+0.5*Math.sin(T*(10+tell*12));c.strokeStyle=alpha(C.danger,Math.min(1,0.35+0.55*tell*p));c.lineWidth=1.6+tell*1.6;circ(c,0,0,r+3+tell*2);c.stroke();
     if(tell>=0.6){c.fillStyle='#24160C';rrect(c,-2.4,-r-15,4.8,8.6,1.4);c.fill();c.fillStyle=C.danger;c.fillRect(-0.9,-r-13.6,1.8,3.8);c.fillRect(-0.9,-r-9.2,1.8,1.6);}}
-  c.save();if(hit)c.scale(1.08,0.92);D.draw(c,e);c.restore();
+  c2Sprite(c,e,D,hit);
   if(hit){c.fillStyle='rgba(255,255,255,0.38)';circ(c,0,0,r*0.95);c.fill();}
   if(hurt){c.strokeStyle='rgba(20,12,16,0.75)';c.lineWidth=1;const s=e.seed||1;c.beginPath();c.moveTo(-r*0.5,-r*0.4);c.lineTo(-r*0.1,-r*0.05);c.lineTo(-r*0.3,r*0.35);c.moveTo(r*0.25,-r*0.55);c.lineTo(r*0.45,-r*0.1+Math.sin(s)*1.5);c.stroke();
     if(((T*6+s)|0)%4===0){c.fillStyle='rgba(255,240,220,0.7)';c.fillRect(r*0.5,-r*0.8,1.2,1.2);}}}

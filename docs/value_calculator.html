@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfall · Character value calculator</title>
+<style>
+:root{--bg:#17131F;--card:#221C2E;--ink:#EDE6F5;--dim:#A99FB8;--ok:#7FD69A;--warn:#F0C060;--bad:#F07A7A;--acc:#B9A6FF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 4px}p{color:var(--dim);margin:4px 0 12px;max-width:62em}
+.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:6px 6px;text-align:center;border-bottom:1px solid #332A42}th{color:var(--dim);font-weight:600;font-size:13px}
+td:first-child,th:first-child{text-align:left}input[type=number]{width:62px;background:#120E18;color:var(--ink);border:1px solid #3A3050;border-radius:6px;padding:3px}
+select{background:#120E18;color:var(--ink);border:1px solid #3A3050;border-radius:6px}
+.bar{height:10px;border-radius:5px;background:#332A42;position:relative;min-width:120px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff8}
+.v{font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+label{color:var(--dim);margin-right:14px}
+</style></head><body>
+<h1>Character value calculator</h1>
+<p>Kairos is the 100% baseline. <b>DPS</b> are judged on damage (target: about 90% of Kairos). <b>Supports</b> are judged on what they give the team: damage plus sustain, buffs, off-field damage and ease of play (target: about 90%). Damage numbers are from <code>tools/balance_ch2.js</code> (level 20, 60s single target, best team). You can edit everything here.</p>
+<div class="card">
+<label>Each utility point is worth <input id="U" type="number" value="6" step="1">% value</label>
+<label>Target <input id="TG" type="number" value="90" step="1">%</label>
+</div>
+<div class="card"><table id="t"><thead><tr><th>Character</th><th>Role</th><th>DPS</th><th>Sustain 0–5</th><th>Buff 0–5</th><th>Off-field 0–5</th><th>Ease 0–5</th><th>Value</th><th></th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<p>How it's counted: a DPS's value is its damage as a % of Kairos's. A support's value is its damage % plus (sustain + buff + off-field + ease) × the utility weight. The white mark on each bar is the target.</p>
+<script>
+const ROWS=[
+ ['Kairos','dps',284,1,1,1,3,'Baseline. Melee, so harder to play safely; strongest single target.'],
+ ['Lucas','dps',261,0,0,2,4,'Long range (easy). Gale Shot now has a 0.8s wind-up where he can’t attack. Bench Gale Shots for Kairos.'],
+ ['Nia','dps',252,1,0,0,2,'Needs elements from teammates, then Pour. Hardest rotation.'],
+ ['Cain','dps',229,2,0,0,2,'Scales off DEF (+1% damage per DEF point). Heals 4% per kill, never bleeds below 30%. Swingy: 194–268.'],
+ ['Zoe','sub',112,1,1,3,4,'Sub DPS. Applies fire for Nia, heals herself 6% on Rain.'],
+ ['Cassie','support',73,2,4,2,3,'Halo/Absolution team buffs and heals. Zoe out-damages her; she buffs more.'],
+ ['Moth','sub',63,0,3,3,3,'Marks and debuffs. Spreads marks down Tithe chains. Quick in-and-out.'],
+ ['Basil','support',48,5,2,2,4,'Healer. Roots strip armor. Easiest support.'],
+ ['Seth','support',6,4,4,1,3,'Shields (scale off DEF), team crit +15%, team DEF +12 (Moon), Pneuma ticks. Almost no damage by design.']];
+const tb=document.querySelector('#t tbody');
+function draw(){const U=+document.getElementById('U').value,TG=+document.getElementById('TG').value;tb.innerHTML='';
+ const kd=+ROWS[0][2]||1;
+ ROWS.forEach((r,i)=>{const tr=document.createElement('tr');
+  const dmg=r[2]/kd*100,util=r[3]+r[4]+r[5]+r[6],val=r[1]==='dps'?dmg:dmg+util*U;
+  const cls=i===0?'ok':val>=TG-3&&val<=(r[1]==='dps'?97:105)?'ok':val>=TG-12?'warn':'bad';
+  const cell=(k,step)=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type='number';inp.value=r[k];inp.step=step;inp.oninput=()=>{r[k]=+inp.value;draw();};td.append(inp);return td;};
+  const td0=document.createElement('td');td0.textContent=r[0];tr.append(td0);
+  const tdr=document.createElement('td');const s=document.createElement('select');for(const o of ['dps','sub','support']){const op=document.createElement('option');op.value=o;op.textContent=o;if(o===r[1])op.selected=true;s.append(op);}s.onchange=()=>{r[1]=s.value;draw();};tdr.append(s);tr.append(tdr);
+  tr.append(cell(2,1),cell(3,1),cell(4,1),cell(5,1),cell(6,1));
+  const tv=document.createElement('td');tv.className='v '+cls;tv.textContent=Math.round(val)+'%';tr.append(tv);
+  const tbar=document.createElement('td');tbar.innerHTML='<div class="bar"><i style="width:'+Math.min(100,val/1.3)+'%;background:var(--'+(cls==='ok'?'ok':cls==='warn'?'warn':'bad')+')"></i><b style="left:'+(TG/1.3)+'%"></b></div>';tr.append(tbar);
+  const tn=document.createElement('td');tn.style.textAlign='left';tn.style.color='var(--dim)';tn.style.fontSize='13px';tn.textContent=r[7];tr.append(tn);
+  tb.append(tr);});}
+document.getElementById('U').oninput=draw;document.getElementById('TG').oninput=draw;draw();
+</script></body></html>
