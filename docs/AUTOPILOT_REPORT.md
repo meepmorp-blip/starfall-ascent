@@ -31,3 +31,23 @@ Started 10 Dec 2026. Each phase was tested, committed and pushed on its own.
 - The stealth raid reuses the Institute breakout layout (the same walls and guard spots), with Church text. A custom yard layout would be nicer later.
 - The tunnel uses the street theme with night tint; there is no real tunnel background yet.
 - Bram's mother is a hint only (flag `c2_mother`), as asked.
+
+## Phase 2 · Real balance pass
+
+New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams a+b+c,...] [--lvl 20] [--secs 60]`). It runs on a snapshot copy of index.html in `out/`, so you can keep editing while it runs. Results go to `out/balance_ch2_*.json`. Full numbers and every change, before and after, are in `docs/Ch2_Characters.md` under "Balance pass 2". Short version:
+**Changes**
+- **Lucas:** ATK 16.5 → **14.5**. He was out-damaging Kairos solo (244 vs 233) and in his best team (330 vs 294). Kairos must stay on top.
+- **Nia:** Pour 110% → **100%** reaction value per jar. With the right rotation she was at 97% of Kairos; now ≈88%.
+- **Cain:**
+  - Bleed and his Sun's self-cost no longer take him below 30% HP. The Ultimate still drops him to 30%.
+  - After the Ultimate: −60% damage taken for 5s (was −40% for 4s).
+  - New: every kill heals him 4% HP ("he collects").
+  - Patient Debt no longer banks his own Ultimate hit. This was the cause of the huge spikes (each Ultimate fed the next).
+  - Patient Debt banks 40% (was 30%), to make up single-target damage lost from the fix.
+  - Ultimate area hit 300% → **270%**. ATK and the 600% main hit are unchanged.
+
+**Imbalance found and fixed:** Lucas (a Chapter 1 character) was out-damaging Kairos. He's now below Kairos in every test.
+
+**Risk:** Cain still dips very low (3–28% HP) in every rift and had one 2-down run on Saturn's Border. His single-target numbers vary 79–99% of Kairos between runs.
+
+**Test results:** regression set + `ch2_act1`: **ALL PASSED · 24 runs · 772 checks**. A run made while the balance bot was also running had one phone failure (rift_dust boss move, timing under CPU load); a clean re-run passed. No test had to be changed.

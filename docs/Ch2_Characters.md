@@ -314,3 +314,51 @@ Cain is the only on-field character in this team. Moth and Seth are in-and-out.
 - Every shield Cain gets also heals him 2% HP. This still respects his 70% cap.
 - His bleed stops while he's shielded.
 - So shields (Seth, Bram, Dess) are worth more to him than heals.
+
+# Balance pass 2 (10 Dec 2026, measured with tools/balance_ch2.js)
+**How it was measured:** level 20, no fragments, fixed 1/60 s game-time steps (the real-time loop is paused, so PC speed doesn't matter). The bot keeps each character's range, dodges telegraphs and bullets, steps out of Halt Fields, keeps one main DPS on the field and swaps subs in for their skills, and casts Ultimates when Pneuma is full. Nia holds to Pour once 2+ jars are full (her CHAR_HOW rotation). Numbers are damage per second of game time. They move ±5–10% between runs, Cain the most.
+
+**Single target (60s, unkillable dummy), main DPS in their team**
+
+| Team | Before | After |
+|---|---|---|
+| Kairos + Moth + Seth (Kairos's best) | 294 | 284–320 (≈291 avg) |
+| Kairos solo | 233 | 233 |
+| Lucas + Moth + Seth (Lucas's best) | **330** | 273–289 |
+| Lucas solo | **244** | 215 |
+| Nia + Zoe + Basil (Nia's best) | 284 | 255 (≈88%) |
+| Nia + Cassie + Basil | 254 | 229 |
+| Cain + Moth + Seth (Cain's best) | 286 (spiky, up to 441) | 231–288 (≈89% avg) |
+| Cain + Seth + Basil | 289 | 187–235 |
+| Zoe solo / Cassie solo | 113 / 74 | 112 / 74 |
+| Moth / Basil / Seth solo | 66 / 50 / 6 | 67 / 51 / 6 |
+
+(The first "before" Nia number with the old bot was 145, because the old bot didn't Pour. With the correct rotation she was at 284, above Kairos.)
+
+**Tier III Chapter 2 rifts (waves + boss: Seth, the Grove, Kerr)**
+- Before: Cain + Moth + Seth and Cain + Seth + Basil **lost all 6 runs**. Cain bled himself to 1 HP, fell, and the subs fell after him.
+- After: every listed team wins all three rifts. Main DPS in rifts: Kairos ≈236 avg, Cain ≈212 (≈90%), Lucas ≈244, Nia ≈193. Supports never out-damage their main.
+- Solo characters lose Tier III rifts. That's expected (Tier III is built for teams) and includes Kairos.
+
+**Changes**
+- **Lucas:** ATK 16.5 → **14.5**. He was out-damaging Kairos solo (244 vs 233) and in his best team (330 vs 294). Kairos must stay on top.
+- **Nia:** Pour 110% → **100%** reaction value per jar. With the right rotation she was at 97% of Kairos; now ≈88%.
+- **Cain:**
+  - Bleed and his Sun's self-cost no longer take him below 30% HP. The Ultimate still drops him to 30%.
+  - After the Ultimate: −60% damage taken for 5s (was −40% for 4s).
+  - New: every kill heals him 4% HP ("he collects").
+  - Patient Debt no longer banks his own Ultimate hit. This was the cause of the huge spikes (each Ultimate fed the next).
+  - Patient Debt banks 40% (was 30%), to make up single-target damage lost from the fix.
+  - Ultimate area hit 300% → **270%**. ATK and the 600% main hit are unchanged.
+
+**Targets check**
+- Kairos is still top single target: ✔ (≈291 vs Lucas ≈280, Cain ≈260, Nia 255).
+- Cain and Nia 85–95% of Kairos in their best teams: ✔ on average (Cain ≈89%, Nia ≈88%). Cain's single runs still range 79–99%.
+- Zoe out-damages Cassie (112 vs 74 solo; 99–130 vs 20–29 in Cassie + Zoe + Basil): ✔. Cassie buffs more (her Halo/Absolution team buffs; Zoe has none): ✔.
+- Supports (Basil, Seth) never out-damage the main DPS: ✔ (Basil ≤50, Seth ≤17 in teams).
+- No unavoidable downs in intended teams: ✔ except one Cain + Seth + Basil run on Saturn's Border (2 downs, still won). Cain dips to 3–28% HP in every rift. He is meant to live on the edge, but see open questions.
+
+**Chapter 2 enemies:** all 16 appear in the three rifts. Each rift was cleared by all 9 test teams (7 different main DPS), so every enemy is beatable by at least 3 teams. Notes:
+- **Border Warden** (Halt Field) is hardest on Cain, since he needs cooldowns and the Ultimate cycle to survive. His only close calls were on Saturn's Border.
+- **Gilded Inquisitor** slows teams that keep one character on the field (Cain, Kairos), as designed (swap to reset).
+- No enemy hard-counters a team to the point of losing.
