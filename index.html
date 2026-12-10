@@ -1561,7 +1561,7 @@ const CHARS={
   lucan:{id:'lucan',name:'Lucas Crane',short:'Lucas',role:'Main DPS · Long range',roleKey:'burst',col:'#BFE6FF',who:'20 · senior clerk at the Concord Office, the Chancellor’s adopted son',
     blurb:'Cold, controlled, and hard to reach. Grew up with Kairos in the orphanage, forgot him, and swore never to again.',
     sun:'Taurus',moon:'Virgo',rising:'Aquarius',aspect:'Trine',atkLabel:'GALE',
-    hp:90,atk:20.5,def:0.1,aspd:1.9,spd:160,range:'Long',bars:{HP:3,ATK:5,DEF:2,ASPD:1,SPD:4,RANGE:5},
+    hp:90,atk:18,def:0.1,aspd:1.9,spd:160,range:'Long',bars:{HP:3,ATK:5,DEF:2,ASPD:1,SPD:4,RANGE:5},
     rulers:{venus:'Taurus Sun',mercury:'Virgo Moon',uranus:'Aquarius Rising'},
     mech:'Vow: with Kairos in the party, switching between them shields the one coming in, and Drowsy enemies take +25% from Lucas.',
     kit:{
@@ -1573,12 +1573,12 @@ const CHARS={
       ult:{name:'Tempest',short:'TEMPEST',dur:6,desc:'A tornado for 6s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%. When it ends it bursts for big area damage (400%).'},
       p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
       p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires a Gale Shot from the bench every time Kairos lands a finisher. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
-  cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Burn Sub-DPS · Support',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
+  cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Support · Healer · Fire',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
     blurb:'A true believer who saw what the Church calls mercy, and broke her chain. Fierce, blunt, all or nothing.',
     sun:'Sagittarius',moon:'Capricorn',rising:'Aries',aspect:'Semi-sextile',atkLabel:'CENSER',ess:40,
     hp:105,atk:8,def:0.18,aspd:2.0,spd:156,range:'Mid',bars:{HP:4,ATK:3,DEF:3,ASPD:2,SPD:3,RANGE:2},
     rulers:{jupiter:'Sagittarius Sun',saturn:'Capricorn Moon',mars:'Aries Rising'},
-    mech:'Unchained: the team gets +15 Essence, and burning enemies deal 10% less damage. Her burns keep working from the bench.',
+    mech:'Unchained: the team gets +15 Essence and +8% ATK, and burning enemies deal 10% less damage. A generalist support: she spreads fire, heals (her entrance heals the team 8%, her altar heals 3% a second), and her burns keep working from the bench.',
     kit:{
       entrance:{name:'Kindling',el:'Fire',desc:'A censer slam that fills the fire meter of everything it hits at once.'},
       basic:{name:'Censer',tap:'Three slow flail swings. Weak, and they only fill the fire meter a little.',hold:'Sweep: a spin that hits all around her and spreads burns from burning enemies to the ones next to them.'},
@@ -1606,39 +1606,39 @@ const CHARS={
   zoe:{id:'zoe',name:'Zoe Hart',short:'Zoe',role:'Reaction Sub-DPS · Hunter',roleKey:'sub',col:'#E8743A',who:'19 · Harrow hunter from beyond the Wall',
     blurb:'Loud, blunt and funny. Names her arrows. Hunts for coin to buy back the little sister her family sold.',
     sun:'Sagittarius',moon:'Cancer',rising:'Aries',aspect:'Quincunx',atkLabel:'BOW',ess:30,
-    hp:92,atk:10,def:0.10,aspd:2.2,spd:162,range:'Long',bars:{HP:3,ATK:4,DEF:2,ASPD:3,SPD:4,RANGE:5},
+    hp:92,atk:11,def:0.10,aspd:2.2,spd:162,range:'Long',bars:{HP:3,ATK:4,DEF:2,ASPD:3,SPD:4,RANGE:5},
     rulers:{jupiter:'Sagittarius Sun',mars:'Aries Rising'},
-    mech:'Quick Draw: swap in, soak enemies in fire and water, swap out. Her only off-field move is one arrow every 2s. While she is in the party, enemies take +10% damage from everyone.',
+    mech:'Quick Draw: the team’s fire applier. Her arrows put fire on everything, and from the bench she fires an arrow every 1.5s. While she is in the party, enemies take +10% damage from everyone. Nia’s best partner.',
     kit:{
       entrance:{name:'Kick the Door',el:'Fire',desc:'3 flaming arrows (100% each) at the nearest enemies. Fills 60% of their fire meter.'},
-      basic:{name:'Bow',tap:'Fast fire arrows (100%) that aim themselves. Every 4th is a named arrow that fills twice the meter.',hold:'Flame Pin: a heavy arrow (240%) that fills 50% fire meter and pins the target for 1s.'},
+      basic:{name:'Bow',tap:'Fast fire arrows (100%) that aim themselves and fill fire meter. Every 4th is a named arrow that fills twice as much.',hold:'Flame Pin: a heavy arrow (240%) that fills 50% fire meter and pins the target for 1s.'},
       sun:{name:'Bonfire Shot',short:'BONFIRE',el:'Fire',cd:8,dur:0,desc:'An exploding arrow (280% area) that fills 70% fire meter.'},
       moon:{name:'Homeward Rain',short:'RAIN',el:'Water',cd:10,dur:0,desc:'A sudden arrow rain (200% area) that fills 70% water meter. Zoe heals 6% HP.'},
       combo:{name:'Quincunx · Odd One Out',desc:'Using both skills in a row: her next skill or Entrance applies both fire and water.'},
       ult:{name:'Last Hunt',short:'HUNT',dur:2,desc:'6 huge arrows (170% each) at the toughest enemies, alternating fire and water. Each fills 40% meter.'},
-      p1:{name:'Hunting Call',desc:'From the bench, every 2s she fires one arrow (35%) from the edge of the field at the active character’s target. Fills 13% fire meter.'},
+      p1:{name:'Hunting Call',desc:'From the bench, every 1.5s she fires one arrow (45%) from the edge of the field at the active character’s target. Fills 22% fire meter.'},
       p2:{name:'Harrow Pack',desc:'While she is in the party, enemies take 10% more damage from the whole team.'}}},
   nia:{id:'nia',name:'Nia Hart',short:'Nia',role:'Reaction Main DPS · Vessel',roleKey:'dps',col:'#9FE3D2',who:'16 · former jar-keeper of Pleroma House',
     blurb:'Quiet and gentle, says sorry too much. She can hold any amount of what isn’t hers. She doesn’t know yet what that makes her.',
     sun:'Pisces',moon:'Virgo',rising:'Libra',aspect:'Opposition',atkLabel:'VESSEL',ess:50,
     hp:95,atk:8,def:0.10,aspd:2.0,spd:150,range:'Mid',bars:{HP:3,ATK:2,DEF:2,ASPD:3,SPD:3,RANGE:3},
     rulers:{jupiter:'Pisces Sun',mercury:'Virgo Moon',venus:'Libra Rising'},
-    mech:'Vessel: she can only make air. Every other element she takes. Absorbing pulls an element off an enemy into one of her 3 jars; her attacks then carry air and that element, and Pour empties every jar as reactions.',
+    mech:'Vessel: she absorbs elements off enemies into 3 jars and releases them as reactions with her charged attacks. Every 2 Essence points are +1% ATK for her. With Nia in the party the whole team has +20 Essence; with Zoe too, Nia and Zoe get +10 more.',
     kit:{
-      entrance:{name:'Inhale',el:'Air',desc:'Breathes in: pulls every element off nearby enemies into her jars (up to 3) and deals 120% air in an area.'},
-      basic:{name:'Vessel',tap:'Slow air orbs (95%). Every 4th orb triggers a reaction with her first jar (air + that element) at 80%, using up the jar.',hold:'Pour: empties every jar into one enemy. Each jar sets off its reaction at 100%, back to back.'},
-      sun:{name:'Deep Breath',short:'BREATH',el:'Water',cd:10,dur:10,desc:'Absorbs the elements from every enemy in a wide range. +30 Essence for 10s.'},
-      moon:{name:'Keeper’s Calm',short:'CALM',el:'Earth',cd:12,dur:8,desc:'For 8s: her orbs don’t use up jars, +20% attack speed, and she takes 15% less damage.'},
-      combo:{name:'Opposition · Full Vessel',desc:'Using both skills in a row refills every jar with the last element she absorbed.'},
-      ult:{name:'First Thought',short:'FIRST',dur:10,desc:'For 10s every reaction she sets off hits twice, Pour doesn’t empty the jars, and her reactions deal 30% more.'},
-      p1:{name:'Holds Everything',desc:'+1 Essence for every 2% HP she is missing (up to +30).'},
-      p2:{name:'Nothing of Her Own',desc:'When Nia absorbs an element, the whole team gets +15 Essence for 6s.'}}},
+      entrance:{name:'Inhale',el:'Air',desc:'Air damage around her (140%). Absorbs the elements on nearby enemies; any empty jars fill with water and earth instead.'},
+      basic:{name:'Vessel',tap:'3 air orbs (80%), each absorbing one element from its target into a jar, then a finisher that releases every jar as a reaction (55% each).',hold:'Release: releases every jar into one enemy as reactions (60% each). No jars: a plain air blast.'},
+      sun:{name:'Deep Breath',short:'BREATH',el:'Water',cd:10,dur:0,desc:'Water damage to a large area in front of her (220%). Fills 100% water meter. +1 water jar.'},
+      moon:{name:'Keeper’s Calm',short:'CALM',el:'Earth',cd:12,dur:4,desc:'3 earth shockwaves around her, one every 2s (120% each). Each fills 70% earth meter. +1 earth jar.'},
+      combo:{name:'Opposition · Full Vessel',desc:'Using both skills in a row: +30 Essence and +25% attack speed for 8s, and 1 random jar.'},
+      ult:{name:'First Thought',short:'FIRST',dur:10,desc:'Air damage to every enemy on the field (220%) and absorbs their elements. For 10s her releases don’t use up jars, her reaction elements last 3× longer, and her reactions deal 40% more.'},
+      p1:{name:'Holds Everything',desc:'Every 2 Essence points are +1% ATK for her.'},
+      p2:{name:'Nothing of Her Own',desc:'Team +20 Essence while she is in the party. If Zoe is in the party, Nia and Zoe get +10 more.'}}},
   moth:{id:'moth',name:'Moth',short:'Moth',role:'Debuffer · Sub-DPS',roleKey:'sub',col:'#A98BC8',who:'22 · tunnel smuggler under the Wall',
     blurb:'Fast talker, always has a deal. Lies easily and hates herself for it. Loyal to exactly one person: the brother who forgot her.',
     sun:'Gemini',moon:'Scorpio',rising:'Libra',aspect:'Quincunx',atkLabel:'DAGGERS',ess:20,
-    hp:86,atk:8.5,def:0.08,aspd:2.8,spd:190,range:'Close',bars:{HP:2,ATK:3,DEF:1,ASPD:4,SPD:5,RANGE:1},
+    hp:86,atk:10,def:0.08,aspd:2.8,spd:190,range:'Close',bars:{HP:2,ATK:3,DEF:1,ASPD:4,SPD:5,RANGE:1},
     rulers:{mercury:'Gemini Sun',mars:'Scorpio Moon',venus:'Libra Rising'},
-    mech:'Two Faces: Crit Mark (+15% crit rate, +30% crit damage against it) or Soft Mark (meters fill 40% faster, +20% reaction damage). When a marked enemy dies, its mark jumps to the nearest one. After 5s on the field she takes 30% more damage, so swap her out.',
+    mech:'Two Faces: Crit Mark (+15% crit rate, +30% crit damage against it) or Soft Mark (meters fill 40% faster, +20% reaction damage). When a marked enemy dies, its mark jumps to the nearest one. After 5s on the field she takes 30% more damage, so swap her out. Quick swap: with Moth in the party every entrance recharges 40% faster. Whoever swaps in after Moth gets a 1.5× entrance and +15% damage for 5s.',
     kit:{
       entrance:{name:'Back Door',el:'Air',desc:'Blinks behind the nearest enemy and stabs (260%), applying her last mark. +30% damage for 3s.'},
       basic:{name:'Twin Daggers',tap:'A fast 4-hit combo (70%, 70%, 70%, 150%).',hold:'Wall-Slip: dashes through enemies (150%).'},
@@ -1647,21 +1647,21 @@ const CHARS={
       combo:{name:'Quincunx · Double Deal',desc:'Using both skills in a row: for 6s, marked enemies count as having both marks.'},
       ult:{name:'Black Market',short:'MARKET',dur:10,desc:'For 10s every enemy takes 20% more damage from everything, and every enemy on screen gets her last mark.'},
       p1:{name:'Parting Gift',desc:'After she swaps out, she throws a dagger from the bench every 1s for 4s (90%) at marked enemies, refreshing their marks.'},
-      p2:{name:'Cut Rate',desc:'While she is in the party, the whole team gains Pneuma 15% faster.'}}},
+      p2:{name:'Cut Rate',desc:'While she is in the party, the team gains Pneuma 15% faster and every entrance recharges 40% faster. Swapping out of Moth gives the next character a 1.5× entrance and +15% damage for 5s.'}}},
   basil:{id:'basil',name:'Old Basil',short:'Basil',role:'Healer · Roots',roleKey:'heal',col:'#8BC07A',who:'about 130 · the last priest of Iao',
     blurb:'Warm, slow, dry humor. Talks to trees. The only one outside the Wall who doesn’t hate Jupiter. He just wants to sleep.',
-    sun:'Cancer',moon:'Taurus',rising:'Pisces',aspect:'Sextile',atkLabel:'STAFF',ess:20,
+    sun:'Cancer',moon:'Taurus',rising:'Virgo',aspect:'Sextile',atkLabel:'STAFF',ess:20,
     hp:115,atk:7,def:0.20,aspd:1.2,spd:140,range:'Mid',bars:{HP:4,ATK:1,DEF:4,ASPD:1,SPD:2,RANGE:3},
-    rulers:{venus:'Taurus Moon',jupiter:'Pisces Rising'},
-    mech:'Roots: every reaction sprouts a root (once per second, 10 at most). A root explodes after 4s: 70% earth, a little earth meter, and it heals the active character 4% of Basil’s HP. Once per fight, a blow that would down him roots him instead: 3s untouchable and 50% HP back.',
+    rulers:{venus:'Taurus Moon',mercury:'Virgo Rising'},
+    mech:'Roots: every reaction by anyone sprouts a root (once per second, 5 at most; a 6th pops the oldest). A root bursts after 4s: a little earth damage, a lot of earth meter, and a shield on the active character (8% of Basil’s HP, scales off DEF). He applies a lot of earth but deals little damage.',
     kit:{
-      entrance:{name:'Old Man Rises',el:'Earth',desc:'Rises out of the ground (180% area) and leaves 3 roots.'},
-      basic:{name:'Root Staff',tap:'Slow water swings (90%). Each hit takes 0.5s off his Sun and Moon cooldowns.',hold:'Wake Up: one root explodes right away.'},
+      entrance:{name:'Old Man Rises',el:'Earth',desc:'Rises out of the ground (140% area, fills 60% earth meter) and leaves 3 roots.'},
+      basic:{name:'Root Staff',tap:'Slow earth swings (80%) that fill earth meter. Each hit takes 0.5s off his Sun and Moon cooldowns.',hold:'Wake Up: one root explodes right away.'},
       sun:{name:'Spring Bloom',short:'BLOOM',el:'Water',cd:14,dur:0,desc:'A water burst (220% area) that fills 30% water meter, and 5 roots.'},
-      moon:{name:'Old Growth',short:'GROWTH',el:'Earth',cd:14,dur:0,desc:'An earth burst (220% area) that fills 30% earth meter, and 5 roots.'},
+      moon:{name:'Old Growth',short:'GROWTH',el:'Earth',cd:14,dur:0,desc:'An earth burst (180% area) that fills 80% earth meter, and 5 roots.'},
       combo:{name:'Sextile · Seasons',desc:'Using both skills in a row explodes every root at once, then sprouts 3 new ones.'},
-      ult:{name:'Long Rest',short:'REST',dur:12,desc:'Heals everyone 30%, sprouts 5 roots, and gives the team +20 Essence for 12s. Does not revive.'},
-      p1:{name:'Too Old to Die',desc:'His healing is 40% stronger on anyone below 30% HP.'},
+      ult:{name:'Long Rest',short:'REST',dur:12,desc:'A big team shield (40% of his HP, scales off DEF, 12s), 5 roots, and the team +20 Essence for 12s.'},
+      p1:{name:'Bark',desc:'Every root that bursts shields the active character for 8% of his HP (scales off DEF). Max 5 roots; a 6th pops the oldest.'},
       p2:{name:'Garden',desc:'Enemies hit by a root explosion have 15% less defense for 3s.'}}},
   seth:{id:'seth',name:'Seth Ward',short:'Seth',role:'On-field Buffer',roleKey:'sub',col:'#8A8FB8',who:'24 · Warden of Saturn’s border',
     blurb:'Stiff, honest, by-the-book. Few words. Believes order keeps people alive, and is slowly learning it is also a cage.',
@@ -2502,7 +2502,10 @@ function playerHit(t,dmg,o={}){
   if(o.summon&&src&&src.id==='theo'&&team.eurekaT>0)m*=1.3;
   if(sfx2.dmgPct)bonus+=sfx2.dmgPct;
   if(src&&src.perfUntil>T)bonus+=0.30;
-  if(src&&src.id==='cain')bonus+=effDef(src); // Cain scales off DEF: +1% damage per DEF point
+  if(src&&src.id==='cain')bonus+=effDef(src);
+  if(src&&src.id==='nia')bonus+=essOf(src)*0.005;
+  if(inParty('cass'))bonus+=0.08; // Cassie: team +8% ATK // Nia: +1% ATK per Essence point
+  if(src&&src.mothBoostT>T)bonus+=0.15; // Moth's deal: +15% for 5s after she hands over // Cain scales off DEF: +1% damage per DEF point
   if(o.basic&&sfx2.basicPct)bonus+=sfx2.basicPct;
   if(team.chordT>0)bonus+=0.15;
   if(src&&src.haloT>T)bonus+=0.10;
@@ -2952,7 +2955,7 @@ function elOfHit(src,o){if(o.gel)return o.gel;if(!src||!src.ch)return null;const
 let ESS_B0=0;function essBase(src){if(!ESS_B0){let a=0,n=0;for(const k in CHARS){a+=CHARS[k].atk;n++;}ESS_B0=a/n;}return ESS_B0*(1+0.045*(((src&&src.rec)||1)-1));}
 function essOf(m){if(!m)return 0;let v=(m.ess||0)+(inParty('cass')?15:0)+(team&&team.absT>0?30:0);
   if(m===player&&zones.some(z=>z.kind==='altar'&&dist(player,z)<z.r))v+=25;if(m.essSt){m.essSt=m.essSt.filter(x=>x>T);v+=10*m.essSt.length;}
-  if(team){if(team.badLuck)v-=5*team.badLuck.filter(x=>x>T).length;if(team.niaEssT>0)v+=15;if(team.basilEssT>0)v+=20;}if(m.id==='nia'){if(m.essUpT>T)v+=30;v+=Math.min(30,Math.floor((1-m.hp/m.maxHp)*50));}return v;}
+  if(team){if(team.badLuck)v-=5*team.badLuck.filter(x=>x>T).length;if(team.basilEssT>0)v+=20;if(inParty('nia'))v+=20;if((m.id==='nia'||m.id==='zoe')&&inParty('nia')&&inParty('zoe'))v+=10;}if(m.id==='nia'&&m.essUpT>T)v+=30;return v;}
 function essHit(t,pct,src,o){if(!t||t.dead||pct<=0)return;if(src&&src.reactK)pct*=src.reactK;if(hasSet(src,'orbit',3))pct*=1.3;playerHit(t,essBase(src)*pct*(1+essOf(src)/100),Object.assign({src,ess:true,col:C.fire},o||{}));}
 const elHas=(t,k)=>!!(t.els&&t.els[k]>T);
 function elK(e){return (e&&e.mudUntil>T?0.8:1)*(e&&inParty('cass')&&((e.fb&&e.fb.n>0)||e.burnT>0)?0.9:1);}
@@ -3128,7 +3131,7 @@ const KITS={
     moon(p,combo){kAnim(p,'altar');const at=aimPoint(p,200);zones.push({kind:'altar',x:at.x,y:at.y,r:110,t:8,max:8,acc:0,src:p});burstParts(at.x,at.y,C.earth,24,160);shake(3,0.1);sfx('thud');},
     ult(p){let n=0;for(const t of allTargets()){if(t.dead)continue;if(t.fb&&t.fb.n>0){essHit(t,t.fb.n*t.fb.pct*1.5,t.fb.src,{col:C.fire,skill:'ult'});t.fb=null;if(t.els)t.els.fire=0;n++;burstParts(t.x,t.y,C.fire,16,200);}addGauge(t,'fire',50,p);}
       team.absT=10+starFx(p).ultDur;ring(p.x,p.y,200,C.gold,0.6);burstParts(p.x,p.y,C.fire,50,300);shake(6,0.2);sfx('boom');addText(p.x,p.y-44,n?'ABSOLUTION ×'+n:'ABSOLUTION',C.gold,12,{life:1});},
-    entrance(p,pw){kAnim(p,'ent');shake(3,0.12);radial(p.x,p.y,110,p.atk*1.0*pw,{knock:140,col:C.fire,src:p,gb:100,gel:'fire'});burstParts(p.x,p.y,C.fire,22,170);sfx('boom');},
+    entrance(p,pw){kAnim(p,'ent');shake(3,0.12);radial(p.x,p.y,110,p.atk*1.0*pw,{knock:140,col:C.fire,src:p,gb:100,gel:'fire'});for(const m of team.members)heal(m,m.maxHp*0.08,{by:p,show:m===player});burstParts(p.x,p.y,C.fire,22,170);sfx('boom');},
     update(p,dt){},
     status(p){const l=[];for(const z of zones){if(z.kind==='halo')l.push([C.fire,'HALO '+z.t.toFixed(1)+'s']);if(z.kind==='altar')l.push([C.earth,'ALTAR '+z.t.toFixed(1)+'s']);}if(team.heresyT>0)l.push([C.fire,'HERESY '+team.heresyT.toFixed(1)+'s']);if(team.absT>0)l.push([C.gold,'ABSOLUTION '+team.absT.toFixed(1)+'s']);return l;},
     sunUp:p=>{let m=0;for(const z of zones)if(z.kind==='halo')m=Math.max(m,z.t);return m;}, moonUp:p=>{let m=0;for(const z of zones)if(z.kind==='altar')m=Math.max(m,z.t);return m;}},
@@ -3154,18 +3157,26 @@ function c2Arrow(p,t,dmg,o){const a=t?Math.atan2(t.y-(p.y-8),t.x-p.x):Math.atan2
 function mothMark(t,k,dur){if(!t||t.dead)return;t.mm={k,until:T+(dur||10)*debuffK()};}
 function mmHas(t,k){return !!(t&&t.mm&&t.mm.until>T&&(t.mm.k===k||team.dealT>0));}
 // ── roots (Basil)
-function rootSprout(x,y,n,spread){const b=memberOf('basil');if(!b)return;for(let i=0;i<n;i++){if(C2.roots.length>=10)C2.roots.shift();const a=rand()*TAU,r=spread?rr(20,spread):0;
+function rootSprout(x,y,n,spread){const b=memberOf('basil');if(!b)return;for(let i=0;i<n;i++){C2.roots=C2.roots.filter(q=>q.t>0);if(C2.roots.length>=5)rootPop(C2.roots[0]);C2.roots=C2.roots.filter(q=>q.t>0);const a=rand()*TAU,r=spread?rr(20,spread):0;
   C2.roots.push({x:clamp(x+Math.cos(a)*r,AX0+20,AX1-20),y:clamp(y+Math.sin(a)*r*0.7,AY0+20,AY1-20),t:4+i*0.08,src:b});}}
-function rootPop(r){const b=r.src;r.t=-1;if(!b)return;radial(r.x,r.y,62,b.atk*0.7,{col:EL_COL.earth,src:b,gel:'earth',gb:15,root:1});
+function rootPop(r){const b=r.src;r.t=-1;if(!b)return;radial(r.x,r.y,62,b.atk*0.5,{col:EL_COL.earth,src:b,gel:'earth',gb:40,root:1});
   for(const t of c2Near(r.x,r.y,70))t.rootDefUntil=T+3;
-  if(player&&!player.down&&Math.hypot(player.x-r.x,player.y-r.y)<160)heal(player,b.maxHp*0.04,{by:b,basil:1});
+  if(player&&!player.down)addShield(b.maxHp*BASIL_K.shield*defScale(b),6,true);
   burstParts(r.x,r.y,'#8BC07A',12,140);ring(r.x,r.y,62,'#8BC07A',0.35);}
 // ── Nia's jars
 function niaAbsorb(p,t){if(!t||t.dead||!t.els)return 0;let n=0;for(const el of ELS){if(p.jars.length>=3)break;if(!elHas(t,el)&&!((t.gauge&&t.gauge[el])>=25))continue;
     t.els[el]=0;if(t.gauge)t.gauge[el]=0;if(el==='fire')t.fb=null;if(el==='air')t.shr=null;p.jars.push(el);p.lastAbs=el;n++;beams.push({a:t,b:p,life:0.3,col:EL_COL[el]});}
   if(n){team.niaEssT=6;addText(p.x,p.y-40,'ABSORB ×'+n,'#9FE3D2',10,{life:0.8});}return n;}
-function niaReact(p,t,el,k){if(!t||t.dead)return;t.els=t.els||{};t.gauge=t.gauge||{};p.reactK=k*(p.ftT>0?1.3:1);
-  const go=()=>{if(t.dead)return;t.els[el]=T+1;elReact(t,'air',el==='air'?'water':el,p);};go();if(p.ftT>0)go();p.reactK=0;}
+const NIA_K={tap:0.8,fin:1.0,hold:1.1,sun:2.2,quake:1.2,ult:2.2,ent:1.4,react:0.55};
+function niaAspd(p){return effAspd(p)*(p.calmT>0?1.25:1);}
+function niaAddJar(p,el,quiet){p.jars=p.jars||[];if(p.jars.length>=3)return;p.jars.push(el);p.lastAbs=el;if(!quiet)addText(p.x,p.y-52,'+'+el.toUpperCase()+' JAR',EL_COL[el],9,{life:0.6});}
+function niaAbsorbOne(p,t){if(!t||t.dead||!t.els||p.jars.length>=3)return 0;for(const el of ELS){if(!elHas(t,el)&&!((t.gauge&&t.gauge[el])>=25))continue;t.els[el]=0;if(t.gauge)t.gauge[el]=0;if(el==='fire')t.fb=null;if(el==='air')t.shr=null;p.jars.push(el);p.lastAbs=el;beams.push({a:t,b:p,life:0.25,col:EL_COL[el]});return 1;}return 0;}
+// charged release: every jar reacts on the target; in First Thought the jars stay. No jars: a plain air blast.
+function niaRelease(p,t,k){if(!t)return;if(!p.jars.length){radial(t.x,t.y,80,p.atk*1.8*k,{basic:true,src:p,col:'#CFEFE6',gel:'air',gb:25});ring(t.x,t.y,80,'#CFEFE6',0.4);return;}
+  const js=p.jars.slice();if(!(p.ftT>0))p.jars=[];js.forEach(el=>niaReact(p,t,el,k*NIA_K.react));beams.push({a:p,b:t,life:0.35,col:'#9FE3D2'});addText(p.x,p.y-40,'RELEASE ×'+js.length,'#9FE3D2',11,{life:0.9});shake(3,0.12);}
+function niaCombo(p){p.essUpT=T+8;p.calmT=8;niaAddJar(p,pick(['water','earth','fire']));addText(p.x,p.y-56,'FULL VESSEL · +30 ESSENCE · +25% SPEED',C.gold,9,{life:1});}
+function niaReact(p,t,el,k){if(!t||t.dead)return;t.els=t.els||{};t.gauge=t.gauge||{};p.reactK=k*(p.ftT>0?1.4:1);
+  const go=()=>{if(t.dead)return;t.els[el]=T+(p.ftT>0?3:1);elReact(t,'air',el==='air'?'water':el,p);};go();p.reactK=0;}
 // ── damage hooks (called from playerHit)
 function c2Hit(t,o,src){const r={v:0,b:0,crit:false,cd:0};
   if(team.badLuck){team.badLuck=team.badLuck.filter(x=>x>T);r.b-=0.05*team.badLuck.length;}
@@ -3189,7 +3200,7 @@ function c2After(t,dmg,o,src){if(SF_DEV&&src&&src.id){const D=window.__dmg=windo
 Object.assign(KITS,{
   zoe:{chargeT:0.5,
     tap(p){kAnim(p,'shot');const a=c2Aim(p,520);faceTo(a);p.zn=((p.zn|0)+1)%4;const named=p.zn===0;
-      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*1.0,mult:1+consumeSwift(),basic:true,spd:900,r:named?6:5,life:0.7,kind:'arrow',src:p,pn:0.7,col:named?C.gold:'#FFB070',gb:named?24:12,big:named}));
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*1.0,mult:1+consumeSwift(),basic:true,spd:900,r:named?6:5,life:0.7,kind:'arrow',src:p,pn:0.7,col:named?C.gold:'#FFB070',gel:'fire',gb:named?35:18,big:named}));
       p.atkCd=1/effAspd(p);sfx('dart');},
     hold(p){kAnim(p,'snipe');const a=c2Aim(p,560);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*2.4,mult:1+consumeSwift(),basic:true,spd:1000,r:7,life:0.7,kind:'arrow',big:true,src:p,pn:1.4,col:'#FF7A45',gb:50,stun:1}));p.atkCd=0.55;sfx('laser');shake(2,0.06);},
     sun(p,combo){kAnim(p,'fan');const at=aimPoint(p,480);faceTo({x:Math.sign(at.x-p.x)||1,y:0});
@@ -3203,23 +3214,26 @@ Object.assign(KITS,{
     entrance(p,pw){kAnim(p,'ent');const ts=c2Near(p.x,p.y,480,3);for(const t of ts)playerHit(t,p.atk*1.0*pw,{src:p,gel:'fire',gb:60,col:C.fire});
       if(p.odd){p.odd=0;for(const t of ts)addGauge(t,'water',50,p);}for(const t of ts)beams.push({a:p,b:t,life:0.2,col:C.fire});sfx('heavy');},
     update(p,dt){},
-    bench(m,dt){m.hcT=(m.hcT??2)-dt;if(m.hcT>0)return;m.hcT=2;const t=nearestTarget(player.x,player.y,560,null);if(t){const sx=t.x<W/2?AX0+6:AX1-6,sy=clamp(t.y-120,AY0+6,AY1-6);shots.push(mkShot(sx,sy,Math.atan2(t.y-sy,t.x-sx),{dmg:m.atk*0.35,spd:1100,r:5,life:1.2,kind:'arrow',big:true,src:m,pn:0.3,col:'#FFB070',gel:'fire',gb:13,skill:'bench'}));sfx('dart');}},
+    bench(m,dt){m.hcT=(m.hcT??1.5)-dt;if(m.hcT>0)return;m.hcT=1.5;const t=nearestTarget(player.x,player.y,560,null);if(t){const sx=t.x<W/2?AX0+6:AX1-6,sy=clamp(t.y-120,AY0+6,AY1-6);shots.push(mkShot(sx,sy,Math.atan2(t.y-sy,t.x-sx),{dmg:m.atk*0.45,spd:1100,r:5,life:1.2,kind:'arrow',big:true,src:m,pn:0.3,col:'#FFB070',gel:'fire',gb:22,skill:'bench'}));sfx('dart');}},
     status(p){const l=[];if(p.odd)l.push([C.gold,'ODD ONE OUT · next skill: fire + water']);l.push(['#FFB070','NAMED ARROW IN '+(4-((p.zn|0)%4))]);return l;},
     sunUp:p=>0,moonUp:p=>0},
   nia:{chargeT:0.5,
-    tap(p){kAnim(p,'pulse');const a=c2Aim(p,380);faceTo(a);p.on=((p.on|0)+1)%4;
-      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*0.95,mult:1+consumeSwift(),basic:true,spd:520,r:5,life:0.8,kind:'dart',src:p,pn:0.7,col:p.jars.length?EL_COL[p.jars[0]]:'#CFEFE6'}));
-      if(p.on===0&&p.jars.length&&a.t){const el=p.calmT>0||p.ftT>0?p.jars[0]:p.jars.shift();niaReact(p,a.t,el,0.8);}
-      p.atkCd=1/(effAspd(p)*(p.calmT>0?1.2:1));sfx('dart');},
-    hold(p){kAnim(p,'ring');const t=nearestTarget(p.x,p.y,380,null);if(!t){p.atkCd=0.3;return;}if(!p.jars.length){radial(t.x,t.y,80,p.atk*1.8,{basic:true,src:p,col:'#CFEFE6',gel:'air',gb:25});ring(t.x,t.y,80,'#CFEFE6',0.4);addText(p.x,p.y-34,'EMPTY · GUST',C.ash,9,{life:0.6});p.atkCd=0.6;sfx('splash');return;}
-      const js=p.jars.slice();if(!(p.ftT>0))p.jars=[];js.forEach((el,i)=>niaReact(p,t,el,1.0));beams.push({a:p,b:t,life:0.35,col:'#9FE3D2'});addText(p.x,p.y-40,'POUR ×'+js.length,'#9FE3D2',11,{life:0.9});shake(3,0.12);p.atkCd=0.6;sfx('splash');},
-    sun(p,combo){kAnim(p,'burst');let n=0;for(const t of c2Near(p.x,p.y,300))n+=niaAbsorb(p,t);p.essUpT=T+10;ring(p.x,p.y,300,'#9FE3D2',0.5);if(combo&&p.lastAbs)while(p.jars.length<3)p.jars.push(p.lastAbs);sfx('bless');},
-    moon(p,combo){kAnim(p,'push');p.calmT=8;ring(p.x,p.y,50,EL_COL.earth,0.5);addText(p.x,p.y-40,'KEEPER’S CALM',EL_COL.earth,10,{life:0.9});if(combo&&p.lastAbs)while(p.jars.length<3)p.jars.push(p.lastAbs);sfx('skill');},
-    ult(p){p.ftT=10+starFx(p).ultDur;if(!p.jars.length)p.jars=['water','earth'];burstParts(p.x,p.y,'#9FE3D2',40,240);ring(p.x,p.y,160,'#9FE3D2',0.6);},
-    entrance(p,pw){kAnim(p,'ent');for(const t of c2Near(p.x,p.y,180))niaAbsorb(p,t);radial(p.x,p.y,130,p.atk*1.2*pw,{col:'#CFEFE6',src:p,gel:'air',gb:20});ring(p.x,p.y,130,'#CFEFE6',0.45);},
-    update(p,dt){p.jars=p.jars||[];if(p.calmT>0)p.calmT-=dt;if(p.ftT>0)p.ftT-=dt;},
-    status(p){const l=[[ '#9FE3D2','JARS: '+((p.jars||[]).map(e=>e.toUpperCase()).join(' · ')||'empty')]];if(p.calmT>0)l.push([EL_COL.earth,'CALM '+p.calmT.toFixed(1)+'s']);if(p.ftT>0)l.push([C.gold,'FIRST THOUGHT '+p.ftT.toFixed(1)+'s']);return l;},
-    sunUp:p=>Math.max(0,(p.essUpT||0)-T),moonUp:p=>p.calmT||0},
+    tap(p){kAnim(p,'pulse');const a=c2Aim(p,380);faceTo(a);const st=comboN(p,4),fin=st===3;
+      if(fin){const t=a.t||nearestTarget(p.x,p.y,380,null);niaRelease(p,t,NIA_K.fin);p.atkCd=0.9/niaAspd(p);sfx('splash');return;}
+      shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*NIA_K.tap,mult:1+consumeSwift(),basic:true,spd:560,r:5,life:0.8,kind:'dart',src:p,pn:0.7,gel:'air',gb:8,col:p.jars.length?EL_COL[p.jars[p.jars.length-1]]:'#CFEFE6'}));
+      if(a.t)niaAbsorbOne(p,a.t);p.atkCd=0.75/niaAspd(p);sfx('dart');},
+    hold(p){kAnim(p,'ring');const t=nearestTarget(p.x,p.y,380,null);if(!t){p.atkCd=0.3;return;}niaRelease(p,t,NIA_K.hold);p.atkCd=0.6;},
+    sun(p,combo){kAnim(p,'burst');const a=c2Aim(p,300),cx=p.x+(a.x||p.face||1)*120,cy=p.y+(a.y||0)*120;
+      radial(cx,cy,150,p.atk*NIA_K.sun,{skill:'sun',src:p,col:C.water,gel:'water',gb:100});ring(cx,cy,150,C.water,0.5);niaAddJar(p,'water');if(combo)niaCombo(p);sfx('splash');},
+    moon(p,combo){kAnim(p,'push');p.quakes=[0,2,4].map(d=>T+d);niaAddJar(p,'earth');addText(p.x,p.y-40,'SHOCKWAVES ×3',EL_COL.earth,10,{life:0.9});if(combo)niaCombo(p);sfx('thud');},
+    ult(p){for(const t of allTargets()){playerHit(t,p.atk*NIA_K.ult,{skill:'ult',src:p,col:'#CFEFE6',gel:'air',gb:30});niaAbsorb(p,t);}
+      p.ftT=10+starFx(p).ultDur;burstParts(p.x,p.y,'#9FE3D2',40,240);ring(p.x,p.y,260,'#9FE3D2',0.6);addText(p.x,p.y-48,'FIRST THOUGHT',C.gold,12,{life:1});},
+    entrance(p,pw){kAnim(p,'ent');for(const t of c2Near(p.x,p.y,180))niaAbsorb(p,t);let k=0;while(p.jars.length<3)niaAddJar(p,k++%2?'earth':'water',true);
+      radial(p.x,p.y,130,p.atk*NIA_K.ent*pw,{col:'#CFEFE6',src:p,gel:'air',gb:20});ring(p.x,p.y,130,'#CFEFE6',0.45);},
+    update(p,dt){p.jars=p.jars||[];if(p.calmT>0)p.calmT-=dt;if(p.ftT>0)p.ftT-=dt;
+      if(p.quakes&&p.quakes.length&&T>=p.quakes[0]){p.quakes.shift();const c=p===player?p:player;radial(c.x,c.y,120,p.atk*NIA_K.quake,{skill:'moon',src:p,col:EL_COL.earth,gel:'earth',gb:70,knock:60});ring(c.x,c.y,120,EL_COL.earth,0.4);groundCrack(c.x,c.y+4,70,1.2);shake(2,0.08);}},
+    status(p){const l=[[ '#9FE3D2','JARS: '+((p.jars||[]).map(e=>e.toUpperCase()).join(' · ')||'empty')+' · ESSENCE '+essOf(p)+' (+'+Math.round(essOf(p)*0.5)+'% ATK)']];if(p.calmT>0)l.push([EL_COL.earth,'FULL VESSEL '+p.calmT.toFixed(1)+'s']);if(p.ftT>0)l.push([C.gold,'FIRST THOUGHT '+p.ftT.toFixed(1)+'s']);return l;},
+    sunUp:p=>0,moonUp:p=>p.quakes&&p.quakes.length?p.quakes[p.quakes.length-1]-T:0},
   moth:{chargeT:0.45,
     tap(p){const a=aimDir(140);faceTo(a);const st=comboN(p,4);kAnim(p,st===3?'b3':st%2?'b2':'b1');
       meleeArc(a,50,0.9,p.atk*(st===3?1.5:0.7),{basic:true,mult:1+consumeSwift(),knock:st===3?120:40,pn:0.6,col:st%2?'#A98BC8':'#E8E8F0',src:p});swings.push({x:p.x,y:p.y,ang:Math.atan2(a.y,a.x)+(st%2?0.3:-0.3),r:st===3?62:50,half:st===3?Math.PI:0.9,life:0.16,max:0.16,col:st%2?'#A98BC8':'#E8E8F0'});
@@ -3240,15 +3254,15 @@ Object.assign(KITS,{
       const ov=5-(T-(p.swapAt||0));l.push(ov>0?['#A98BC8','SWAP OUT IN '+ov.toFixed(1)+'s']:[C.danger,'OVERSTAYED · +30% DMG TAKEN']);return l;},
     sunUp:p=>0,moonUp:p=>team.dealT||0},
   basil:{chargeT:0.5,
-    tap(p){kAnim(p,'flick');const a=aimDir(220);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*0.9,mult:1+consumeSwift(),basic:true,spd:520,r:6,life:0.5,kind:'dart',src:p,pn:0.8,col:C.water,gb:10,onHitCd:1}));
+    tap(p){kAnim(p,'flick');const a=aimDir(220);faceTo(a);shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*0.8,mult:1+consumeSwift(),basic:true,spd:520,r:6,life:0.5,kind:'dart',src:p,pn:0.8,col:EL_COL.earth,gel:'earth',gb:22,onHitCd:1}));
       ring(p.x+a.x*16,p.y+a.y*16-6,14,C.water,0.25);p.cd.sun=Math.max(0,p.cd.sun-0.5);p.cd.moon=Math.max(0,p.cd.moon-0.5);p.atkCd=1/effAspd(p);sfx('dart');},
     hold(p){kAnim(p,'lob');const r=C2.roots.find(q=>q.t>0);if(r)rootPop(r);else addText(p.x,p.y-34,'NO ROOTS',C.ash,10,{life:0.6});p.atkCd=0.4;},
     sun(p,combo){kAnim(p,'clap');const at=aimPoint(p,260);radial(at.x,at.y,100,p.atk*2.2,{skill:'sun',src:p,gel:'water',gb:30,col:C.water});ring(at.x,at.y,100,C.water,0.45);rootSprout(at.x,at.y,5,90);if(combo)basilSeasons(at);sfx('splash');},
-    moon(p,combo){kAnim(p,'kneel');const at=aimPoint(p,260);radial(at.x,at.y,100,p.atk*2.2,{skill:'moon',src:p,gel:'earth',gb:30,col:EL_COL.earth});ring(at.x,at.y,100,EL_COL.earth,0.45);rootSprout(at.x,at.y,5,90);if(combo)basilSeasons(at);sfx('thud');},
-    ult(p){for(const m of team.members)heal(m,m.maxHp*0.30,{by:p,show:m===player,basil:1});rootSprout(player.x,player.y,5,120);team.basilEssT=12+starFx(p).ultDur;burstParts(p.x,p.y,'#8BC07A',40,220);},
-    entrance(p,pw){kAnim(p,'ent');radial(p.x,p.y,95,p.atk*1.8*pw,{src:p,gel:'earth',gb:20,col:EL_COL.earth,knock:160});rootSprout(p.x,p.y,3,80);burstParts(p.x,p.y,'#7A5A36',24,160);shake(3,0.12);sfx('thud');},
+    moon(p,combo){kAnim(p,'kneel');const at=aimPoint(p,260);radial(at.x,at.y,100,p.atk*1.8,{skill:'moon',src:p,gel:'earth',gb:80,col:EL_COL.earth});ring(at.x,at.y,100,EL_COL.earth,0.45);rootSprout(at.x,at.y,5,90);if(combo)basilSeasons(at);sfx('thud');},
+    ult(p){addShield(p.maxHp*BASIL_K.ult*defScale(p),12,true);rootSprout(player.x,player.y,5,120);team.basilEssT=12+starFx(p).ultDur;burstParts(p.x,p.y,'#8BC07A',40,220);},
+    entrance(p,pw){kAnim(p,'ent');radial(p.x,p.y,95,p.atk*1.4*pw,{src:p,gel:'earth',gb:60,col:EL_COL.earth,knock:160});rootSprout(p.x,p.y,3,80);burstParts(p.x,p.y,'#7A5A36',24,160);shake(3,0.12);sfx('thud');},
     update(p,dt){},
-    status(p){const l=[['#8BC07A','ROOTS '+C2.roots.filter(r=>r.t>0).length+'/10']];if(team.basilEssT>0)l.push([C.gold,'LONG REST +20 ESSENCE '+team.basilEssT.toFixed(1)+'s']);l.push([C.hp,p.rootUsed?'ROOTED · spent':'ROOTED · ready']);return l;},
+    status(p){const l=[['#8BC07A','ROOTS '+C2.roots.filter(r=>r.t>0).length+'/5']];if(team.basilEssT>0)l.push([C.gold,'LONG REST +20 ESSENCE '+team.basilEssT.toFixed(1)+'s']);l.push([C.hp,p.rootUsed?'ROOTED · spent':'ROOTED · ready']);return l;},
     sunUp:p=>0,moonUp:p=>0},
   // ───────── Seth (rework): on-field buffer. Builds Overdue (0–10) on his attacks; every stack is +X% Ultimate damage for the whole team.
   seth:{chargeT:0.8,
@@ -3319,15 +3333,16 @@ function c2UltFx(x,y,col,dark,R,kind){slowReal=Math.max(slowReal,0.18);shake(9,0
   if(kind==='wings'){for(let i=0;i<24;i++){const a=i/24*TAU;part(x,y-10,Math.cos(a)*rr(120,260),Math.sin(a)*rr(60,140),rr(0.6,1),i%2?col:'#E8DCF0',rr(2,3.4));}}
   burstParts(x,y,col,40,300);ring(x,y,R,col,0.7);}
 function cainShieldHeal(p){if((p.shHealT||0)>T)return;p.shHealT=T+0.5;const g=heal(p,p.maxHp*0.02,{show:true});if(g>=1)addText(p.x,p.y-48,'SHIELDED · HEAL','#C8CCE8',9,{life:0.7});}
+const BASIL_K={shield:0.08,ult:0.40};
 function basilSeasons(at){for(const r of C2.roots)if(r.t>0)rootPop(r);rootSprout(at.x,at.y,3,80);setBanner('Seasons','Every root bursts',0.9);}
 function sethRewritten(p){for(const m of team.members)if(!m.down)m.pn=Math.min(team.maxPn,(m.pn||0)+10);addShield(p.maxHp*0.06,8,true);if(team.shield)team.shield.seth=1;}
 function mothTrapPop(q){const p=q.src;q.t=-1;radial(q.x,q.y,90,p.atk*2.0,{skill:'moon',src:p,gel:'water',gb:30,col:C.water});
   for(const t of c2Near(q.x,q.y,100)){mothMark(t,'soft',10);addText(t.x,t.y-(t.r||20)-14,'SOFT MARK','#A98BC8',9,{life:0.7});}ring(q.x,q.y,90,'#A98BC8',0.45);burstParts(q.x,q.y,'#A98BC8',18,160);sfx('splash');}
 function c2Tips(){const P=player;if(!P||state!=='play')return;const id=P.id;
   if(id==='zoe')tip('c2_zoe','swap','Zoe · quick swap','Fire Bonfire Shot or Homeward Rain, then swap out. From the bench she shoots one arrow every 2s, and enemies take +10% damage while she is in the party.');
-  if(id==='nia'){tip('c2_nia','ult','Nia · the jars','Nia steals elements off enemies into the 3 jars over her head (Entrance and Deep Breath). Hold attack to Pour them out as reactions. Empty jars: hold fires a plain gust.');if((P.jars||[]).length>=2)tip('c2_nia2','ult','Jars full','Hold attack now to Pour every jar as a chain of reactions.');}
+  if(id==='nia'){tip('c2_nia','ult','Nia · the jars','Three taps each steal one element into a jar; the 4th hit (or hold) releases every jar as a reaction. Sun adds a water jar, Moon an earth jar. Every 2 Essence points are +1% ATK for her.');}
   if(id==='moth')tip('c2_moth','swap','Moth · in and out','The ring around her shows 5 seconds. After that she takes 30% more damage: swap out. Gold diamonds are Crit Marks, purple ones are Soft Marks.');
-  if(id==='basil')tip('c2_basil','hp','Basil · roots','Every reaction grows a root. Roots burst after 4s to hurt, heal and lower defense; they flash yellow just before. Hold attack to burst one now.');
+  if(id==='basil')tip('c2_basil','hp','Basil · roots','Every reaction by anyone grows a root (5 max). When a root bursts it shields whoever is on the field and fills a lot of earth meter.');
   if(id==='seth')tip('c2_seth','ult','Seth · Overdue','Stay on the field with Seth: his attacks build Overdue (up to 10), and every stack is +5% Ultimate damage for the whole team. Finishers also give the team Pneuma. Off the field his stacks fade after 8s.');
   if(id==='cain')tip('c2_cain','ult','Cain · Misfortune and Venom','His green bar is Misfortune: Ultimate at 100, stronger up to 200. Pass It On poisons your allies (1% HP a second) to feed it; Snakebite poisons enemies. Each poison tick adds Venom: +10% Ultimate damage.');
   if(C2.fields&&C2.fields.length)tip('c2_halt','hour','Halt Field','Inside the grey circle your cooldowns stop. Step out, or hit something inside it with Air to break it.');}
@@ -3372,7 +3387,7 @@ function swapTo(i,o={}){
   if((old.id==='kairos'&&nm.id==='lucan')||(old.id==='lucan'&&nm.id==='kairos'))addShield(nm.maxHp*0.1,4,false);
   burstParts(nm.x,nm.y,nm.ch.col,16,140);ring(nm.x,nm.y,34,nm.ch.col,0.35);sfx('swap');for(let k=0;k<10;k++)part(nm.x+rr(-14,14),nm.y+rr(-24,8),rr(-20,20),-rr(40,110),0.7,k%3?nm.ch.col:C.gold,rr(1.6,2.8));ring(nm.x,nm.y+8,60,C.gold,0.25);
   if(nm.entCd<=0&&!o.noEntrance){
-    const ms5=msOn(nm.id,5);nm.entCd=(ms5?6:8)-blv('uranus');const epw=(ms5?1.3:1)*skMul(nm.id,'entrance');
+    const ms5=msOn(nm.id,5);nm.entCd=((ms5?6:8)-blv('uranus'))*(inParty('moth')?0.6:1);const epw=(ms5?1.3:1)*skMul(nm.id,'entrance')*(old.id==='moth'?1.5:1);if(old.id==='moth'){nm.mothBoostT=T+5;addText(nm.x,nm.y-52,'MOTH’S DEAL · ENTRANCE ×1.5 · +15% 5s','#A98BC8',9,{life:1.1});}
     if(nm.id==='kairos'&&old.id!=='kairos'){KITS[old.id].entrance(nm,1.2*epw,true);addText(nm.x,nm.y-40,'BORROWED HOUR · '+old.ch.kit.entrance.name.toUpperCase(),C.gold,10,{life:1.1});}
     else KITS[nm.id].entrance(nm,epw,false);
     entranceFx(nm.id==='kairos'&&old.id!=='kairos'?old.id:nm.id,nm,nm.id==='kairos'&&old.id!=='kairos');
@@ -3608,7 +3623,7 @@ function updateZones(dt){
     } else if(z.kind==='soak'){for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.soakUntil=T+0.3;if(t!==boss)t.slowT=Math.max(t.slowT||0,0.3);if(z.mark)t.markT=Math.max(t.markT||0,1);}
     } else if(z.kind==='slowpool'){for(const e of enemies)if(!e.dead&&dist(e,z)<z.r)e.slowT=Math.max(e.slowT,0.3);
     } else if(z.kind==='halo'){z.x=player.x;z.y=player.y;z.acc+=dt;if(z.acc>=1){z.acc-=1;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.6,{src:z.src,col:C.fire,skill:'sun',gb:25,gel:'fire'});}
-    } else if(z.kind==='altar'){z.acc+=dt;if(z.acc>=1){z.acc-=1;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.5,{src:z.src,col:C.earth,skill:'moon',gb:15,gel:'earth'});burstParts(z.x,z.y,C.earth,6,80);}
+    } else if(z.kind==='altar'){z.acc+=dt;if(z.acc>=1){z.acc-=1;if(player&&!player.down&&Math.hypot(player.x-z.x,player.y-z.y)<z.r)heal(player,player.maxHp*0.03,{by:z.src});for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5)playerHit(t,z.src.atk*0.5,{src:z.src,col:C.earth,skill:'moon',gb:15,gel:'earth'});burstParts(z.x,z.y,C.earth,6,80);}
     } else if(z.kind==='whirl'||z.kind==='tornado'){const big=z.kind==='tornado';
       for(const e of enemies){if(e.dead||e===boss||e.type==='champion'||(!big&&e.elite))continue;const dx=z.x-e.x,dy=z.y-e.y,d=Math.hypot(dx,dy);if(d<z.r+e.r&&d>8){const k=Math.min(1,(big?180:150)*dt/d);e.x+=dx*k;e.y+=dy*k;}}
       if(big){z.acc+=dt;if(z.acc>=0.8){z.acc-=0.8;for(const t of allTargets())if(Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||20)*0.5){t.windUntil=T+5;playerHit(t,z.src.atk*0.9,{skill:'ult',src:z.src,col:LU_AIR});}burstParts(z.x,z.y,LU_AIR,10,160);}
@@ -12996,16 +13011,16 @@ Object.assign(SFXA,{
 Object.assign(ENT_FX,{zoe:[2.5,0.09,0.05],nia:[1.5,0.08,0],moth:[3,0.10,0.06],basil:[3,0.12,0.04],seth:[2,0.08,0],cain:[4,0.14,0.08]});
 Object.assign(KIT_INFO,{
   zoe:{tldr:'Quick-swap element applier. Swap in, soak enemies in fire and water, swap out. Enemies take +10% from the team while she is in the party.',entrance:['3 arrows 100%','fire meter +60%'],basic:['Arrows 100% · every 4th named','Hold: 240% pin'],sun:['Blast 280%','fire meter +70%'],moon:['Rain 200%','water meter +70% · heal 6%'],ult:['6 arrows × 170%','fire / water']},
-  nia:{tldr:'Reaction main DPS. Absorb elements off enemies into 3 jars, then Pour them out as a chain of reactions. She can only make air; everything else she takes.',entrance:['Absorb nearby elements','120% air'],basic:['Orbs 95% · every 4th reacts 80%','Hold: Pour, each jar reacts 100%'],sun:['Absorb in a wide range','+30 Essence 10s'],moon:['8s: jars kept','+20% speed · −15% dmg taken'],ult:['10s: reactions hit twice','+30% · Pour keeps jars']},
+  nia:{tldr:'Reaction main DPS. Steal elements into 3 jars, then release them as reactions. Essence is ATK for her.',entrance:['Air 140%','Absorb · fill water/earth'],basic:['3 absorbs + release','Hold: release all'],sun:['Water 220% front','+water jar'],moon:['3 earth shockwaves','+earth jar'],ult:['Air on whole field','Jars stay · +40%']},
   moth:{tldr:'Quick-swap debuffer. Crit Mark for crit teams, Soft Mark for reaction teams. Marks jump on kills; she keeps throwing daggers 4s after you swap out. Don’t stay longer than 5s.',entrance:['Blink + stab 260%','+30% dmg 3s'],basic:['4-hit 70/70/70/150%','Hold: dash 150%'],sun:['3 daggers 130%','Crit Mark 10s'],moon:['Trap 200%','Soft Mark 10s'],ult:['10s: +20% dmg taken','marks everyone']},
-  basil:{tldr:'Sustain for reaction teams. Every reaction sprouts a root; roots burst after 4s to hurt, heal and lower defense. Once per fight he refuses to go down.',entrance:['Rise 180%','3 roots'],basic:['Swing 90% · skills −1s','Hold: burst a root'],sun:['Water 220%','5 roots'],moon:['Earth 220%','5 roots'],ult:['Heal team 30%','5 roots · +20 Essence']},
+  basil:{tldr:'Shielder for reaction teams. Reactions grow roots (5 max); bursting roots shield the active character and apply heavy earth.',entrance:['Earth 140%','3 roots'],basic:['Earth swings 80%','Hold: pop a root'],sun:['Water 220%','5 roots'],moon:['Earth 180% · 80% meter','5 roots'],ult:['Team shield 40%','+20 Essence']},
   seth:{tldr:'On-field buffer. Build Overdue (team Ultimate damage), feed the team Pneuma, buff crit rate and crit damage. +8 team DEF.',entrance:['Petrify 2s · 150%','+2 Overdue'],basic:['4 bolts + finisher','Hold: 0.8s wind-up 240%'],sun:['220% area','Team crit rate +25%'],moon:['200% area','Team crit dmg +50%'],ult:['300% small area','+50% crit · +30 Pneuma']},
   cain:{tldr:'Ultimate main DPS with a snake whip. Poison allies and enemies to fill Misfortune (to 200) and Venom, then cash it in.',entrance:['Drain 20% HP','Heal 20%'],basic:['120×3 / 280%','Hold: fan lash 220%'],sun:['−20% HP · 200% area','Poison allies'],moon:['Poison enemies 160%','+4 per 10% HP lost'],ult:['950% + 140% area','×Misfortune · +Venom']}});
 Object.assign(CHAR_HOW,{
   zoe:['Swap in, fire a skill, swap out. Her Entrance and skills fill meters fast so the next character can set off the reaction.',['Bonfire Shot (fire)','Homeward Rain (water)','swap to Nia or the main DPS']],
-  nia:['Get elements onto enemies (Zoe, Cassie, Basil), then swap to Nia: Inhale, Deep Breath, and hold to Pour.',['Entrance: Inhale','Sun: Deep Breath','Hold: Pour']],
-  moth:['In for a few seconds: mark, stab, out. Pick Crit Mark for crit teams, Soft Mark for reaction teams.',['Entrance: Back Door','Sun or Moon mark','swap out before 5s']],
-  basil:['Let reactions grow roots. Tap to shorten his cooldowns, hold to pop a root when you need a heal now.',['Sun / Moon: 5 roots','both: Seasons','Ult before a big wave']],
+  nia:['Let Zoe and Basil paint elements, then swap to Nia: three taps to steal, the 4th to release. Sun and Moon top up jars.',['Entrance: Inhale','Taps then release','Ult: First Thought']],
+  moth:['In for a few seconds: mark, stab, out. Whoever comes in after her gets a 1.5× entrance and +15% damage. With her in the team, entrances recharge 40% faster.',['Sun: Crit Marks','Stab, then swap out','Next entrance ×1.5']],
+  basil:['Let reactions grow roots and keep the shield up. Moon for heavy earth. Pairs with Nia, Zoe and Cain.',['Moon: earth','Hold: pop a root','Ult: team shield']],
   seth:['Stay on the field to build Overdue, then swap to your main DPS for their Ultimate. Finishers feed the team Pneuma.',['Order, then Question','Finisher every 5th shot','Slow Hour, then swap']],
   cain:['Pass It On to poison the team, Snakebite the pack, whip to 100+ Misfortune, then cash it in. Use the combo to heal back to 50%.',['Sun: poison allies','Moon: poison enemies','Ult at 100–200']]});
 Object.assign(CHART_DEG,{zoe:{sun:6,moon:22,rising:14},nia:{sun:27,moon:3,rising:17},moth:{sun:12,moon:19,rising:9},basil:{sun:2,moon:28,rising:21},seth:{sun:25,moon:8,rising:16},cain:{sun:15,moon:1,rising:24}});

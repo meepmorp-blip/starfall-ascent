@@ -161,3 +161,49 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
 **Rifts:** every team wins. Cain is about level with Kairos there (≈228 vs ≈222 avg), slightly above.
 
 **Risk:** in Cain teams, poisoned allies can drop very low (Moth went down once in Pleroma House).
+
+## Round 4 · Nia, Zoe, Cassie, Basil and Moth
+**Roles now:**
+
+| Character | Role | Best with |
+|---|---|---|
+| Zoe | Fire applier and sub-DPS | Nia |
+| Cassie | Generalist support (fire, heals, team +8% ATK) | Kairos teams |
+| Basil | Shielder for reaction teams | Nia, Cain |
+| Moth | Quick-swap entrance buffer | Anyone with a strong entrance (Lucas, Kairos) |
+| Seth | Buffer, plus team DEF | Cain |
+
+**Nia (rework):**
+- **Entrance:** air hit; absorbs the elements on nearby enemies, and empty jars fill with water/earth.
+- **Basic:** 3 taps each absorb one element; the 4th hit releases every jar as a reaction. Hold also releases.
+- **Sun:** water in front, 100% water meter, +1 water jar.
+- **Moon:** 3 earth shockwaves, 70% earth meter, +1 earth jar.
+- **Combo:** +30 Essence, +25% attack speed, 1 random jar.
+- **Ultimate:** air damage to every enemy on the field, then 10s where jars stay after releases, reaction elements last 3× longer, and reactions deal +40%.
+- **Passives:** +0.5% ATK per Essence point (I first tried 1%, but she reached 667 damage). Team +20 Essence; Nia and Zoe +10 more each when both are in the team.
+
+**Zoe:**
+- ATK 10 → 11.
+- Every arrow now applies fire.
+- Bench arrows every 1.5s (was 2s) at 45% (was 35%).
+
+**Cassie:**
+- New team passive: +8% ATK.
+- Entrance heals the team 8%. Her altar heals 3% a second.
+
+**Basil:**
+- Rising is now Virgo (Earth).
+- Roots now give shields instead of heals: 8% of his HP, scaling off DEF. 5 roots max, and a 6th pops the oldest.
+- He applies heavy earth.
+- Ultimate: team shield of 40% of his HP.
+
+**Moth:**
+- ATK 8.5 → 10.
+- Entrances recharge 40% faster with her in the team.
+- Whoever swaps in after Moth gets a 1.5× entrance and +15% damage for 5s.
+
+**Lucas:** ATK 20.5 → 18, because Moth's entrance boost made his whirlwind very strong.
+
+**Measured (single target, best team):** Kairos ≈303, Nia 277 (91%), Lucas ≈275 (~91%), Cain 260 (86%). Zoe 125 solo vs Cassie 83.
+
+**Rifts:** every tested team wins. Basil keeps Nia at full HP. Cain + Seth + Basil wins with no downs.
