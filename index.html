@@ -4616,7 +4616,7 @@ function initMission(def){
     m.guards=[{x:W*0.36,y:H*0.25,a0:Math.PI/2,sw:0.9,sp:0.9,rg:150},{x:W*0.6,y:H*0.82,a0:-Math.PI/2,sw:1.0,sp:1.1,rg:150},{x:W*0.86,y:H*0.22,a0:Math.PI*0.6,sw:0.8,sp:1.3,rg:160},
       {x:W*0.36,y:AY1-8,a0:-Math.PI/2,sw:0.7,sp:0.7,rg:130,cam:1},{x:W*0.6,y:AY0+8,a0:Math.PI/2,sw:0.7,sp:0.8,rg:120,cam:1}];
     m.cps=[W*0.3,W*0.54,W*0.78];m.exit={x:AX1-34,y:H*0.52,r:30};
-    m.goals=[{exit:1,t:'Reach the sealed door'}];
+    m.goals=[{exit:1,t:M.goalText||'Reach the sealed door'}];
   }
 }
 const mis=()=>room&&room.m;
@@ -5526,6 +5526,8 @@ function missionExtra(m,dt){
       if(M.elite&&!m.eliteE&&m.holdT>=M.elite.at){const E=M.elite,e=spawnEdge(E.type,{elite:E.trait});e.maxHp=e.hp=Math.round(e.maxHp*E.hp);e.r=Math.round(e.r*1.25);e.tk=1;e.eliteBoss=1;enemies.push(e);m.eliteE=e;setBanner('An elite Vice','A tougher one steps out of the rift. Bring it down together.',1.8);}
       if(m.holdT>=M.hold){finishRoom(true,'HELD');return true;}}
     if(M.boss&&!m.bossE&&got>=M.boss.at)hoarderSpawn(m,M.boss);
+    if(M.foes){m.foeE=m.foeE||[];M.foes.forEach((f,i)=>{if(!m.foeE[i]&&got>=f.at){const e=spawnEdge(f.type,{elite:null});if(f.hp){e.maxHp=e.hp=Math.round(e.maxHp*f.hp);}e.tk=1;e.eliteBoss=1;enemies.push(e);m.foeE[i]=e;setBanner(f.name||'An elite',f.sub||'Bring it down together.',2);shake(4,0.25);}});
+      if(got>=M.kills&&(m.foeE.length<M.foes.length||m.foeE.some(e=>!e.dead))){for(let i=m.foeE.length;i<M.foes.length;i++)if(!m.foeE[i]){const f=M.foes[i];const e=spawnEdge(f.type,{elite:null});if(f.hp)e.maxHp=e.hp=Math.round(e.maxHp*f.hp);e.tk=1;e.eliteBoss=1;enemies.push(e);m.foeE[i]=e;}return true;}}
     while(M.tips&&m.ti<M.tips.length&&got>=M.tips[m.ti][0]){const tp=M.tips[m.ti++];setBanner(tp[1],tp[2],3);}
     if(M.cass){const e=m.foe;
       if(e.dead||e.hp<=e.maxHp*0.5){e.hp=Math.max(1,e.hp);finishRoom(true,'INTERRUPTED');return true;}
@@ -8401,11 +8403,11 @@ const CH1_RECAP=[
  ['Scene 12','The Festival water erases feelings and memories. Cassie left the Church and joined. The Vices moved toward the Registry.'],
  ['Scene 13','The team snuck into the Registry of Births.'],
  ['Scene 14','Horaios, the Moon, took Lucas in Kairos’s place. Kairos swore to get him back.']];
-function showRecap(label,go){
-  let idx=-1;CH1_RECAP.forEach((r,i)=>{if((label+' ').startsWith(r[0]))idx=i;});
+function showRecap(label,go,RL,title){RL=RL||CH1_RECAP;
+  let idx=-1;RL.forEach((r,i)=>{if((label+' ').startsWith(r[0]))idx=i;});
   if(idx<0){go();return;}
-  const items=CH1_RECAP.slice(Math.max(0,idx-2),idx+1).map(r=>h('li',{style:'margin:.45em 0;line-height:1.45'},r[1]));
-  openOverlay(h('div',{class:'ss ss-sm'},h('p',{class:'eyebrow'},'Previously'),h('h2',{class:'ss-title'},'Chapter 1'),
+  const items=RL.slice(Math.max(0,idx-2),idx+1).map(r=>h('li',{style:'margin:.45em 0;line-height:1.45'},r[1]));
+  openOverlay(h('div',{class:'ss ss-sm'},h('p',{class:'eyebrow'},'Previously'),h('h2',{class:'ss-title'},title||'Chapter 1'),
     h('ul',{class:'ss-info',style:'text-align:left;padding-left:1.2em;max-width:34em'},...items),
     h('nav',{class:'tm-menu'},h('button',{class:'tm-item primary',type:'button','data-primary':'1',onclick:()=>{sfx('select');go();}},h('span',{class:'tm-l'},'Continue'),h('span',{class:'tm-s'},label)))),'mode-select');
 }
@@ -8422,6 +8424,7 @@ function showCh1Menu(){
     h('nav',{class:'tm-menu'},
       it(cont?'Continue':'Start','Chapter 1',()=>startCh1(!cont),' primary',{'data-primary':'1'}),
       cont?it('Start over','From the beginning',confirmRestart):null,
+      ch2Open()?it('Chapter 2 · Act 1','The Lot · '+(save.ch2b&&save.ch2b.done?'complete':save.ch2b&&save.ch2b.i>0?'in progress':'new'),()=>showCh2Menu()):null,
       it('Back','Main menu',()=>goHome(),'',{'data-back':'1'}))),'mode-select');
 }
 function showCh1End(){
@@ -8440,6 +8443,181 @@ function showCh1End(){
     h('p',{class:'lede'},'Lucas is behind the Moon Gate, and the whole city is looking for you. Chapter 2, The Archive, is next.'),
     rw,
     h('p',{class:'serpent'},'Bonds: '+(CH_ORDER.filter(id=>bondOf(id)).map(id=>nameOf(id)+' '+bondHearts(bondOf(id))).join(' · ')||'none yet')),
+    h('div',{class:'row'},h('button',{class:'btn',type:'button','data-primary':'1',onclick:()=>goHome()},'Home'))));
+}
+
+// ═════════ CHAPTER 2 · THE LOT · ACT 1 (Meridian). Own save slot: save.ch2b. Never touches ch1b.
+// Unlocks after Chapter 1 is complete. Same sequencer, recap cards, Seen lines and hold-to-fast-forward as Chapter 1.
+Object.assign(SPK,{mother:{name:'Woman in line',col:'paper'},regclerk:{name:'Registry clerk',col:'paper'},inq:{name:'Gilded Inquisitor',col:'ash'},boy:{name:'Boy in line',col:'paper'}});
+const MOTHC='#A98BC8',BRAMMA='#8A6A4A';
+const ch2Open=()=>(save.ch1Clears|0)>0||!!(save.ch1b&&save.ch1b.done);
+addMission('c2_lines',{type:'walk',name:'The Long Line',place:'Meridian · Festival Square',theme:'plaza',party:['kairos'],lvl:5,count:false,
+  brief:'The Registry is gone, so the Church is signing everyone up again. Keep your hood up. Find Cassie at the far end.',goal:'Walk the line · meet Cassie at the tent',start:[0.06,0.62],
+  npcs:()=>[
+    {id:'cups',spot:1,fx:0.28,fy:0.2,need:1,label:'Mercy table',lines:[['n','A long table. Rows of small silver cups. A nun fills them from a barrel with a brass tap.'],['n','Sign the book. Drink the cup. Next.'],['th','Nobody even looks at the cup anymore.']]},
+    {id:'boy',fx:0.42,fy:0.72,col:'#5A7FB0',small:1,face:-1,label:'Boy',lines:[['boy','My mom says the cup is good for you.'],['boy','I drank it last week. I don’t remember if I liked it.']]},
+    {id:'mother',fx:0.55,fy:0.34,col:BRAMMA,long:1,face:-1,need:1,label:'Woman with bread',lines:[['mother','Want a roll? I always bake too many.'],['mother','My boy used to eat them all. Big lad. Bakes too.'],['mother','His name is… it’s…'],['mother','Tomas. No. Tomas was… no.'],['n','She laughs, a small embarrassed laugh, and looks at the cups.'],['mother','I’ll remember after Sunday. I always feel better after Sunday.'],['th','She has Bram’s hands.']],on:F=>{F.c2_mother=true;}},
+    {id:'clerk',fx:0.7,fy:0.62,col:CLERK,face:-1,label:'Clerk',lines:[['regclerk','Name. Date of birth. Hour of birth.'],['kairos','I’m just looking.'],['regclerk','Nobody is “just looking.” No name, no bread card. Next.']]},
+    {id:'cass',fx:0.9,fy:0.5,ch:'cass',face:-1,need:1,after:'mother',label:'Cassie',wait:[['cass','Keep walking. Look at the whole line first. Then come back.']],lines:[['cass','You came. Hood up, Kairos. Your face is on every wall.'],['cass','Naomi wants us at her lab. She says she has something.'],['cass','She wouldn’t say what. She just said: “Don’t drink anything on the way.”']]}]});
+addMission('c2_raid',{type:'stealth',name:'The Mercy Barrel',place:'Church storehouse · night',theme:'lab',party:['kairos'],lvl:5,goalText:'Reach the barrel store',
+  brief:'Get past the Church guards and the bell-cameras. Stop time to slip through their sight lines.'});
+addMission('c2_raid_fight',{type:'fight',name:'Caught',place:'Church storehouse · the yard',theme:'chapel',party:['kairos','cass','dess'],lvl:6,kills:16,max:5,
+  pool:['gossip','hothead','waxer','deadline','gossip'],foes:[{at:6,type:'inquisitor',hp:1.6,name:'Gilded Inquisitor',sub:'Its gold mask learns your style. Swap often.'}],
+  tips:[[1,'They rang the bell','Hold the yard until Theo gets the cart out.']],
+  brief:'The bell is ringing. Hold the yard while Theo rolls the barrel out.'});
+addMission('c2_tunnel',{type:'fight',name:'Under the Wall',place:'Moth’s tunnel',theme:'street',lvl:7,kills:14,max:5,
+  pool:['gossip','secondhand','hothead','bwarden','secondhand'],foes:[{at:9,type:'bwarden',hp:1.8,name:'Border Warden',sub:'Grey light ahead. Step out of its Halt Field.'}],
+  tips:[[1,'Things from outside','Second Hands rewind if you leave them hurt. Finish them fast.']],
+  brief:'Run the tunnel under the Wall. Something on the other side is already waiting.'});
+const CH2_SEQ=[
+  // ───────── COLD OPEN: the Archive
+  {sc:'Cold open · Window 1',cut:[
+    pn('white',[['lucan',0.5,0.7,1,{grey:1}]],[
+      ['n','The Archive. White desks, forever in every direction. No windows. No clocks.'],
+      ['n','Lucas sits at Window 1. A form. A pen.'],
+      ['n','NAME: ______'],
+      ['n','He writes an L.'],
+      ['n','Then he stops. The pen waits. He waits.'],
+      ['n','Somewhere far away, a bell rings once. He doesn’t know why that makes him want to cry.']],{cap:'The Moon · The Archive',mus:'stopped'}),
+    pn('black',[],[['n','STARFALL: THE ASCENT'],['n','Chapter 2 · The Lot']],{cap:'Chapter 2 · The Lot',mus:'title'})]},
+  // ───────── SCENE 1: re-registration
+  {sc:'Scene 1 · Re-registration',cut:[
+    pn('plaza',[['kairos',0.4,0.7,1],['theo',0.55,0.7,-1]],[
+      ['n','Three weeks after the Registry fell.'],
+      ['n','The Church has a new rule. Everyone signs up again. Name, birth hour, sign.'],
+      ['n','And everyone drinks the Mercy. “For calm, in hard times.”'],
+      ['theo','They lost every birth record in the city. So now they’re writing new ones.'],
+      ['kairos','And whoever writes the book decides who you are.'],
+      ['theo','…I hate when you say smart things before breakfast.']],{cap:'Festival Square · three weeks later',mus:'tense'})]},
+  {mission:'c2_lines'},
+  {cut:[
+    pn('lab',[['noemi',0.42,0.66,1],['cass',0.6,0.7,-1],['kairos',0.74,0.7,-1]],[
+      ['n','Naomi’s lab, behind St. Lucia’s. Jars, notes, one lamp.'],
+      ['noemi','Twelve volunteers. Six drank the Mercy. Six drank water.'],
+      ['noemi','I asked them all the same ten questions. Birthday. Mother’s name. First pet.'],
+      ['noemi','After one week, the water group missed none.'],
+      ['noemi','The Mercy group missed four each. After two weeks, seven.'],
+      ['kairos','So it’s proof.'],
+      ['noemi','It’s a notebook. The Church will call it a lie. I need the Mercy itself. A full barrel, sealed, from their store.']],{mus:'sorrow'}),
+    pn('lab',[['cass',0.5,0.7,1]],[
+      ['cass','Every Sunday.'],
+      ['cass','Since I was six. Every single Sunday.'],
+      ['cass','I don’t remember my mother’s face. I thought that was just… being little.'],
+      ['n','Nobody says anything.'],
+      ['?',[
+        {t:'Then we get the barrel. Tonight.',f:'c2_tonight',r:[['cass','Yeah. Tonight.']]},
+        {t:'Cassie. It wasn’t your fault.',f:'c2_gentle',r:[['cass','I know. That’s the worst part.']]}],'What do you say to Cassie?'],
+      ['noemi','Their store is under the old chapel yard. Dess knows the locks.']],{mus:'sorrow'})]},
+  // ───────── SCENE 2: the barrel raid
+  {sc:'Scene 2 · The Mercy Barrel',cut:[
+    pn('street',[['kairos',0.36,0.7,1],['dess',0.5,0.7,-1],['cass',0.64,0.7,-1]],[
+      ['dess','Two guards on the gate. Bell-cameras inside. They ring if they see you.'],
+      ['dess','You stop the clock, you walk through. I do the door.'],
+      ['cass','I’ll keep the yard quiet. Theo’s on the cart.'],
+      ['theo','The cart squeaks. I want that on record.']],{...NIGHT,cap:'Midnight · the old chapel yard',mus:'tense'})]},
+  {mission:'c2_raid'},
+  {cut:[
+    pn('lab',[['kairos',0.4,0.7,1],['dess',0.58,0.7,-1]],[
+      ['n','The barrel store. Dozens of them, stamped with the Church sun.'],
+      ['dess','Got one. Sealed. Theo, now.'],
+      ['n','A bell rings. Then another. Then every bell in the yard.']],{...NIGHT,fx:'shake',mus:'tense'})]},
+  {mission:'c2_raid_fight'},
+  {cut:[
+    pn('chapel',[['dess',0.5,0.7,1],['npc',0.68,0.68,-1,{col:MARRC}]],[
+      ['n','The cart is out. Theo is gone with the barrel.'],
+      ['n','Dess is the last one through the gate. A hand closes on her arm.'],
+      ['marr','Hello, little star.']],{...NIGHT,fx:'flash',mus:'tense'}),
+    pn('chapel',[['kairos',0.3,0.7,1],['dess',0.5,0.7,1],['npc',0.62,0.68,-1,{col:MARRC}]],[
+      ['kairos','Let her go.'],
+      ['marr','She’s my daughter. Where would she go?'],
+      ['dess','You took my core. The little one. With Mom’s voice.'],
+      ['marr','That one? No.'],
+      ['marr','The little star core? That’s your childhood. I took it.'],
+      ['n','Dess goes very still.'],
+      ['dess','Go. Kairos, GO. They’re coming from the roof.'],
+      ['cass','Kairos. We have to leave her. Now.'],
+      ['n','They run. Behind them, the gate shuts.']],{...NIGHT,fx:'shake',mus:'sorrow'})]},
+  // ───────── SCENE 3: the plan
+  {sc:'Scene 3 · The Plan',cut:[
+    pn('rooftop',[['theo',0.4,0.7,1],['kairos',0.58,0.7,-1],['cass',0.72,0.7,-1]],[
+      ['n','Dawn. A rooftop. Nobody slept.'],
+      ['theo','I read everything Marr ever wrote about the Moon Gate.'],
+      ['theo','It doesn’t open for anyone. It reads a soul. And it only opens for one that carries a lot.'],
+      ['cass','A what?'],
+      ['theo','A lot. Like “your lot in life.” Something you’re born with, out there.'],
+      ['theo','Only Jupiter’s lands give them. Only Jupiter’s people can read them.'],
+      ['kairos','And me?'],
+      ['theo','You have no birth record. No sign. No lot.'],
+      ['theo','You’re unwritten, Kairos. The Gate won’t even see you.'],
+      ['kairos','Then we go outside the Wall and find someone who knows how to be seen.'],
+      ['?',[
+        {t:'We get Dess back first.',f:'c2_dess_first',r:[['cass','We can’t. Not yet. Marr wants us to try.'],['kairos','…I know.']]},
+        {t:'Lucas is waiting.',f:'c2_lucas',r:[['theo','Then we don’t make him wait longer.']]}],'What comes first?']],{mus:'warm'}),
+    pn('rooftop',[['kairos',0.5,0.7,1]],[
+      ['n','Naomi stays in her lab with the barrel. Agnes and Bram hide in the city.'],
+      ['n','Three are going outside. Nobody knows how to get past the Wall.'],
+      ['cass','I know someone. You won’t like her.']],{mus:'warm'})]},
+  // ───────── SCENE 4: Moth's tunnel
+  {sc:'Scene 4 · Moth’s Tunnel',cut:[
+    pn('street',[['moth',0.6,0.7,-1],['cass',0.42,0.7,1],['kairos',0.3,0.7,1]],[
+      ['moth','Cassie! Look at you. Still alive. Still in grey.'],
+      ['cass','Moth. We need the tunnel.'],
+      ['moth','Everyone needs the tunnel. Not everyone can pay.'],
+      ['moth','Three people out, at night, with the whole Church looking? That’s a big deal.'],
+      ['kairos','We don’t have money.'],
+      ['moth','Then you owe me a favor. One. I pick when.'],
+      ['?',[
+        {t:'Deal.',f:'c2_deal',r:[['moth','I love easy customers.']]},
+        {t:'What kind of favor?',f:'c2_ask',r:[['moth','The kind I don’t know yet. That’s what makes it fun.']]}],'Moth wants a favor.'],
+      ['moth','I go out every month anyway. I’m looking for someone.'],
+      ['cass','Your brother?'],
+      ['moth','Don’t.'],
+      ['n','For one second the smile is gone. Then it’s back, like nothing happened.']],{...NIGHT,cap:'Under the Wall',mus:'tense'})]},
+  {join:'moth'},
+  {mission:'c2_tunnel',pick:3,must:['moth'],prefer:['kairos','cass'],title:'The tunnel',sub:'Moth leads. Pick two to go with her.'},
+  {cut:[
+    pn('night',[['moth',0.36,0.7,1],['kairos',0.5,0.7,1],['cass',0.62,0.7,1],['theo',0.74,0.7,-1]],[
+      ['n','The tunnel ends in grass. Grey grass.'],
+      ['n','Outside the Wall, the sky is the wrong color. Every clock out here stopped a long time ago.'],
+      ['moth','Welcome to Saturn’s Border. Don’t touch anything that ticks.'],
+      ['theo','…Everything here ticks.'],
+      ['moth','Then good luck.']],{tint:'frozen',mus:'stopped'}),
+    pn('black',[],[['n','To be continued: Saturn’s Border']],{cap:'To be continued: Saturn’s Border',mus:'title'})]},
+];
+const CH2_RECAP=[
+ ['Cold open','In the Archive on the Moon, Lucas tried to write his name. He wrote an L and stopped.'],
+ ['Scene 1','The Church made everyone sign up again and drink the Mercy. Naomi proved the Mercy makes people forget. Cassie has drunk it every Sunday since she was six.'],
+ ['Scene 2','The team stole a Mercy barrel. Marr caught Dess, and said he took her childhood. They had to leave her.'],
+ ['Scene 3','Theo found out the Moon Gate only opens for a soul with a lot. Kairos has none.'],
+ ['Scene 4','Moth, a smuggler, took them through her tunnel under the Wall.']];
+let CH2=null;
+function ch2Label(i){let l='Cold open';for(let k=0;k<=i&&k<CH2_SEQ.length;k++)if(CH2_SEQ[k].sc)l=CH2_SEQ[k].sc;return l;}
+function startCh2(fresh){
+  ensureAudio();CH2=CH2_SEQ;
+  const sv=!fresh&&save.ch2b&&!save.ch2b.done?save.ch2b:null;
+  const met0=(save.ch1b&&Array.isArray(save.ch1b.met)?save.ch1b.met:[]).concat(['kairos','theo','cass']);
+  const go=()=>runSeq(CH2,{roster:sv?sv.roster:['kairos','theo','cass'],met:sv?(sv.met||sv.roster):met0,flags:sv?sv.flags:{},i:sv?seqFind(CH2,sv):0,save:'ch2b',end:showCh2End});
+  if(sv&&sv.i>0&&!navigator.webdriver)showRecap(ch2Label(seqFind(CH2,sv)),go,CH2_RECAP,'Chapter 2');else go();
+}
+function showCh2Menu(){
+  const sv=save.ch2b,cont=sv&&!sv.done&&sv.i>0,bg=thumbOf('night');
+  const it=(label,sub,go,cls,attrs)=>h('button',Object.assign({class:'tm-item'+(cls||''),type:'button',onclick:go},attrs||{}),h('span',{class:'tm-l'},label),sub?h('span',{class:'tm-s'},sub):null);
+  const info=cont?'Saved at: '+ch2Label(sv.i)+' · Party: '+sv.roster.map(nameOf).join(', '):(sv&&sv.done?'Act 1 complete. Act 2, Saturn’s Border, is coming.':'Act 1 · about 25 minutes · saves at every scene');
+  openOverlay(h('div',{class:'ss',style:bg?'--bg:url('+bg+')':null},
+    h('div',{class:'ss-hero'},h('p',{class:'eyebrow'},'Story · Chapter 2'),h('h2',{class:'ss-title'},'The Lot'),h('p',{class:'ss-info'},info)),
+    h('nav',{class:'tm-menu'},
+      it(cont?'Continue':'Start','Act 1 · Meridian',()=>startCh2(!cont),' primary',{'data-primary':'1'}),
+      cont?it('Start over','From the cold open',()=>startCh2(true)):null,
+      it('Back','Chapter 1',()=>showCh1Menu(),'',{'data-back':'1'}))),'mode-select');
+}
+function showCh2End(){
+  state='panel';const first=!save.ch2Clears;save.ch2Clears=(save.ch2Clears|0)+1;
+  const dust=first?80:25;save.dust+=dust;
+  save.ch2b=Object.assign(save.ch2b||{},{done:true,i:0,k:null});persist();snapshotSave(true);
+  openOverlay(h('div',{class:'form',style:'max-width:600px'},formHead('Story','Chapter 2 · Act 1 complete'),h('div',{class:'stamp'},'Act 1'),
+    h('h2',null,'Saturn’s Border'),
+    h('p',{class:'lede'},'You are outside the Wall. Dess is still with Marr. Lucas is still waiting. Act 2 is coming.'),
+    h('div',{class:'mech rw'},h('span',{class:'dustpill'},ico('star'),'+'+dust+' Stardust')),
     h('div',{class:'row'},h('button',{class:'btn',type:'button','data-primary':'1',onclick:()=>goHome()},'Home'))));
 }
 
@@ -12738,7 +12916,7 @@ function drawBigStamp(){
 }
 
 // ═══════════════════════════════════════════ test hook (playtesting only)
-if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),enemyList:()=>enemies,react:(e,a,b)=>{e.els=e.els||{};e.gauge=e.gauge||{};e.els[b]=T+3;elReact(e,a,b,player);},riftFight:(id,party,o)=>startBattle(party,id,0,Object.assign({tier:3},o||{})),spawnV:(type,x,y)=>{const e=makeEnemy(type,x??W/2,y??H/2,{instant:true,elite:null});enemies.push(e);return e.type;},enemiesNow:()=>enemies.filter(e=>!e.dead).map(e=>e.type+':'+Math.round(e.hp)),builds:()=>showBuilds(),dossierOf:id=>{const d=dossier(id);return d&&d.textContent||'';},fight:(party,o)=>startBattle(party,'rift_xp',0,Object.assign({tier:1},o||{})),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),elstat:()=>ELSTAT,gauge:(t,el,a)=>addGauge(t,el,a,player),kit:()=>KITS[player.id],winRoom:()=>finishRoom(true,"CLEARED"),battleMenu:(t)=>showBattleMenu(["kairos","ines","bram"],t||"rifts"),gainFrag:(s,o)=>{const f=rollFrag(s||"rift3",o||{});save.frags.push(f);persist();return f;},memberFx:id=>memberFx(id),zones:()=>zones,cast:k=>k==='ult'?castUlt():castSkill(k),swapTo:i=>swapTo(i,{forced:true}),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
+if(SF_DEV){window.__sf_spots=MX_CHEST_SPOTS;window.__sf_hide=HIDE_SPOTS;window.__sf_folders=FOLDER_SPOTS;window.__sf_odd=()=>ODD_THINGS.map(o=>[o.x(),o.y()]);window.__sf_clutter=()=>({drawn:bgProps,derived:streetClutter()});window.__sf_exits=Object.fromEntries(Object.entries(MX_DISTRICTS).map(([k,v])=>[k,v.exits.map(e=>e[0])]));window.__sf={ch1MigrateSave:f=>ch1MigrateSave(f),mxMet:id=>mxMet(id),ch1MigKey:k=>ch1MigKey(k),ch1RosterAt:i=>ch1RosterAt(ch1Seq(),i),lose:()=>{if(team)for(const m of team.members)if(!m.down)memberDown(m);},bondPend:()=>save.bondPending||{},postFresh:k=>mxPostFresh(k),exitsOf:d=>mxExits(MX_DISTRICTS[d]).map(e=>e[1]),fug:()=>Object.keys(MX_FUG),snaps:()=>snapshots(),snap:f=>snapshotSave(f),storage:()=>storageState,persistReq:()=>requestPersistentStorage(),parseBackup:t=>{try{return parseBackup(t);}catch(e){return {error:e.message};}},backupDue:()=>backupDue(),beep:()=>room&&room.m&&room.m.beepT,src2:()=>[larkOrder,larkEnding].map(String).join(' '),src3:()=>[cassAltar,cassEnding].map(String).join(' '),src5:()=>JSON.stringify(MX_QUESTS.dess_experiment)+[dessRebuild,dessMemory].map(String).join(' '),annexGeo:()=>annexGeo(),sq2:()=>JSON.stringify(['side_empty_chapel','side_unofficial_prayer'].map(k=>MX_QUESTS[k]))+[ecShelve,upWitness].map(String).join(' '),sq:()=>JSON.stringify([MX_QLINES,['side_morning_after','side_names_paper','side_sunday_cups','side_festival_forgot','side_missing_page','side_beyond_wall'].map(k=>MX_QUESTS[k])]),src4:()=>JSON.stringify(['mem_bread','mem_plan','mem_room'].map(k=>MISSIONS[k].npcs()))+JSON.stringify(['lucas_mem_bread','lucas_mem_plan','lucas_mem_room'].map(lucasMemSeq)),mem:id=>lucasMemory(id),oldGeo:()=>oldChapelGeo(),recs:()=>mxRecordCount(),src:()=>[agnesEnding,bramEnding,agnesAssemble].map(String).join(' '),lucas:()=>lucasState(),story:()=>storyFlags(),setStory:k=>setStoryFlag(k),qstart:id=>mxStart(id),qtick:()=>mxTick(),MXO:()=>MXO,offerAt:k=>mxOfferAt(k),wanted:k=>mxNpcWanted(k),goal:()=>mxGoal(),era:()=>mxEra(),qstate:id=>mxQState(id),qplaces:()=>mxQuestPlaces(),discover:id=>mxDiscover(id),mxFight:(t,cb)=>mxFight(mxFightTheme(t),['kairos'],ok=>{window.__mxFightResult=ok;}),mxScene:()=>mxScene([pn('roof',[['kairos',0.5,0.6,1]],[['n','A test scene on the tower.']])],()=>{window.__mxSceneDone=1;}),odd:()=>mxOdd,fold:()=>mxFold,hide:()=>mxHide,wm:()=>WORLD_LOCS.map(L=>({id:L.id,st:wmStatus(L)})),ch1Scene:()=>ch1Scene(),hud:()=>({obj:hudObj,btn,ports:typeof ports!=='undefined'?ports:[],sw,sh,scale,ox,oy,safe,touch:isTouch,wl:wlLastPx}),mxChests:d=>mxChests(d),mxDay:()=>mxDayState(),grant:(r,k)=>grantReward(r,k),keepUse:(id,n)=>useKeepsakes(id,n),renown:()=>[mxRenown(),mxRank(),mxClaimable()],save:()=>save,builds:()=>showBuilds(goHome),bounds:()=>[AX0,AY0,AX1,AY1,W,H],mx:()=>mxS(),mxBegin:()=>mxBegin(),mxMenu:()=>showMeridian(),mxGo:d=>{mxFrom=null;enterRoom('m_mx_'+d);},mxQ:MX_QUESTS,mxFinds:MX_FINDS,idle:drawCharIdle,idleCfg:IDLE_CFG,idleAct:IDLE_ACT,party:()=>showPartySelect('battle'),enemyList:()=>enemies,react:(e,a,b)=>{e.els=e.els||{};e.gauge=e.gauge||{};e.els[b]=T+3;elReact(e,a,b,player);},riftFight:(id,party,o)=>startBattle(party,id,0,Object.assign({tier:3},o||{})),spawnV:(type,x,y)=>{const e=makeEnemy(type,x??W/2,y??H/2,{instant:true,elite:null});enemies.push(e);return e.type;},enemiesNow:()=>enemies.filter(e=>!e.dead).map(e=>e.type+':'+Math.round(e.hp)),builds:()=>showBuilds(),dossierOf:id=>{const d=dossier(id);return d&&d.textContent||'';},fight:(party,o)=>startBattle(party,'rift_xp',0,Object.assign({tier:1},o||{})),builds:()=>showBuilds(goHome),themes:()=>Object.keys(ATMO),themeShot:(t,k)=>{k=k||1;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);paintTheme(g,t);bakeGrade(g,t);return c.toDataURL();},charPng:(id,o,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz||96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;drawChar(g,id,c.width/2,c.height*0.7,Object.assign({face:1,scale:c.width/52,t:0,noShadow:true},o||{}));return c.toDataURL();},vicePng:k=>{const v=viceIcon(k);return v?v.toDataURL():null;},ids:()=>({chars:CH_ORDER.slice(),vices:Object.keys(VICE_INFO)}),room:()=>room,minLine:()=>minLine(),spawnEdge:t=>{const e=spawnEdge(t);enemies.push(e);return e;},tels:()=>tels,bul:()=>bullets,shots:()=>shots,mkShot:(x,y,a,o)=>{const s=mkShot(x,y,a,o);shots.push(s);return s;},vices:()=>({info:VICE_INFO,canon:CANON_VICES,nv:NEW_VICES,excl:ELITE_EXCL}),col:t=>colorOf({type:t}),runMem:()=>run&&run.mem,Q:()=>MX_QUESTS,qst:id=>mxQState(id),qstart:id=>mxStart(id),place:d=>mxPlaceInfo(d),poolType:()=>poolType(),persist:()=>persist(),recIds:()=>MX_FINDS.filter(f=>!f.act&&!f.quest).map(f=>[f.id,f.at]),recMs:()=>mxRecordMilestones(),wmOpen:id=>wmUnlocked(WORLD_LOCS.find(L=>L.id===id)),flags:()=>storyFlags(),fx:()=>({shakeM,shakeT,slowReal}),texts:()=>texts,hit:(e,d,o)=>playerHit(e,d,o||{}),mk:(t,x,y,o)=>{const e=makeEnemy(t,x,y,o||{});enemies.push(e);return e;},modText:()=>modText(),modOn:id=>modOn(id),tgt:e=>targetFor(e),swap:i=>swapTo(i,{}),sun:()=>KITS[player.id].sun(player,false),tap:()=>KITS[player.id].tap(player),elstat:()=>ELSTAT,gauge:(t,el,a)=>addGauge(t,el,a,player),kit:()=>KITS[player.id],winRoom:()=>finishRoom(true,"CLEARED"),battleMenu:(t)=>showBattleMenu(["kairos","ines","bram"],t||"rifts"),gainFrag:(s,o)=>{const f=rollFrag(s||"rift3",o||{});save.frags.push(f);persist();return f;},memberFx:id=>memberFx(id),zones:()=>zones,cast:k=>k==='ult'?castUlt():castSkill(k),swapTo:i=>swapTo(i,{forced:true}),sparks:()=>sparks,bgshot:k=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cutBg(k),0,0);return c.toDataURL();},cutshot:t=>{if(!cut)return null;cut.t=t||2;drawCutPanel();return cut.cv.toDataURL();},sheet:()=>{let c=document.getElementById('sfsheet');if(!c){c=document.createElement('canvas');c.id='sfsheet';c.width=1000;c.height=300;c.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#6A8A55;width:1000px;height:300px';document.body.append(c);}const g=c.getContext('2d');g.clearRect(0,0,1000,300);g.imageSmoothingEnabled=false;CH_ORDER.forEach((id,i)=>drawChar(g,id,62+i*122,200,{face:1,scale:5.5,t:0}));return 'ok';},kill:()=>{for(const e of enemies)if(!e.dead&&!e.cass)killEnemy(e);},ch1:f=>startCh1(f),ch2:f=>startCh2(f),ch2seq:()=>CH2_SEQ,ch2recap:()=>CH2_SEQ.filter(x=>x.sc).map(x=>[x.sc,CH2_RECAP.some(r=>(x.sc+' ').startsWith(r[0]))]),ch1menu:()=>showCh1Menu(),ch2menu:()=>showCh2Menu(),ch2open:()=>ch2Open(),ch1seq:()=>CH1||(CH1=ch1Seq()),bond:id=>bondOf(id),boss:()=>boss,p:()=>player,team:()=>team,en:()=>enemies,mission:(id,party)=>startMission(id,party,ok=>{window.__mres=ok;}),seq:()=>sq,m:()=>room&&room.m,cutNext:()=>cutAdvance(),cut:()=>cut&&{pi:cut.pi,li:cut.li},st:()=>state,win:()=>{if(room&&room.m)finishRoom(true,"CLEAR");},
   info:()=>({state,mode:run&&run.mode,party:run&&run.party,active:player&&player.id,roomNo:run&&run.roomNo,room:room&&room.def.id,
     hp:team&&team.members.map(m=>m.down?'down':Math.round(m.hp)),pn:team&&Math.round(team.pn),shield:team&&team.shield&&Math.round(team.shield.hp),
     cd:player&&{sun:+player.cd.sun.toFixed(1),moon:+player.cd.moon.toFixed(1)},allies:allies.length,zones:zones.map(z=>z.kind),enemies:enemies.length,
