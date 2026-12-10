@@ -28,7 +28,7 @@ const MODE=process.argv[2]||'desk';
  const bp=await p.evaluate(async()=>{const tb=[...document.querySelectorAll('.seg button')].find(x=>/^\s*practice\s*$/i.test(x.textContent));tb.click();await new Promise(r=>setTimeout(r,200));
    const cards=[...document.querySelectorAll('.bm-card')].filter(c=>/boss practice/i.test(c.textContent));const kind=cards.find(c=>/kindler/i.test(c.textContent));const n=cards.length;const d0=__sf.save().dust;
    kind.click();await new Promise(r=>setTimeout(r,3000));const r=__sf.room();return {n,boss:r.rbE&&r.rbE.riftBoss,practice:true};});
- ok(bp.n===8,'Practice lists 8 boss practices (7 rift bosses + the Hoarder)');
+ ok(bp.n===11,'Practice lists 11 boss practices (10 rift bosses incl. Chapter 2 + the Hoarder)');
  ok(bp.boss==='The Kindler','boss practice brings the boss in right away');
  // 5. phone Builds tabs show the level
  const tabs=await p.evaluate(async()=>{__sf.builds();await new Promise(r=>setTimeout(r,250));const lv=document.querySelector('.bv-tabs .tab .lv');return lv&&getComputedStyle(lv).display!=='none'&&lv.offsetWidth>0;});

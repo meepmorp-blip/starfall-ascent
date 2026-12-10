@@ -280,3 +280,37 @@ Estimates: level 20, no fragments, 60s single target, sustained damage per secon
   - Before these changes she was estimated at about 100+/s and passed Kairos.
 - **Seth:** Final Word +50% → **+40%**, and it now applies to direct ultimate hits only. It doesn't boost Kairos's Overflow buff.
 - **Zoe:** ATK 10.5 → 10, keeping her about 35% above Cassie.
+
+# Playtest changes (10 Dec 2026)
+The owner reported that Cain + Moth + Seth felt clunky, that Cain's Ultimate filled too slowly and looked single-target, and that the animations were hard to see.
+
+**Cain:**
+- **Misfortune gain:**
+  - Hits: +3.
+  - HP lost: 1 per 2% of max HP.
+  - Ally Ultimates: +25.
+  - Pass It On: +25.
+  - Hook: +8.
+- **Sanity bleed** is now 0.5% HP per second.
+- **Ultimate:** he leaps to the target and hits it for 600% plus the Debt bank. Every enemy within 160 takes 300%. His HP still drops to 30%, then he takes 40% less damage for 4s.
+- **Effects:** a chain-ring Ultimate with a ground crack and hit-stop.
+- **Measured** with the team kept alive, against unkillable targets: about 296 DPS vs Kairos's 312, with an Ultimate every 4–8s.
+
+**Seth:**
+- Slow Hour is now 250% (guaranteed crit) and slows nearby enemies.
+- The Pneuma refund is now 20.
+- Reason: Seth was out-damaging Cain.
+
+**Moth:** her Ultimate now draws a wing burst and mark beams to every enemy.
+
+**Rotation that feels best:**
+1. Seth: Entrance shield, Order, Question.
+2. Moth: Back Door and a mark.
+3. Cain stays on the field until his Ultimate.
+
+Cain is the only on-field character in this team. Moth and Seth are in-and-out.
+
+**Cain survival (owner request):**
+- Every shield Cain gets also heals him 2% HP. This still respects his 70% cap.
+- His bleed stops while he's shielded.
+- So shields (Seth, Bram, Dess) are worth more to him than heals.
