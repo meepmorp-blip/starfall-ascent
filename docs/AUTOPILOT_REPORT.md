@@ -132,3 +132,32 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
   - The tells and hurt cracks from earlier stay.
   - Close-up: `tools/vice_zoom.js`.
 - **Open:** at the default weight, Seth's value is about 74%, the lowest. He does almost no damage by design. Should he get more utility, or some damage?
+
+## Round 3 · Seth and Cain kit rework
+**Seth (on-field buffer, no shields):**
+- **Overdue:** builds to 10 stacks. Each stack is +5% Ultimate damage for the whole team. Off the field the stacks hold for 8s, then drop one a second.
+- **Entrance:** petrifies enemies nearby for 2s (150% damage). +2 Overdue.
+- **Basic:** 4 long-range bolts, then a finisher that gives +2 Overdue and the team +6 Pneuma. Hold: 0.8s wind-up, then a piercing bolt; +1 Overdue, team +2 Pneuma.
+- **Sun:** team +25% crit rate. **Moon:** team +50% crit damage.
+- **Combo:** team +10 Pneuma.
+- **Ultimate:** a small area strike (300%). Seth gets +50% crit rate and 30 Pneuma back.
+- **Team passive:** +8 DEF for everyone.
+- **Numbers:** ATK 7 → 15.
+- **Result:** Kairos+Moth+Seth team damage is ≈330 vs Kairos+Moth+Basil ≈362. Cain+Moth+Seth is Cain's best team.
+
+**Cain (snake whip, poison):**
+- **Basic:** 4-hit string; the finisher gives +12 Misfortune. Hold: 0.6s wind-up, then a fan lash (+10 Misfortune).
+- **Entrance:** drains 20% of an enemy's HP (5% on bosses and elites, capped at 10× his ATK) and heals him 20%.
+- **Sun:** costs 20% HP (never below 30%). Poisons allies: 1% HP a second, never below 10%, +15 Misfortune per ally.
+- **Moon:** poisons enemies; +4 Misfortune per 10% HP they lose, at most +4 every 0.5s.
+- **Combo:** heals him up to 50%.
+- **Misfortune:** stacks to 200, Ultimate at 100. The Ultimate is ×(Misfortune ÷ 100). Each poison tick gives Venom (+10% Ultimate damage, 5 max).
+- **Ultimate:** 950% on the target and 140% around it, HP drops to 30%, then −60% damage taken for 5s.
+- **Removed:** the bleed and the 70% heal cap.
+- **Numbers:** ATK 12.2, DEF 0.28.
+
+**Measured (single target, best team):** Kairos 275–279, Cain 253 (92%), Lucas 253 (91%, ATK raised 17.5 → 20.5 because Seth's old crit passive is gone), Nia ≈255–273.
+
+**Rifts:** every team wins. Cain is about level with Kairos there (≈228 vs ≈222 avg), slightly above.
+
+**Risk:** in Cain teams, poisoned allies can drop very low (Moth went down once in Pleroma House).

@@ -40,7 +40,7 @@ const installBot=()=>{
     // rotation
     B.onT+=dt;if(tm.swapCd>0)return;
     const idx=id=>tm.members.findIndex(x=>x.id===id&&!x.down);
-    if(!onMain){if(B.onT>B.subStay||(pl.cd.sun>0&&pl.cd.moon>0&&B.onT>0.8)){const i=idx(main);if(i>=0){g.swapTo(i);B.onT=0;}}return;}
+    if(!onMain){const stay=pl.id==='seth'?3.5:B.subStay;if(B.onT>stay||(pl.id!=='seth'&&pl.cd.sun>0&&pl.cd.moon>0&&B.onT>0.8)){const i=idx(main);if(i>=0){g.swapTo(i);B.onT=0;}}return;}
     if(B.onT<2.5)return;
     for(const mm of tm.members){if(mm.id===main||mm.down)continue;if((mm.cd.sun<=0||mm.cd.moon<=0)||(tm.pn>=tm.maxPn&&B.ultSub===mm.id)){const i=idx(mm.id);if(i>=0){g.swapTo(i);B.onT=0;B.swaps++;}break;}}
     if(pl.down||pl.hp<=0){for(let i=0;i<tm.members.length;i++)if(!tm.members[i].down){g.swapTo(i);break;}}
