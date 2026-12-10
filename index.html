@@ -1572,7 +1572,7 @@ const CHARS={
       combo:{name:'Trine · Tailwind',desc:'Using both skills in a row: +20% attack and attack speed for 6s.'},
       ult:{name:'Tempest',short:'TEMPEST',dur:6,desc:'A tornado for 6s that pulls in enemies (elites too, not bosses), hits every 0.8s and lowers their defense by 10%. When it ends it bursts for big area damage (400%).'},
       p1:{name:'Steady Hand',desc:'When he is healed or shielded: he can’t be interrupted and gets +30% crit chance for 8s.'},
-      p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires a Gale Shot from the bench every time Kairos’s finisher hits an enemy. (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
+      p2:{name:'Covering Fire',desc:'Team +10% attack. If Kairos is in the team, Lucas fires a Gale Shot from the bench when Kairos’s finisher hits an enemy (once every 3s). (The Vow still holds: once per fight he takes a killing blow meant for Kairos.)'}}},
   cass:{id:'cass',name:'Sister Cassie Vire',short:'Cassie',role:'Support · Healer · Fire',roleKey:'sub',col:'#FF7A45',who:'21 · former agent of the Office of Correction',
     blurb:'A true believer who saw what the Church calls mercy, and broke her chain. Fierce, blunt, all or nothing.',
     sun:'Sagittarius',moon:'Capricorn',rising:'Aries',aspect:'Semi-sextile',atkLabel:'CENSER',ess:40,
@@ -2920,7 +2920,7 @@ function spawnGuard(x,y,big,life){
 // ═══════════════════════════════════════════ character kits
 function comboN(p,n){const s=(T-p.lastHitT<0.8)?(p.step+1)%n:0;p.step=s;p.lastHitT=T;p.lastAtkT=T;return s;}
 function finisherFx(p,col,hits){if(tut)tut.fin++;
-  if(p.id==='kairos'&&hits>0){const l=memberOf('lucan');if(l&&!l.down&&l!==player){const t=nearestTarget(p.x,p.y,500,null);if(t){lucasCharged(l,0,1,p);beams.push({a:{x:t.x+(t.x<W/2?-260:260),y:AY0+6},b:t,life:0.2,col:LU_AIR});sfx('dart');}}}addText(p.x,p.y-34,'FINISHER',col,9,{life:0.5});shake(2,0.06);}
+  if(p.id==='kairos'&&hits>0){const l=memberOf('lucan');if(l&&!l.down&&l!==player&&!(l.coverCdT>T)){l.coverCdT=T+3;const t=nearestTarget(p.x,p.y,500,null);if(t){lucasCharged(l,0,1,p);beams.push({a:{x:t.x+(t.x<W/2?-260:260),y:AY0+6},b:t,life:0.2,col:LU_AIR});sfx('dart');}}}addText(p.x,p.y-34,'FINISHER',col,9,{life:0.5});shake(2,0.06);}
 // ═══ shared kit helpers
 function starFx(p){const f={basicMul:1,sunMul:1,moonMul:1,ultMul:1,sunCd:1,moonCd:1,ultDur:0,healMul:1,shieldMul:1,summonMul:1};
   const id=p&&p.id;if(!id||!STARS[id])return f;
