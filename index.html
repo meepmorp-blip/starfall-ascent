@@ -1270,7 +1270,7 @@ function inputVec(){
 // ═══════════════════════════════════════════ audio
 let ac=null; const lastS={};
 const prefs0=loadPrefs();
-const vol={music:prefs0.music??0.6,sfx:prefs0.sfx??0.8,shake:prefs0.shake??true,nums:prefs0.nums??true,tips:prefs0.tips??true,fxLow:prefs0.fxLow??false};
+const vol={music:prefs0.music??0.6,sfx:prefs0.sfx??0.8,shake:prefs0.shake??true,nums:prefs0.nums??true,meter:prefs0.meter??true,tips:prefs0.tips??true,fxLow:prefs0.fxLow??false};
 let sfxBus=null,musicBus=null,musicDuck=1;
 function ensureAudio(){
   try{
@@ -1666,18 +1666,18 @@ const CHARS={
   seth:{id:'seth',name:'Seth Ward',short:'Seth',role:'On-field Buffer',roleKey:'sub',col:'#8A8FB8',who:'24 · Warden of Saturn’s border',
     blurb:'Stiff, honest, by-the-book. Few words. Believes order keeps people alive, and is slowly learning it is also a cage.',
     sun:'Capricorn',moon:'Aquarius',rising:'Virgo',aspect:'Semi-sextile',atkLabel:'CLOCK STAFF',
-    hp:130,atk:15,def:0.26,aspd:1.4,spd:138,range:'Long',bars:{HP:5,ATK:1,DEF:5,ASPD:2,SPD:1,RANGE:4},
+    hp:130,atk:8,def:0.26,aspd:1.4,spd:138,range:'Long',bars:{HP:5,ATK:1,DEF:5,ASPD:2,SPD:1,RANGE:4},
     rulers:{saturn:'Capricorn Sun',uranus:'Aquarius Moon',mercury:'Virgo Rising'},
-    mech:'Overdue: his attacks build Overdue (up to 10). Every stack gives the whole team +5% Ultimate damage. Off the field his stacks hold for 8s, then drop one a second, so he has to stay out to build them. While he is in the party the team has +8 DEF.',
+    mech:'Overdue: his attacks build Overdue (up to 10). Every stack gives the whole team +6% Ultimate damage. Off the field his stacks hold for 8s, then drop one a second, so he has to stay out to build them. While he is in the party the team has +10 DEF.',
     kit:{
       entrance:{name:'Checkpoint',el:'Earth',desc:'Petrifies enemies close to him for 2s (not bosses) and hits them (150%). +2 Overdue.'},
       basic:{name:'Clock Staff',tap:'A long-range 5-shot string: 4 bolts (75%), then a finisher (170%) that gives +2 Overdue and the team +6 Pneuma.',hold:'Wind-up: 0.8s where he can’t attack, then a piercing bolt (240%). +1 Overdue, team +2 Pneuma.'},
-      sun:{name:'Order',short:'ORDER',el:'Earth',cd:12,dur:10,desc:'A slam (220% area). Team +25% crit rate for 10s. +1 Overdue.'},
-      moon:{name:'Question',short:'QUESTION',el:'Air',cd:14,dur:10,desc:'A burst (200% area). Team +50% crit damage for 10s. +1 Overdue.'},
+      sun:{name:'Order',short:'ORDER',el:'Earth',cd:12,dur:10,desc:'A slam (220% area). Team +30% crit rate for 10s. +1 Overdue.'},
+      moon:{name:'Question',short:'QUESTION',el:'Air',cd:14,dur:10,desc:'A burst (200% area). Team +60% crit damage for 10s. +1 Overdue.'},
       combo:{name:'Semi-sextile · Rewritten',desc:'Using both skills in a row gives the whole team +10 Pneuma.'},
       ult:{name:'Slow Hour',short:'HOUR',dur:1,desc:'A small area strike (300%). Seth gets +50% crit rate for 8s and 30 Pneuma back.'},
-      p1:{name:'Overdue',desc:'His attacks build Overdue (10 max). Each stack is +5% Ultimate damage for the whole team. Off the field: held 8s, then −1 a second.'},
-      p2:{name:'Warden’s Line',desc:'While he is in the party, the whole team has +8 DEF.'}}},
+      p1:{name:'Overdue',desc:'His attacks build Overdue (10 max). Each stack is +6% Ultimate damage for the whole team. Off the field: held 8s, then −1 a second.'},
+      p2:{name:'Warden’s Line',desc:'While he is in the party, the whole team has +10 DEF.'}}},
   cain:{id:'cain',name:'Cain',short:'Cain',role:'Ultimate Main DPS',roleKey:'burst',col:'#9A2A3A',who:'27 · enforcer of Pleroma House',
     blurb:'Calm, polite and cruel. Never lies, because the truth hurts more. Travels with you because the Church wants him dead.',
     sun:'Scorpio',moon:'Capricorn',rising:'Cancer',aspect:'Sextile',atkLabel:'SNAKE WHIP',
@@ -2515,7 +2515,7 @@ function playerHit(t,dmg,o={}){
   if(o.fin&&hasSet(src,'hour',3)){m*=1.25;t.finVulnUntil=T+4;}
   if(t.finVulnUntil>T)vuln+=0.10;
   if((o.skill==='ult'||o.ult)&&hasSet(src,'eclipse',3))m*=1.3;
-  if(!o.crit&&!o.ess&&sfx2.crit&&rand()<sfx2.crit)o=Object.assign({},o,{crit:true});
+  if(!o.crit&&!o.ess&&rand()<BASE_CRIT+(sfx2.crit||0))o=Object.assign({},o,{crit:true}); // every character: 5% base crit rate
   if(sfx2.heat&&t.burnT>0)bonus+=sfx2.heat;
   if(t.markT>0&&(!t.agSpot||team.crossT>0))vuln+=0.15;
   if(t.anaT>0)vuln+=0.15;
@@ -3164,7 +3164,7 @@ function rootPop(r){const b=r.src;r.t=-1;if(!b)return;radial(r.x,r.y,62,b.atk*0.
   if(player&&!player.down)addShield(b.maxHp*BASIL_K.shield*defScale(b),6,true);
   burstParts(r.x,r.y,'#8BC07A',12,140);ring(r.x,r.y,62,'#8BC07A',0.35);}
 // ── Nia's jars
-function niaAbsorb(p,t){if(!t||t.dead||!t.els)return 0;let n=0;for(const el of ELS){if(p.jars.length>=3)break;if(!elHas(t,el)&&!((t.gauge&&t.gauge[el])>=25))continue;
+function niaAbsorb(p,t){p.jars=p.jars||[];if(!t||t.dead||!t.els)return 0;let n=0;for(const el of ELS){if(p.jars.length>=3)break;if(!elHas(t,el)&&!((t.gauge&&t.gauge[el])>=25))continue;
     t.els[el]=0;if(t.gauge)t.gauge[el]=0;if(el==='fire')t.fb=null;if(el==='air')t.shr=null;p.jars.push(el);p.lastAbs=el;n++;beams.push({a:t,b:p,life:0.3,col:EL_COL[el]});}
   if(n){team.niaEssT=6;addText(p.x,p.y-40,'ABSORB ×'+n,'#9FE3D2',10,{life:0.8});}return n;}
 const NIA_K={tap:0.8,fin:1.0,hold:1.1,sun:2.2,quake:1.2,ult:2.2,ent:1.4,react:0.55};
@@ -3187,14 +3187,14 @@ function c2Hit(t,o,src){const r={v:0,b:0,crit:false,cd:0};
   if(t.rootDefUntil>T)r.v+=0.15;
   if(mmHas(t,'crit')){if(rand()<0.15)r.crit=true;r.cd+=0.30;}
   if(mmHas(t,'soft')&&o.ess)r.b+=0.20;
-  if(team.sethCrT>0&&rand()<0.25)r.crit=true;
-  if(team.sethCdT>0)r.cd+=0.50;
+  if(team.sethCrT>0&&rand()<0.30)r.crit=true;
+  if(team.sethCdT>0)r.cd+=0.60;
   if(src&&src.id==='seth'&&src.sethFocusT>T&&rand()<0.5)r.crit=true;
   {const s=(o.skill==='ult'||o.ult)&&memberOf('seth');if(s&&!s.down)r.b+=(s.od||0)*SETH_K.od;} // Overdue: team Ultimate damage
   if(src&&src.id==='moth'&&src.entBuffT>T)r.b+=0.30;
   if(inParty('cain')&&src&&src.hp<src.maxHp*0.5&&(player.id==='cain'||T-(team.cainOutT||-9)<5))r.cd+=0.25;
   return r;}
-function c2After(t,dmg,o,src){if(SF_DEV&&src&&src.id){const D=window.__dmg=window.__dmg||{};D[src.id]=(D[src.id]||0)+dmg;}if(t.debtUntil>T&&!(src&&src.id==='cain'&&o&&o.skill==='ult')){const c=memberOf('cain');if(c)c.debt=(c.debt||0)+dmg*0.4;}
+function c2After(t,dmg,o,src){if(src&&src.id&&team&&dmg>0){const D=team.dmgBy||(team.dmgBy={});D[src.id]=(D[src.id]||0)+dmg;}if(SF_DEV&&src&&src.id){const D=window.__dmg=window.__dmg||{};D[src.id]=(D[src.id]||0)+dmg;}if(t.debtUntil>T&&!(src&&src.id==='cain'&&o&&o.skill==='ult')){const c=memberOf('cain');if(c)c.debt=(c.debt||0)+dmg*0.4;}
   if(t.cpoisT>T&&t.maxHp>0){t.cpoisAcc=(t.cpoisAcc||0)+dmg;const c=memberOf('cain');if(c&&t.cpoisAcc>=t.maxHp*0.1){t.cpoisAcc=0;if(!(c.cpMisT>T)){c.cpMisT=T+0.5;cainMis(c,4);}}}}
 // ── kits
 Object.assign(KITS,{
@@ -3218,11 +3218,11 @@ Object.assign(KITS,{
     status(p){const l=[];if(p.odd)l.push([C.gold,'ODD ONE OUT · next skill: fire + water']);l.push(['#FFB070','NAMED ARROW IN '+(4-((p.zn|0)%4))]);return l;},
     sunUp:p=>0,moonUp:p=>0},
   nia:{chargeT:0.5,
-    tap(p){kAnim(p,'pulse');const a=c2Aim(p,380);faceTo(a);const st=comboN(p,4),fin=st===3;
+    tap(p){p.jars=p.jars||[];kAnim(p,'pulse');const a=c2Aim(p,380);faceTo(a);const st=comboN(p,4),fin=st===3;
       if(fin){const t=a.t||nearestTarget(p.x,p.y,380,null);niaRelease(p,t,NIA_K.fin);p.atkCd=0.9/niaAspd(p);sfx('splash');return;}
       shots.push(mkShot(p.x,p.y-8,Math.atan2(a.y,a.x),{dmg:p.atk*NIA_K.tap,mult:1+consumeSwift(),basic:true,spd:560,r:5,life:0.8,kind:'dart',src:p,pn:0.7,gel:'air',gb:8,col:p.jars.length?EL_COL[p.jars[p.jars.length-1]]:'#CFEFE6'}));
       if(a.t)niaAbsorbOne(p,a.t);p.atkCd=0.75/niaAspd(p);sfx('dart');},
-    hold(p){kAnim(p,'ring');const t=nearestTarget(p.x,p.y,380,null);if(!t){p.atkCd=0.3;return;}niaRelease(p,t,NIA_K.hold);p.atkCd=0.6;},
+    hold(p){p.jars=p.jars||[];kAnim(p,'ring');const t=nearestTarget(p.x,p.y,380,null);if(!t){p.atkCd=0.3;return;}niaRelease(p,t,NIA_K.hold);p.atkCd=0.6;},
     sun(p,combo){kAnim(p,'burst');const a=c2Aim(p,300),cx=p.x+(a.x||p.face||1)*120,cy=p.y+(a.y||0)*120;
       radial(cx,cy,150,p.atk*NIA_K.sun,{skill:'sun',src:p,col:C.water,gel:'water',gb:100});ring(cx,cy,150,C.water,0.5);niaAddJar(p,'water');if(combo)niaCombo(p);sfx('splash');},
     moon(p,combo){kAnim(p,'push');p.quakes=[0,2,4].map(d=>T+d);niaAddJar(p,'earth');addText(p.x,p.y-40,'SHOCKWAVES ×3',EL_COL.earth,10,{life:0.9});if(combo)niaCombo(p);sfx('thud');},
@@ -3273,9 +3273,9 @@ Object.assign(KITS,{
       p.atkCd=(fin?1.0:0.62)/effAspd(p);},
     hold(p){kAnim(p,'hold');if(p.swind)return;p.swind={t:0.8};p.atkCd=0.8+0.5/effAspd(p);ring(p.x,p.y-8,24,'#C8CCE8',0.8);addText(p.x,p.y-40,'WINDING…','#C8CCE8',9,{life:0.7});sfx('tick');},
     sun(p,combo){kAnim(p,'slap');const at=aimPoint(p,320);radial(at.x,at.y,110,p.atk*SETH_K.sun,{skill:'sun',src:p,col:EL_COL.earth,knock:100});ring(at.x,at.y,110,EL_COL.earth,0.5);
-      team.sethCrT=10;sethOverdue(p,1);addText(player.x,player.y-40,'TEAM CRIT RATE +25%',C.gold,10,{life:0.9});if(combo)sethTeamPn(10,'COMBO · TEAM +10 PNEUMA');shake(3,0.1);sfx('stamp');},
+      team.sethCrT=10;sethOverdue(p,1);addText(player.x,player.y-40,'TEAM CRIT RATE +30%',C.gold,10,{life:0.9});if(combo)sethTeamPn(10,'COMBO · TEAM +10 PNEUMA');shake(3,0.1);sfx('stamp');},
     moon(p,combo){kAnim(p,'plant');const at=aimPoint(p,320);radial(at.x,at.y,110,p.atk*SETH_K.moon,{skill:'moon',src:p,col:'#CFEFE6'});ring(at.x,at.y,110,'#CFEFE6',0.5);
-      team.sethCdT=10;sethOverdue(p,1);addText(player.x,player.y-44,'TEAM CRIT DMG +50%','#C8CCE8',10,{life:0.9});if(combo)sethTeamPn(10,'COMBO · TEAM +10 PNEUMA');sfx('skill');},
+      team.sethCdT=10;sethOverdue(p,1);addText(player.x,player.y-44,'TEAM CRIT DMG +60%','#C8CCE8',10,{life:0.9});if(combo)sethTeamPn(10,'COMBO · TEAM +10 PNEUMA');sfx('skill');},
     ult(p){kAnim(p,'slap');const t=nearestTarget(p.x,p.y,500,null)||boss,at=t||p;
       for(const o of c2Near(at.x,at.y,120))playerHit(o,p.atk*SETH_K.ult,{skill:'ult',src:p,col:EL_COL.earth,knock:{x:0,y:-1,f:120}});
       c2UltFx(at.x,at.y,'#C8CCE8','#2A2630',120,'clock');p.sethFocusT=T+8;p.sethRefund=1;},
@@ -3286,7 +3286,7 @@ Object.assign(KITS,{
         shots.push(mkShot(p.x,p.y-8,ang,{dmg:p.atk*SETH_K.hold,basic:true,spd:700,r:8,life:0.9,big:true,src:p,pn:1,col:'#E8D8A0',pierce:true}));sethOverdue(p,1);sethTeamPn(2);sfx('laser');shake(2,0.06);}}
       // Overdue: kept while he's on the field; off the field it holds 8s, then drops one stack a second
       if(p===player)p.odOut=null;else{if(p.odOut==null)p.odOut=T;if(T-p.odOut>8&&(p.od||0)>0){p.odTick=(p.odTick||0)+dt;if(p.odTick>=1){p.odTick=0;p.od--;}}}},
-    status(p){const l=[['#C8CCE8','OVERDUE '+(p.od||0)+'/10 · TEAM ULT +'+Math.round((p.od||0)*SETH_K.od*100)+'%']];if(team.sethCrT>0)l.push([C.gold,'CRIT RATE +25% '+team.sethCrT.toFixed(1)+'s']);if(team.sethCdT>0)l.push(['#CFEFE6','CRIT DMG +50% '+team.sethCdT.toFixed(1)+'s']);if(p.sethFocusT>T)l.push([C.gold,'SETH CRIT +50%']);return l;},
+    status(p){const l=[['#C8CCE8','OVERDUE '+(p.od||0)+'/10 · TEAM ULT +'+Math.round((p.od||0)*SETH_K.od*100)+'%']];if(team.sethCrT>0)l.push([C.gold,'CRIT RATE +30% '+team.sethCrT.toFixed(1)+'s']);if(team.sethCdT>0)l.push(['#CFEFE6','CRIT DMG +60% '+team.sethCdT.toFixed(1)+'s']);if(p.sethFocusT>T)l.push([C.gold,'SETH CRIT +50%']);return l;},
     sunUp:p=>team.sethCrT||0,moonUp:p=>team.sethCdT||0},
   // ───────── Cain (rework): snake whip. Poisons allies and enemies; poison feeds Misfortune (up to 200) and Venom (Ultimate +10% per stack, 5 max).
   cain:{chargeT:0.6,
@@ -3320,7 +3320,8 @@ Object.assign(KITS,{
     sunUp:p=>0,moonUp:p=>0},
 });
 // Seth / Cain rework numbers (balance here)
-const SETH_K={tap:0.75,fin:1.7,hold:2.4,sun:2.2,moon:2.0,ult:3.0,ent:1.5,od:0.05,def:0.08};
+const BASE_CRIT=0.05;
+const SETH_K={tap:0.75,fin:1.7,hold:2.4,sun:2.2,moon:2.0,ult:3.0,ent:1.5,od:0.06,def:0.10};
 const CAIN_K={tap:1.2,fin:2.8,hold:2.2,sun:2.0,moon:1.8,dot:0.3,ult:9.5,ultAoe:1.4,misFin:12,misHold:10,misSun:15};
 function sethOverdue(p,n){const b=p.od||0;p.od=Math.min(10,b+n);if(p.od>b)addText(p.x,p.y-56,'OVERDUE '+p.od,'#C8CCE8',9,{life:0.6});}
 function sethTeamPn(v,label){for(const m of team.members)if(!m.down){if(m.id==='cain')cainMis(m,v);else m.pn=Math.min(team.maxPn,(m.pn||0)+v);}if(label)addText(player.x,player.y-56,label,C.gold,9,{life:0.8});}
@@ -3343,7 +3344,7 @@ function c2Tips(){const P=player;if(!P||state!=='play')return;const id=P.id;
   if(id==='nia'){tip('c2_nia','ult','Nia · the jars','Three taps each steal one element into a jar; the 4th hit (or hold) releases every jar as a reaction. Sun adds a water jar, Moon an earth jar. Every 2 Essence points are +1% ATK for her.');}
   if(id==='moth')tip('c2_moth','swap','Moth · in and out','The ring around her shows 5 seconds. After that she takes 30% more damage: swap out. Gold diamonds are Crit Marks, purple ones are Soft Marks.');
   if(id==='basil')tip('c2_basil','hp','Basil · roots','Every reaction by anyone grows a root (5 max). When a root bursts it shields whoever is on the field and fills a lot of earth meter.');
-  if(id==='seth')tip('c2_seth','ult','Seth · Overdue','Stay on the field with Seth: his attacks build Overdue (up to 10), and every stack is +5% Ultimate damage for the whole team. Finishers also give the team Pneuma. Off the field his stacks fade after 8s.');
+  if(id==='seth')tip('c2_seth','ult','Seth · Overdue','Stay on the field with Seth: his attacks build Overdue (up to 10), and every stack is +6% Ultimate damage for the whole team. Finishers also give the team Pneuma. Off the field his stacks fade after 8s.');
   if(id==='cain')tip('c2_cain','ult','Cain · Misfortune and Venom','His green bar is Misfortune: Ultimate at 100, stronger up to 200. Pass It On poisons your allies (1% HP a second) to feed it; Snakebite poisons enemies. Each poison tick adds Venom: +10% Ultimate damage.');
   if(C2.fields&&C2.fields.length)tip('c2_halt','hour','Halt Field','Inside the grey circle your cooldowns stop. Step out, or hit something inside it with Air to break it.');}
 function c2Update(dt){
@@ -3534,7 +3535,7 @@ function updatePlayer(dt){
 function updateTeam(dt){
   const cdm=(team.cdFast>0?2:1)*(team.shield&&teamSet('bastion',3)?1/0.9:1);
   if(state==='play'&&(aliveCount()>0||(boss&&!boss.dead))){gainPn(2.0*dt);for(const m of team.members)if(!m.down&&(m.id==='bram'||m.id==='noemi'||m.id==='dess'))m.pn=Math.min(team.maxPn,(m.pn||0)+1.0*dt*(m===player?1:0.4));}
-  team.swapCd-=dt;
+  team.swapCd-=dt;if(state==='play'&&(aliveCount()>0||(boss&&!boss.dead)))team.fightT=(team.fightT||0)+dt;
   for(const k of ['chordT','crossT','heresyT','absT','windT','eurekaT','tailwind','benedT','firstClay','cdFast','starBoost','reflect','overheal','cleanseT','interCd','atkBuffT','stim','killzone','overclock','stand','bramBlock','dessDmgT','dessPulseT','cdmgT','crT'])if(team[k]>0)team[k]-=dt;
   if(team.shield){team.shield.t-=dt;if(team.shield.t<=0||team.shield.hp<=0)team.shield=null;}
   c2Update(dt);
@@ -8752,7 +8753,7 @@ function settingsPanel(){
     onclick:()=>{vol[key]=!vol[key];savePrefs({[key]:vol[key]});b.setAttribute('aria-pressed',String(vol[key]));b.textContent=vol[key]?'On':'Off';}},vol[key]?'On':'Off');
     return h('div',{class:'setting'},h('span',null,label),b);};
   return h('div',{class:'settings pz-set'},slider('vol-music','Music','music'),slider('vol-sfx','Sound effects','sfx'),
-    toggle('opt-shake','Screen shake','shake'),toggle('opt-fx','Reduce effects','fxLow'),toggle('opt-nums','Damage numbers','nums'),toggle('opt-tips','Beginner tips','tips'));}
+    toggle('opt-shake','Screen shake','shake'),toggle('opt-fx','Reduce effects','fxLow'),toggle('opt-nums','Damage numbers','nums'),toggle('opt-meter','Damage meter (side)','meter'),toggle('opt-tips','Beginner tips','tips'));}
 function showSettings(back){state='title';
   openOverlay(h('div',{class:'ss ss-sm'},h('p',{class:'eyebrow'},'Starfall'),h('h2',{class:'ss-title'},'Settings'),settingsPanel(),
     isTouch?null:h('p',{class:'pz-keys'},'J attack · Space dodge · Q Sun · E Moon · R Ultimate · 1/2/3 switch · Esc pause'),
@@ -12798,8 +12799,24 @@ function bar(x,y,w,hh,k,col,label,val){
   ctx.textAlign='right';ctx.strokeText(val,x+w-6,y+hh/2+0.5);ctx.fillText(val,x+w-6,y+hh/2+0.5);
 }
 const STATUS_MAX=4;
+// ── damage meter (side panel, like a battle stats board): each party member's share, total and damage per second
+function drawDmgMeter(){if(!vol.meter||!team||!team.members||(room&&room.m&&room.m.type==='walk'))return;const D=team.dmgBy||{},ms=team.members,tot=ms.reduce((a,m)=>a+(D[m.id]||0),0);
+  const w=isTouch?136:168,rh=isTouch?20:24,x=sw-safe.r-w-10,y=safe.t+56,hh=22+ms.length*rh+6,t=Math.max(1,team.fightT||0);
+  ctx.save();ctx.globalAlpha=0.92;ctx.fillStyle='rgba(16,12,24,0.72)';rrect(ctx,x,y,w,hh,8);ctx.fill();ctx.strokeStyle='rgba(232,200,120,0.55)';ctx.lineWidth=1;rrect(ctx,x+0.5,y+0.5,w-1,hh-1,8);ctx.stroke();
+  ctx.textAlign='left';ctx.font=`800 ${isTouch?9:10}px ${FONT_UI}`;ctx.fillStyle='#E8C878';ctx.fillText('DAMAGE',x+8,y+14);
+  ctx.textAlign='right';ctx.fillStyle=alpha(C.paper,0.75);ctx.fillText(Math.round(tot/t)+'/s · '+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),x+w-8,y+14);
+  const best=Math.max(1,...ms.map(m=>D[m.id]||0));
+  ms.forEach((m,i)=>{const d=D[m.id]||0,yy=y+22+i*rh,col=CHARS[m.id].col||C.gold,act=m===player;
+    if(act){ctx.fillStyle='rgba(232,200,120,0.12)';ctx.fillRect(x+3,yy-2,w-6,rh-2);}
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+11,yy+6,4,0,TAU);ctx.fill();
+    ctx.textAlign='left';ctx.font=`700 ${isTouch?9:10}px ${FONT_UI}`;ctx.fillStyle=m.down?C.ash:C.paper;ctx.fillText(nameOf(m.id),x+19,yy+9);
+    ctx.textAlign='right';ctx.fillStyle=alpha(C.paper,0.85);ctx.fillText((tot?Math.round(d/tot*100):0)+'%',x+w-8,yy+9);
+    const bw=w-27;ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(x+19,yy+12,bw,3);ctx.fillStyle=col;ctx.fillRect(x+19,yy+12,bw*d/best,3);
+    if(!isTouch){ctx.textAlign='right';ctx.font=`600 8px ${FONT_UI}`;ctx.fillStyle=C.ash;ctx.fillText(Math.round(d/t)+'/s',x+w-36,yy+9);}});
+  ctx.restore();}
 function drawHUD(){
   const p=player,x=safe.l+14,y=safe.t+12,w=clamp(sw*0.2,130,190),kit=KITS[p.id];
+  drawDmgMeter();
   bar(x,y,w,13,p.hp/p.maxHp,C.hp,cloakMode()?'BLACK CLOAK':nameOf(p.id).toUpperCase(),Math.ceil(p.hp)+'/'+p.maxHp);
   if(team.shield){const s=team.shield;ctx.fillStyle=s.carry?C.gold:C.earth;ctx.fillRect(x+4,y+13,(w-8)*clamp(s.hp/p.maxHp,0,1),2.5);}
   const full=team.pn>=team.maxPn;
@@ -13014,7 +13031,7 @@ Object.assign(KIT_INFO,{
   nia:{tldr:'Reaction main DPS. Steal elements into 3 jars, then release them as reactions. Essence is ATK for her.',entrance:['Air 140%','Absorb · fill water/earth'],basic:['3 absorbs + release','Hold: release all'],sun:['Water 220% front','+water jar'],moon:['3 earth shockwaves','+earth jar'],ult:['Air on whole field','Jars stay · +40%']},
   moth:{tldr:'Quick-swap debuffer. Crit Mark for crit teams, Soft Mark for reaction teams. Marks jump on kills; she keeps throwing daggers 4s after you swap out. Don’t stay longer than 5s.',entrance:['Blink + stab 260%','+30% dmg 3s'],basic:['4-hit 70/70/70/150%','Hold: dash 150%'],sun:['3 daggers 130%','Crit Mark 10s'],moon:['Trap 200%','Soft Mark 10s'],ult:['10s: +20% dmg taken','marks everyone']},
   basil:{tldr:'Shielder for reaction teams. Reactions grow roots (5 max); bursting roots shield the active character and apply heavy earth.',entrance:['Earth 140%','3 roots'],basic:['Earth swings 80%','Hold: pop a root'],sun:['Water 220%','5 roots'],moon:['Earth 180% · 80% meter','5 roots'],ult:['Team shield 40%','+20 Essence']},
-  seth:{tldr:'On-field buffer. Build Overdue (team Ultimate damage), feed the team Pneuma, buff crit rate and crit damage. +8 team DEF.',entrance:['Petrify 2s · 150%','+2 Overdue'],basic:['4 bolts + finisher','Hold: 0.8s wind-up 240%'],sun:['220% area','Team crit rate +25%'],moon:['200% area','Team crit dmg +50%'],ult:['300% small area','+50% crit · +30 Pneuma']},
+  seth:{tldr:'On-field buffer. Build Overdue (team Ultimate damage), feed the team Pneuma, buff crit rate and crit damage. +10 team DEF.',entrance:['Petrify 2s · 150%','+2 Overdue'],basic:['4 bolts + finisher','Hold: 0.8s wind-up 240%'],sun:['220% area','Team crit rate +30%'],moon:['200% area','Team crit dmg +60%'],ult:['300% small area','+50% crit · +30 Pneuma']},
   cain:{tldr:'Ultimate main DPS with a snake whip. Poison allies and enemies to fill Misfortune (to 200) and Venom, then cash it in.',entrance:['Drain 20% HP','Heal 20%'],basic:['120×3 / 280%','Hold: fan lash 220%'],sun:['−20% HP · 200% area','Poison allies'],moon:['Poison enemies 160%','+4 per 10% HP lost'],ult:['950% + 140% area','×Misfortune · +Venom']}});
 Object.assign(CHAR_HOW,{
   zoe:['Swap in, fire a skill, swap out. Her Entrance and skills fill meters fast so the next character can set off the reaction.',['Bonfire Shot (fire)','Homeward Rain (water)','swap to Nia or the main DPS']],

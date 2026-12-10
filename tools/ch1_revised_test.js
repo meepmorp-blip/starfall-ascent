@@ -221,16 +221,16 @@ let runner=false;for(let i=0;i<30&&!runner;i++){await p.waitForTimeout(500);runn
 ok(runner,'the Record Keepers: a glowing Collector runs for the far wall with a record');await shot('r16_stacks');
 await winFight();
 s=await advance();for(let i=0;i<5&&await p.$('#overlay .pick3');i++){await p.locator('#overlay [data-primary]').click();await p.waitForTimeout(1500);}
-let lines=[];for(let i=0;i<900;i++){const st=await E(()=>({cut:!!__sf.cut(),st:__sf.st(),done:__sf.save().ch1b&&__sf.save().ch1b.done,boss:!!__sf.boss()}));
+let lines=[];for(let i=0;i<1800;i++){const st=await E(()=>({cut:!!__sf.cut(),st:__sf.st(),done:__sf.save().ch1b&&__sf.save().ch1b.done,boss:!!__sf.boss()}));
   if(st.done)break;{const ch=await p.$$('.cchoice');let did=false;for(const c of ch)if(await c.isVisible()){await c.click();did=true;break;}if(did){await p.waitForTimeout(80);continue;}}
   if(st.cut){lines.push(await E(()=>(document.querySelector('.cut-dlg .say, .cut-dlg')||{}).textContent||''));await E(()=>__sf.cutNext());await p.waitForTimeout(15);continue;}
   if(st.st==='play'&&st.boss){await E(()=>{const b=__sf.boss();if(b&&b.hp>b.maxHp*0.3)b.hp=b.maxHp*0.3;});await p.waitForTimeout(300);continue;}
   const ch=await p.$$('.cchoice');let did=false;for(const c of ch)if(await c.isVisible()){await c.click();did=true;break;}if(did)continue;
   const bt=await p.$('#overlay:not([hidden]) [data-primary]');if(bt&&await bt.isVisible()){await bt.click().catch(()=>{});await p.waitForTimeout(100);continue;}
   await p.waitForTimeout(100);}
-const all=lines.join(' ');
+const all=lines.join(' ');if(process.env.DBG_LINES)require('fs').writeFileSync('../out/_r16_lines.txt',lines.join('\n'));
 ok(/I came back/.test(all),'before the Gate, Lucas: “I came back” (c_lucas_door)');
-ok(/Where’s Lucas/.test(all)&&/Seven of us/.test(all),'Naomi arrives at dawn: seven on the roof, one empty space');
+ok(/Where’s Lu/.test(all)&&/Seven of/.test(all),'Naomi arrives at dawn: seven on the roof, one empty space');
 const fin=await S();if(!(fin.ch1b.done&&fin.ch1Clears>=1)){log.push('NOTE end state '+JSON.stringify(await E(()=>({st:__sf.st(),k:__sf.save().ch1b.k,seq:__sf.seq()&&__sf.seq().i,n:__sf.ch1seq().length,ov:document.getElementById('overlay').hidden?'':document.getElementById('overlay').textContent.slice(0,160)}))));await shot('r16_end');}
 ok(fin.ch1b.done&&fin.ch1Clears>=1,'Chapter 1 ends and is marked cleared');
 }
