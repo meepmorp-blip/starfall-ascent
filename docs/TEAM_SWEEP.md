@@ -65,3 +65,45 @@ Made with `tools/team_sweep.js` (the balance bot, level 20, 60s against one big 
 | Basil | 62 | Zoe + Moth + Basil |
 | Seth | 45 | Cassie + Moth + Seth |
 | Cain | 326 | Agnes + Seth + Cain |
+
+
+# Rift sweep · every team in the 3 Tier III Chapter 2 rifts (after Rift Surge)
+Score = average clear time + 25s per knockout + 120s per loss. Lower is better. Healing and shields count here.
+
+| # | Team | Score | Wins | Knockouts | Avg lowest HP |
+|---|---|---|---|---|---|
+| 1 | Kairos + Lucas + Zoe | 57 | 3/3 | 0 | 45% |
+| 2 | Kairos + Lucas + Nia | 57 | 3/3 | 0 | 50% |
+| 3 | Kairos + Lucas + Cain | 58 | 3/3 | 0 | 25% |
+| 4 | Kairos + Lucas + Moth | 61 | 3/3 | 0 | 32% |
+| 5 | Kairos + Lucas + Dess | 63 | 3/3 | 0 | 75% |
+| 6 | Kairos + Lucas + Basil | 63 | 3/3 | 0 | 75% |
+| 7 | Kairos + Bram + Lucas | 65 | 3/3 | 0 | 73% |
+| 8 | Kairos + Lucas + Cassie | 65 | 3/3 | 0 | 80% |
+| 9 | Lucas + Cassie + Nia | 65 | 3/3 | 0 | 49% |
+| 10 | Kairos + Lucas + Seth | 66 | 3/3 | 0 | 50% |
+| 11 | Lucas + Nia + Moth | 66 | 3/3 | 0 | 15% |
+| 12 | Kairos + Theo + Lucas | 67 | 3/3 | 0 | 28% |
+| 13 | Kairos + Agnes + Nia | 67 | 1/1 | 0 | 23% |
+| 14 | Kairos + Nia + Basil | 68 | 1/1 | 0 | 70% |
+| 15 | Agnes + Nia + Moth | 68 | 3/3 | 0 | 19% |
+
+## Best rift teams per character
+| Character | 1st | 2nd | 3rd |
+|---|---|---|---|
+| Kairos | Kairos + Lucas + Zoe (57) | Kairos + Lucas + Nia (57) | Kairos + Lucas + Cain (58) |
+| Agnes | Kairos + Agnes + Nia (67) | Agnes + Nia + Moth (68) | Agnes + Nia + Basil (74) |
+| Bram | Kairos + Bram + Lucas (65) | Bram + Lucas + Nia (74) | Bram + Cassie + Nia (77) |
+| Naomi | Kairos + Naomi + Lucas (70) | Naomi + Zoe + Nia (70) | Naomi + Nia + Moth (74) |
+| Theo | Kairos + Theo + Lucas (67) | Theo + Cassie + Nia (75) | Naomi + Theo + Nia (77) |
+| Lucas | Kairos + Lucas + Zoe (57) | Kairos + Lucas + Nia (57) | Kairos + Lucas + Cain (58) |
+| Cassie | Kairos + Lucas + Cassie (65) | Lucas + Cassie + Nia (65) | Cassie + Nia + Basil (70) |
+| Dess | Kairos + Lucas + Dess (63) | Dess + Zoe + Nia (70) | Kairos + Dess + Moth (70) |
+| Zoe | Kairos + Lucas + Zoe (57) | Naomi + Zoe + Nia (70) | Dess + Zoe + Nia (70) |
+| Nia | Kairos + Lucas + Nia (57) | Lucas + Cassie + Nia (65) | Lucas + Nia + Moth (66) |
+| Moth | Kairos + Lucas + Moth (61) | Lucas + Nia + Moth (66) | Agnes + Nia + Moth (68) |
+| Basil | Kairos + Lucas + Basil (63) | Kairos + Nia + Basil (68) | Cassie + Nia + Basil (70) |
+| Seth | Kairos + Lucas + Seth (66) | Kairos + Nia + Seth (69) | Zoe + Nia + Seth (70) |
+| Cain | Kairos + Lucas + Cain (58) | Dess + Zoe + Cain (78) | Dess + Nia + Cain (82) |
+
+Teams with a healer or shielder (Naomi, Basil, Cassie, Dess, Bram) lost 13% of rift runs; teams without lost 27%.

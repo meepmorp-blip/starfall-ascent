@@ -207,3 +207,10 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
 **Measured (single target, best team):** Kairos ≈303, Nia 277 (91%), Lucas ≈275 (~91%), Cain 260 (86%). Zoe 125 solo vs Cassie 83.
 
 **Rifts:** every tested team wins. Basil keeps Nia at full HP. Cain + Seth + Basil wins with no downs.
+
+## Round 5 · Lucas passive, sustain matters
+- **Lucas, Covering Fire:** the bench Gale Shot now fires only when Kairos's finisher actually hits an enemy.
+- **Tier II/III rifts hit harder:** enemy damage ×1.25 → ×1.5 (Tier II) and ×1.5 → ×1.9 (Tier III).
+- **New Rift Surge** (Tier II+ rifts): every 9s an unavoidable pulse after a 1.5s red warning ring. The active character takes 10% (Tier III) or 6% (Tier II) of max HP; the bench takes half and can't be knocked out by it. Shields soak it and healing undoes it.
+- **Rift sweep** (all 364 teams × 3 Tier III Chapter 2 rifts): teams with a healer or shielder lost 13% of runs, teams without lost 27%. Cain without Basil now struggles (Cain + Moth + Seth lost the jungle rift). Fast teams like Kairos + Lucas still finish before the Surge adds up. Full tables are in `docs/TEAM_SWEEP.md`.
+- **Tests:** `rift_boss` now keeps its idle character topped up while it watches the boss. Its rift_dust check is flaky under heavy load; it fails the same way on the previous version.
