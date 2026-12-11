@@ -11280,7 +11280,7 @@ function c2ActFx(id){return (g,P,br)=>{const C=C2P[id],hx=P.hand[0],hy=P.hand[1]
 // big portraits: shift characters whose weapon reaches far to the right, so all of it fits (in character units)
 const IDLE_DX={ines:-8,theo:-2};
 function drawCharIdle(g,id,x,y,o){
-  if(SPR[id]){const br=reduceMotion?0:Math.sin(((o.t||0)+(o.seed||0)*1.37)/((IDLE_CFG[id]&&IDLE_CFG[id].per)||4)*TAU);g.save();g.translate(x,y);g.scale(o.scale,o.scale);g.globalAlpha*=(o.alpha??1);g.fillStyle='rgba(0,0,0,0.38)';ell(g,0,10,10.5,3.6);g.fill();g.translate(0,12);g.scale(1,1+br*0.015);g.translate(0,-12);sprFrame(g,id,o.dir==='down'?'down':'side',0,null,o);g.restore();return;}
+  if(SPR[id]){const br=reduceMotion?0:Math.sin(((o.t||0)+(o.seed||0)*1.37)/((IDLE_CFG[id]&&IDLE_CFG[id].per)||4)*TAU);g.save();g.translate(x,y);g.scale(o.scale,o.scale);g.globalAlpha*=(o.alpha??1);g.fillStyle='rgba(0,0,0,0.38)';ell(g,0,10,10.5,3.6);g.fill();sprIdle(g,id,o.dir==='down'?'down':'side',(o.t||0),o.seed||0,o.actF==null||o.actF<999);g.restore();return;}
   const c=IDLE_CFG[id],A=IDLE_ACT[id];
   if(!c||reduceMotion){drawChar(g,id,x,y,{face:1,scale:o.scale,t:0,alpha:o.alpha,dir:o.dir});return;}
   const front=o.dir==='down';
@@ -11496,9 +11496,19 @@ const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',d
 // ═══ image sprites: a character with a sheet here is drawn from its frames instead of the code art.
 // Sheet layout: 4 columns x 3 rows of 48x64 frames · row 0 front walk, row 1 side walk (facing right), row 2 back walk. Feet on row 62.
 // every character gets a sheet slot; a missing file just keeps the code art (sprites/<id>.png, made by tools/sprite_add.py)
-const SPR_DEF={};for(const id of ['kairos','ines','bram','noemi','theo','lucan','cass','dess','zoe','nia','moth','basil','seth','cain'])SPR_DEF[id]={src:'sprites/'+id+'.png',fw:48,fh:64,cols:4,rows:{down:0,side:1,up:2,atk:3},foot:62,h:58};
+const SPR_DEF={};for(const id of ['kairos','ines','bram','noemi','theo','lucan','cass','dess','zoe','nia','moth','basil','seth','cain'])SPR_DEF[id]={src:'sprites/'+id+'.png',fw:96,fh:128,cols:4,rows:{down:0,side:1,up:2,atk:3},foot:126,h:116};
 const SPR={};for(const id in SPR_DEF){const im=new Image();im.onload=()=>{SPR[id]=im;for(const k in cutBG)delete cutBG[k];};im.src=SPR_DEF[id].src;}
 const SPR_NOATK={zoe:1}; // sheets without an attack row
+// idle life for image sprites: the legs stay planted, the body above the waist breathes (rises 1 px) and sways a little;
+// every ~9s the card plays the 4 attack frames as a flourish. tt = seconds, seed desyncs neighbours.
+function sprIdle(g,id,dir,tt,seed,flourish){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;seed=seed||0;
+  if(flourish&&!SPR_NOATK[id]&&dir!=='down'&&dir!=='up'){const L=9,ph=((tt+seed*3.1)%L+L)%L;if(ph<0.9)return sprFrame(g,id,'atk',Math.min(3,Math.floor(ph/0.9*4)),null,null);}
+  const vert=dir==='down'||dir==='up',row=D.rows[vert?dir:(SPR_NOATK[id]?'side':'atk')],k=34/D.h,w=D.fw*k,top=12-D.foot*k,waist=Math.round(D.foot-D.h*0.46); // side idle = the ready stance (attack frame 1)
+  const br=Math.round((0.5-0.5*Math.cos((tt+seed)*TAU/3.6))*2)/2,sw=Math.round(Math.sin((tt+seed)*TAU/7)*2)/2;
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;const sx=0,sy=row*D.fh;
+  g.drawImage(im,sx,sy+waist,D.fw,D.fh-waist,-w/2,top+waist*k,w,(D.fh-waist)*k);
+  g.drawImage(im,sx,sy,D.fw,waist+1,-w/2+sw*k,top-br*k,w,(waist+1)*k);
+  g.imageSmoothingEnabled=sm;return true;}
 function sprFrame(g,id,dir,col,KA,o){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;const row=D.rows[dir==='down'||dir==='up'||dir==='atk'?dir:'side'];
   const k=34/D.h,w=D.fw*k,hh=D.fh*k;g.save();
   if(KA){const vert=dir==='down'||dir==='up';g.translate(vert?0:(KA.dx||0),KA.dy||0);g.translate(0,8);g.rotate(vert?0:(KA.rot||0));const sx=KA.sx==null?1:Math.max(0.45,Math.abs(KA.sx))*(KA.sx<0?-1:1);g.scale(sx,KA.sy??1);g.translate(0,-8);}
@@ -11529,7 +11539,7 @@ function drawChar(g,id,x,y,o){
   const legW=(a,lf,lb)=>({a,lf:lf||0,lb:lb||0});
   if(mv&&!KA){const ph=t*16;LEGW=legW(Math.sin(ph)*0.62,Math.max(0,Math.cos(ph))*1.8,Math.max(0,-Math.cos(ph))*1.8);}
   if(SPR[id]){const vert=o.dir==='down'||o.dir==='up',atk=o.kan&&o.kan.k!=='win'&&!vert&&!SPR_NOATK[id];
-    if(atk)sprFrame(g,id,'atk',Math.min(3,Math.floor(o.kan.f*4)),null,o);else sprFrame(g,id,o.dir||'side',mv?Math.floor(t*9)%4:0,KA,o);LEGW=null;EYEC=null;EXPR=null;SW=0;UNARMED=false;CHDIR='side';KSW=null;AP=null;if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}g.restore();return;}
+    if(atk)sprFrame(g,id,'atk',Math.min(3,Math.floor(o.kan.f*4)),null,o);else if(!mv&&!KA)sprIdle(g,id,o.dir||'side',t,0,false);else sprFrame(g,id,o.dir||'side',mv?Math.floor(t*9)%4:0,KA,o);LEGW=null;EYEC=null;EXPR=null;SW=0;UNARMED=false;CHDIR='side';KSW=null;AP=null;if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}g.restore();return;}
   const PF=st=>paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,st);if(LOOKS_X[id])LOOKS_X[id](gg,st);exprFace(gg,id);},!o.noOutline);
   if(KA){{const dxx=KA.dx||0,air0=(KA.dy||0)<-2;if(KA.walk){const ph=t*14;LEGW=legW(Math.sin(ph)*0.5,Math.max(0,Math.cos(ph))*1.6,Math.max(0,-Math.cos(ph))*1.6);}
       else if(KA.run||(mv&&!air0)){const ph=t*22;LEGW=legW(Math.sin(ph)*0.85,Math.max(0,Math.cos(ph))*2.6,Math.max(0,-Math.cos(ph))*2.6);}

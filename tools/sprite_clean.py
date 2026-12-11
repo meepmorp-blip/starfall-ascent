@@ -51,7 +51,7 @@ def keep_main(cell):
             xs = [q[0] for q in pts]; ys = [q[1] for q in pts]; comps.append((len(pts), (min(xs), min(ys), max(xs), max(ys)), pts))
     if not comps: return None
     comps.sort(key=lambda c: -c[0]); main = comps[0]; bx0, by0, bx1, by1 = main[1]; pad = 6
-    keep = [main] + [c for c in comps[1:] if c[0] >= 12 and c[1][0] <= bx1 + pad and c[1][2] >= bx0 - pad and c[1][1] <= by1 + pad and c[1][3] >= by0 - pad
+    keep = [main] + [c for c in comps[1:] if c[0] >= 12 and not (c[0] < 400 and (c[1][0] <= 1 or c[1][2] >= w - 2)) and c[1][0] <= bx1 + pad and c[1][2] >= bx0 - pad and c[1][1] <= by1 + pad and c[1][3] >= by0 - pad
                      and (c[1][3] - c[1][1]) < h * 0.9 and (c[1][2] - c[1][0]) < w * 0.9]
     out = Image.new('RGBA', cell.size, (0, 0, 0, 0)); src_px = cell.load(); op = out.load()
     for c in keep:
