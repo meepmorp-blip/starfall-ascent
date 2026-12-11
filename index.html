@@ -11498,7 +11498,7 @@ const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',d
 // every character gets a sheet slot; a missing file just keeps the code art (sprites/<id>.png, made by tools/sprite_add.py)
 const SPR_DEF={};for(const id of ['kairos','ines','bram','noemi','theo','lucan','cass','dess','zoe','nia','moth','basil','seth','cain'])SPR_DEF[id]={src:'sprites/'+id+'.png',fw:96,fh:128,cols:4,rows:{down:0,side:1,up:2,atk:3},foot:126,h:116};
 const SPR={};for(const id in SPR_DEF){const im=new Image();im.onload=()=>{SPR[id]=im;for(const k in cutBG)delete cutBG[k];};im.src=SPR_DEF[id].src;}
-const SPR_NOATK={zoe:1}; // sheets without an attack row
+const SPR_NOATK={}; // sheets without an attack row
 // idle life for image sprites: the legs stay planted, the body above the waist breathes (rises 1 px) and sways a little;
 // every ~9s the card plays the 4 attack frames as a flourish. tt = seconds, seed desyncs neighbours.
 function sprIdle(g,id,dir,tt,seed,flourish){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;seed=seed||0;
