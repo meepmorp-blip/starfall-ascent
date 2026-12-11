@@ -10776,12 +10776,12 @@ const IDLE_CFG={
 };
 // ═══ Chapter 2 cast art (from the owner's design sheets). One shared chibi body, each character's own hair, outfit and weapon.
 const C2P={
-  zoe:{back:'#B8442A',skin:'#C98E62',sh:'#A8704A',hair:'#B8442A',hairL:'#D86A3C',coat:'#4A2E22',coat2:'#E9DCC6',trim:'#D8662A',pants:'#4E5A2E',boots:'#5A3A24',acc:'#6A86B8',fem:1},
-  nia:{back:'#AEB8D8',skin:'#F0DCD0',sh:'#D8BCAE',hair:'#AEB8D8',hairL:'#D4DCF0',coat:'#EDE4D6',coat2:'#4E5642',trim:'#D8A84A',pants:'#EDE4D6',boots:'#F0DCD0',acc:'#9FE3D2',fem:1},
-  moth:{back:'#2A2228',skin:'#E8C0A0',sh:'#C89E80',hair:'#4A2A2A',hairL:'#6A3E3A',coat:'#2A2228',coat2:'#9A7AB0',trim:'#C8B0DA',pants:'#2E2630',boots:'#3A2A24',acc:'#4A5A90',fem:1},
-  basil:{skin:'#E0B890',sh:'#C09870',hair:'#EDE8E0',hairL:'#FFFFFF',coat:'#E6DCC2',coat2:'#4E6A44',trim:'#C8A050',pants:'#3A3040',boots:'#5A3A24',acc:'#7AC8F0'},
-  seth:{back:'#26222A',skin:'#D8A880',sh:'#B88860',hair:'#26222A',hairL:'#8A8A94',coat:'#3A3640',coat2:'#8A8A96',trim:'#C8A050',pants:'#26222A',boots:'#3A2A24',acc:'#5A4A9A'},
-  cain:{back:'#2A2026',skin:'#DCD2CE',sh:'#B8ACA8',hair:'#2A2026',hairL:'#4A3A44',coat:'#241C20',coat2:'#7A2030',trim:'#C8A050',pants:'#1E181C',boots:'#14100E',acc:'#9A2A3A'},
+  zoe:{back:'#B5381E',skin:'#C98E62',sh:'#A8704A',hair:'#B5381E',hairL:'#D8603A',coat:'#4A2E22',coat2:'#EDE2CC',trim:'#D8662A',pants:'#3A2A32',boots:'#5A3A24',acc:'#6A86B8',fem:1},
+  nia:{back:'#A8AEC4',skin:'#F0DCD0',sh:'#D8BCAE',hair:'#A8AEC4',hairL:'#D0D6E8',coat:'#E8DCCC',coat2:'#4A4C42',trim:'#C8983A',pants:'#EDE4D6',boots:'#F0DCD0',acc:'#9FE3D2',fem:1},
+  moth:{back:'#2A2228',skin:'#E8C0A0',sh:'#C89E80',hair:'#4A2A2A',hairL:'#6A3E3A',coat:'#2A2228',coat2:'#8A6AA8',trim:'#D8C8E0',pants:'#2E2630',boots:'#3A2A24',acc:'#4E4470',fem:1},
+  basil:{skin:'#E0B890',sh:'#C09870',hair:'#EDE8E0',hairL:'#FFFFFF',coat:'#E6DCC2',coat2:'#4E5A3A',trim:'#C8A050',pants:'#3A3040',boots:'#4A3426',acc:'#7AC8F0'},
+  seth:{back:'#26222A',skin:'#D8A880',sh:'#B88860',hair:'#1E1A22',hairL:'#9A9AA4',coat:'#2E2A34',coat2:'#A4A4AE',trim:'#C8A050',pants:'#26222A',boots:'#3A2A24',acc:'#4A3A80'},
+  cain:{back:'#2A2026',skin:'#D8CECC',sh:'#B4A8A6',hair:'#241A20',hairL:'#4A3A44',coat:'#1E181C',coat2:'#6A1A28',trim:'#C8A050',pants:'#1E181C',boots:'#14100E',acc:'#9A2A3A'},
 };
 Object.assign(EYE_COL,{zoe:'#8A5A30',nia:'#C8A040',moth:'#7A7A8A',basil:'#6A7A50',seth:'#5A4A3A',cain:'#8A1A2A'});
 function c2Eyes(g,P,id){if(CHDIR==='up')return;
@@ -10810,7 +10810,7 @@ const C2LOOK={
     g.fillStyle=P.hair;const tx=d==='side'?-5:0;
     g.beginPath();g.moveTo(tx-2,-19);g.quadraticCurveTo(tx-11+SW,-18,tx-10+SW*1.4,-8);g.quadraticCurveTo(tx-8,-13,tx-5,-12);g.quadraticCurveTo(tx-4,-17,tx+2,-19);g.closePath();g.fill();
     g.beginPath();g.arc(0,-14.4,7.2,Math.PI*0.95,Math.PI*2.05);g.lineTo(6.6,-10.6);g.lineTo(4.6,-13);g.lineTo(3.4,-10.8);g.lineTo(1.6,-13.4);g.lineTo(-0.4,-11.4);g.lineTo(-2.6,-13.6);g.lineTo(-4.6,-11);g.lineTo(-7,-10.4);g.closePath();g.fill();
-    for(const [x,y,a,l] of [[-4,-20.4,-0.6,2.4],[0.4,-21.4,0.1,2.6],[4,-20,0.7,2.2],[-7,-17.6,-1.2,2]])hLock(g,x,y,a,l,1.7);
+    for(const [x,y,a,l] of [[-4,-20.4,-0.6,2.4],[0.4,-21.4,0.1,2.6],[4,-20,0.7,2.2],[-7,-17.6,-1.2,2],[-2,-21.6,-0.3,3],[2.4,-21.2,0.4,2.8],[6.4,-17.4,1.2,2.2],[-6,-19.6,-0.9,2.6]])hLock(g,x,y,a,l,1.9);g.fillStyle='#8A4A2A';for(let i=0;i<3;i++){g.fillRect((d==='side'?-6:-6.6),-11+i*1.6,1.2,1.2);}g.fillStyle='#C8A050';g.fillRect(d==='side'?-6:-6.6,-6.4,1.2,1.2);
     g.strokeStyle=P.hairL;g.lineWidth=0.6;g.beginPath();g.arc(0,-14.6,5.6,Math.PI*1.15,Math.PI*1.7);g.stroke();
     g.fillStyle='#E9DCC6';g.fillRect(-7,-17.6,14,1.4);g.fillStyle='#8A3A20';g.fillRect(-7,-16.6,14,0.4);
     if(d!=='up'){g.fillStyle='rgba(150,80,50,0.55)';g.fillRect(d==='down'?-3.6:2.4,-10.2,1,0.4);g.fillRect(d==='down'?2.6:4.2,-10.2,1,0.4);}
@@ -10936,8 +10936,8 @@ const C2LOOK={
 };
 // ═══ jointed arms for the Chapter 2 cast: shoulder → elbow → hand, two segments solved so the hand reaches its target.
 // Side view: the near hand grips the weapon (it follows every swing); unarmed hands swing with the walk. Far arm swings opposite.
-const C2ARM={zoe:{piv:[8,-2],grip:[14.4,-2],sl:'#4A2E22',cuff:'#6A4A2A',hand:null,wrap:'#E9DCC6'},nia:{sl:'#EDE4D6',cuff:'#D8A84A',hand:null},moth:{piv:[7,0],grip:[7,0],sl:'#2A2228',cuff:'#9A7AB0',hand:'#3A3038'},
-  basil:{piv:[9,0],grip:[9.6,-1],sl:'#E6DCC2',cuff:'#7A5A36',hand:null,root:1},seth:{piv:[9.2,0],grip:[9.2,-1],sl:'#3A3640',cuff:'#8A8A96',hand:'#5A5A64'},cain:{piv:[6,1],grip:[6,1],sl:'#241C20',cuff:'#E8E2DA',hand:'#1A1418'}};
+const C2ARM={zoe:{piv:[8,-2],grip:[14.4,-2],sl:'#C98E62',cuff:'#EDE2CC',hand:'#4A2E22',wrap:'#E9DCC6'},nia:{sl:'#E8DCCC',cuff:'#C8983A',hand:null},moth:{piv:[7,0],grip:[7,0],sl:'#2A2228',cuff:'#9A7AB0',hand:'#3A3038'},
+  basil:{piv:[9,0],grip:[9.6,-1],sl:'#E6DCC2',cuff:'#7A5A36',hand:null,root:1},seth:{piv:[9.2,0],grip:[9.2,-1],sl:'#2E2A34',cuff:'#C8C8D0',hand:'#3A3640'},cain:{piv:[6,1],grip:[6,1],sl:'#1E181C',cuff:'#C8A050',hand:'#1A1418'}};
 function c2Limb(g,sx,sy,hx,hy,L1,L2,bend,sl,cuff,hand,w,root){let dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy)||0.01;const R=L1+L2;if(d>R){hx=sx+dx/d*R;hy=sy+dy/d*R;dx=hx-sx;dy=hy-sy;d=R;}
   const a=Math.atan2(dy,dx),c=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),ea=a+bend*Math.acos(c),ex=sx+Math.cos(ea)*L1,ey=sy+Math.sin(ea)*L1;
   g.lineCap='round';g.lineJoin='round';g.strokeStyle='#14101A';g.lineWidth=w+1.1;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.lineTo(hx,hy);g.stroke();
@@ -10946,6 +10946,50 @@ function c2Limb(g,sx,sy,hx,hy,L1,L2,bend,sl,cuff,hand,w,root){let dx=hx-sx,dy=hy
   if(root){g.strokeStyle='#7A5A36';g.lineWidth=0.7;g.beginPath();g.moveTo(ex,ey);g.quadraticCurveTo((ex+hx)/2+1,(ey+hy)/2,hx,hy);g.stroke();}
   const fx=ex+(hx-ex)*0.78,fy=ey+(hy-ey)*0.78;g.strokeStyle=cuff;g.lineWidth=w*0.95;g.beginPath();g.moveTo(fx,fy);g.lineTo(ex+(hx-ex)*0.86,ey+(hy-ey)*0.86);g.stroke();
   g.fillStyle='#14101A';g.beginPath();g.arc(hx,hy,1.75,0,TAU);g.fill();g.fillStyle=hand;g.beginPath();g.arc(hx,hy,1.25,0,TAU);g.fill();g.lineCap='butt';}
+// ═══ costume details from the owner's design sheets (front/side; a few show from behind too)
+function c2Detail(g,id,P,step){const d=CHDIR,fr=d==='down',sd=d==='side',bk=d==='up';
+  if(id==='zoe'&&!bk){ // cream crop top under an open brown vest, bare midriff, olive cargo shorts with pouches, green hood collar
+    g.fillStyle=P.coat2;g.fillRect(-4,-7.2,8,5);g.fillStyle=P.coat;g.fillRect(-6.8,-7.4,3.2,5.8);if(fr)g.fillRect(3.6,-7.4,3.2,5.8);g.fillStyle='#C8A050';g.fillRect(fr?-3.8:-3.6,-6.6,0.8,0.8);
+    g.fillStyle=P.skin;g.fillRect(-5.6,-2.2,11.2,2.4);g.fillStyle='rgba(120,70,40,0.35)';g.fillRect(-0.3,-1.6,0.6,1.2);
+    g.fillStyle='#5A3A24';g.fillRect(-6.8,0.2,13.6,1.3);g.fillStyle='#C8A050';g.fillRect(-0.8,0.3,1.6,1.1);
+    g.fillStyle='#5A5A30';g.beginPath();g.moveTo(-6.8,1.5);g.lineTo(6.8,1.5);g.lineTo(7.2,6.4);g.lineTo(0.6,6);g.lineTo(-0.6,6.4);g.lineTo(-7.2,6);g.closePath();g.fill();
+    g.fillStyle='#6A3A24';g.fillRect(-6.4,2.4,2.4,2.2);if(fr)g.fillRect(4,2.4,2.4,2.2);g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(-6.4,4.2,2.4,0.4);
+    g.fillStyle='#3E4A2A';g.beginPath();g.ellipse(0,-7.6,5.4,1.8,0,0,TAU);g.fill();g.fillStyle='#24160C';g.fillRect(-2.2,-8.6,4.4,0.8);
+    g.fillStyle='#7A5A3A';for(const lx of [-4.4,1])g.fillRect(lx,8.6,3.4,0.6);}
+  if(id==='zoe'){g.fillStyle='#C8A050';g.fillRect(-4.6,9.2,0.8,0.8);g.fillRect(1.6,9.2,0.8,0.8);}
+  if(id==='nia'){ // gold collar, tattered dress hem with gold trim, ankle shackles and chain
+    if(!bk){g.fillStyle=P.trim;g.fillRect(-2.6,-8.6,5.2,1.3);g.fillStyle='#8A6A2A';g.fillRect(-0.4,-8.2,0.8,0.6);}
+    g.fillStyle=P.coat;g.beginPath();g.moveTo(-7.4,5);g.lineTo(7.4,5);g.lineTo(7.8,8.6);g.lineTo(5.6,7.6);g.lineTo(4,9.4);g.lineTo(1.6,8);g.lineTo(-0.4,9.6);g.lineTo(-2.6,8.2);g.lineTo(-4.6,9.4);g.lineTo(-6.2,8);g.lineTo(-7.8,8.8);g.closePath();g.fill();
+    g.strokeStyle=P.trim;g.lineWidth=0.5;g.beginPath();g.moveTo(-7.4,7.6);g.lineTo(7.4,7.6);g.stroke();
+    for(const lx of [-4.4,0.8]){g.fillStyle='#4A3426';g.fillRect(lx,10.2,3.6,1.3);g.fillStyle='#8A6A4A';g.fillRect(lx,10.2,3.6,0.4);}
+    g.strokeStyle='#6A4A34';g.lineWidth=0.5;g.beginPath();for(let i=0;i<5;i++){g.moveTo(-1+i*1.1,11.4+(i%2)*0.5);g.arc(-1+i*1.1,11.4+(i%2)*0.5,0.45,0,TAU);}g.stroke();}
+  if(id==='moth'&&!bk){ // chest straps and tall buckled boots
+    g.strokeStyle='#5A3A24';g.lineWidth=0.9;g.beginPath();g.moveTo(-5.6,-6.8);g.lineTo(4.6,-0.6);g.moveTo(-6.6,0.8);g.lineTo(6.6,0.8);g.stroke();g.fillStyle='#C8A050';g.fillRect(-0.6,0.3,1.2,1);
+    g.fillStyle='#5A3A24';g.fillRect(-6.4,2,2.8,2.6);g.fillStyle='#3A2A1C';g.fillRect(-6.4,2,2.8,0.5);}
+  if(id==='moth'){for(const lx of [-4.4,1]){g.fillStyle='#5A3A24';g.fillRect(lx,6.6,3.6,0.6);g.fillRect(lx,8.6,3.6,0.6);g.fillStyle='#C8A050';g.fillRect(lx+1.4,6.6,0.8,0.6);g.fillRect(lx+1.4,8.6,0.8,0.6);}}
+  if(id==='basil'){ // plum under-robe hem, cream tabard with Jupiter's mark, wooden leg
+    g.fillStyle='#3A3040';g.beginPath();g.moveTo(-8,6);g.lineTo(8,6);g.lineTo(7.4,9);g.lineTo(-7.4,9);g.closePath();g.fill();
+    if(!bk){g.fillStyle='#EFE6CC';g.beginPath();g.moveTo(-2.6,-6);g.lineTo(2.6,-6);g.lineTo(2.6,7.4);g.lineTo(0,9);g.lineTo(-2.6,7.4);g.closePath();g.fill();g.strokeStyle=P.trim;g.lineWidth=0.4;g.stroke();
+      g.strokeStyle='#B8902E';g.lineWidth=0.7;g.beginPath();g.moveTo(-1.6,1.4);g.quadraticCurveTo(-0.6,0,0,1.2);g.quadraticCurveTo(0.2,2.2,-1.8,3.6);g.lineTo(1.8,3.6);g.moveTo(1,1.6);g.lineTo(1,5.4);g.stroke();}
+    if(bk){g.fillStyle='#4E5A3A';g.beginPath();g.moveTo(-3,-6);g.lineTo(3,-6);g.lineTo(3,2);g.lineTo(0,4);g.lineTo(-3,2);g.closePath();g.fill();g.strokeStyle='#C8A050';g.lineWidth=0.5;g.beginPath();g.moveTo(-0.8,-3);g.lineTo(-0.8,0);g.moveTo(-1.2,-1);g.lineTo(1.2,-1);g.stroke();}
+    const wx=fr?0.8:1;g.fillStyle='#7A5A36';g.fillRect(wx,7.6-step,3.6,3);g.strokeStyle='#4A3420';g.lineWidth=0.4;g.beginPath();g.moveTo(wx+0.8,7.6-step);g.lineTo(wx+1.2,10.4-step);g.moveTo(wx+2.6,7.8-step);g.lineTo(wx+2.2,10.4-step);g.stroke();g.fillStyle='#8BC07A';g.fillRect(wx+2.8,8-step,1,0.6);}
+  if(id==='seth'){ // big silver pauldrons with rivets, purple coat lining, collar strap, nose scar
+    for(const s of fr||bk?[-1,1]:[-1]){const x=s<0?-10:4.6;g.fillStyle='#14101A';rrect(g,x-0.4,-9.8,6.2,5.2,2);g.fill();g.fillStyle=P.coat2;rrect(g,x,-9.4,5.4,4.4,1.8);g.fill();g.fillStyle='#D8D8E0';g.fillRect(x+0.6,-9,4.2,0.8);
+      g.fillStyle='#6A6A74';g.fillRect(x,-6.4,5.4,0.6);g.fillStyle='#E8E8F0';g.fillRect(x+1,-7.6,0.6,0.6);g.fillRect(x+3.4,-7.6,0.6,0.6);g.fillStyle='rgba(240,248,255,0.85)';g.fillRect(x+0.4,-9.6,2.4,0.5);}
+    if(sd){g.fillStyle='#14101A';rrect(g,-3.6,-9.6,5.6,4.6,2);g.fill();g.fillStyle=P.coat2;rrect(g,-3.2,-9.2,4.8,3.8,1.6);g.fill();g.fillStyle='#D8D8E0';g.fillRect(-2.6,-8.8,3.6,0.7);}
+    g.fillStyle=P.acc;g.fillRect(-7.6,8.6,2.2,1.8);if(fr||bk)g.fillRect(5.4,8.6,2.2,1.8);
+    if(!bk){g.fillStyle='#5A3A24';g.fillRect(-3,-9,6,0.9);g.fillStyle='#C8A050';g.fillRect(-0.5,-9,1,0.9);
+      g.strokeStyle='rgba(170,80,70,0.85)';g.lineWidth=0.45;g.beginPath();if(fr){g.moveTo(-1.6,-12.4);g.lineTo(1.8,-11.2);}else{g.moveTo(3.2,-12.6);g.lineTo(5.6,-11.4);}g.stroke();}
+    if(!UNARMED&&sd){g.save();g.translate(9.2,0);g.rotate(AP&&AP.wr||0);g.translate(-9.2,0);g.fillStyle='#4A3A80';g.fillRect(10,-12.6,2.4,5);g.fillStyle='#C8A050';g.fillRect(10.4,-11.2,0.5,0.5);g.fillRect(11.4,-10.4,0.5,0.5);
+      g.fillStyle='#E8E0D0';g.beginPath();g.moveTo(8.6,12.6);g.quadraticCurveTo(9.4,15.6,11.2,16.2);g.quadraticCurveTo(9.6,14.4,9.8,12.6);g.closePath();g.fill();
+      g.strokeStyle='#C8A050';g.lineWidth=0.5;g.beginPath();for(let i=0;i<8;i++){const a=i/8*TAU;g.moveTo(9.2+Math.cos(a)*4.8,-17+Math.sin(a)*4.8);g.lineTo(9.2+Math.cos(a)*6,-17+Math.sin(a)*6);}g.stroke();g.restore();}}
+  if(id==='cain'){ // gold-trimmed long coat, white cravat, longer wavy hair
+    g.strokeStyle=P.trim;g.lineWidth=0.5;g.beginPath();if(fr||bk){g.moveTo(-2.4,-7.2);g.lineTo(-2.4,10);g.moveTo(2.4,-7.2);g.lineTo(2.4,10);}g.moveTo(-7.4,10.2);g.lineTo(fr||bk?7.4:5,10.2);g.stroke();
+    if(!bk){g.fillStyle='#F0ECE6';g.beginPath();g.moveTo(-1.6,-8.2);g.lineTo(1.6,-8.2);g.lineTo(1,-5.4);g.lineTo(0,-4.6);g.lineTo(-1,-5.4);g.closePath();g.fill();g.fillStyle='#C8C0B8';g.fillRect(-0.3,-7,0.6,1.8);
+      g.fillStyle=P.trim;g.fillRect(fr?-2.8:-2.6,-3,0.8,0.8);g.fillRect(fr?2:-0.2,-3,0.8,0.8);g.fillRect(fr?-2.8:-2.6,-0.8,0.8,0.8);g.fillRect(fr?2:-0.2,-0.8,0.8,0.8);
+      g.strokeStyle=P.trim;g.lineWidth=0.35;g.beginPath();g.moveTo(fr?3.2:3.6,-4);g.quadraticCurveTo(fr?1.4:1.8,-1.8,fr?-1:-0.6,-2.4);g.stroke();}
+    g.fillStyle=P.hair;if(sd){g.beginPath();g.moveTo(-6.4,-13);g.quadraticCurveTo(-7.6,-8,-5.2,-6.6);g.lineTo(-3.8,-9);g.closePath();g.fill();}else{for(const s of [-1,1]){g.beginPath();g.moveTo(s*6.2,-14);g.quadraticCurveTo(s*7.4,-9,s*5.6,-7.4);g.lineTo(s*4.4,-10);g.closePath();g.fill();}}}
+}
 function c2Arms(g,id,P,step,which){const A=C2ARM[id];if(!A)return;const hand=A.hand||P.skin,sw=step*0.55;
   if(CHDIR==='side'){
     if(which==='far'){c2Limb(g,-2.6,-6.2,-3.8-sw*1.2,2.2,4.4,4.6,-1,alpha(A.sl,1),A.cuff,hand,2.6,A.root);g.fillStyle='rgba(0,0,0,0.22)';g.beginPath();g.arc(-3.8-sw*1.2,2.2,1.6,0,TAU);g.fill();return;}
@@ -10957,7 +11001,7 @@ function c2Arms(g,id,P,step,which){const A=C2ARM[id];if(!A)return;const hand=A.h
   if(CHDIR==='down'){for(const sd of [-1,1]){c2Limb(g,sd*6.6,-6.2,sd*(8.4+(sd>0?sw:-sw)*0.6),2.4,4.4,4.6,sd>0?-1:1,A.sl,A.cuff,hand,2.6,A.root);}return;}
   if(CHDIR==='up'){for(const sd of [-1,1])c2Limb(g,sd*6.6,-6.2,sd*(8.4+(sd>0?-sw:sw)*0.6),2.4,4.4,4.6,sd>0?-1:1,A.sl,A.cuff,hand,2.6,A.root);}}
 for(const id in C2LOOK){LOOKS[id]=(g,step)=>{const P=C2P[id];if(AP&&AP.rise>0){g.translate(0,AP.rise*22);g.beginPath();g.rect(-40,-60,80,72-AP.rise*22);g.clip();}
-  if(CHDIR==='side')c2Arms(g,id,P,step,'far');C2LOOK[id](g,step,P);if(CHDIR==='up')c2Back(g,id,P,step);
+  if(CHDIR==='side')c2Arms(g,id,P,step,'far');C2LOOK[id](g,step,P);c2Detail(g,id,P,step);if(CHDIR==='up')c2Back(g,id,P,step);
   if(!(ACT&&ACT.hand))c2Arms(g,id,P,step,'near');};}
 // ═══ back views (CHDIR==='up'): what you see from behind
 function c2Back(g,id,P,step){
