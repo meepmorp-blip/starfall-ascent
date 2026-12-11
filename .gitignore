@@ -3,3 +3,6 @@ Thumbs.db
 node_modules/
 .netlify/
 .claude/
+Ch1_characters/
+Ch2_characters/
+sprites_src/

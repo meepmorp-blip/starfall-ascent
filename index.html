@@ -11495,7 +11495,8 @@ function kanFx(c,p,A,P,sc){const fc=p.face||1,x0=p.x,y0=p.y-6*sc;c.save();c.tran
 const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',dess:'cast',noemi:'cast',cass:'cast'};
 // ═══ image sprites: a character with a sheet here is drawn from its frames instead of the code art.
 // Sheet layout: 4 columns x 3 rows of 48x64 frames · row 0 front walk, row 1 side walk (facing right), row 2 back walk. Feet on row 62.
-const SPR_DEF={zoe:{src:'sprites/zoe.png',fw:48,fh:64,cols:4,rows:{down:0,side:1,up:2},foot:62,h:58}};
+// every character gets a sheet slot; a missing file just keeps the code art (sprites/<id>.png, made by tools/sprite_add.py)
+const SPR_DEF={};for(const id of ['kairos','ines','bram','noemi','theo','lucan','cass','dess','zoe','nia','moth','basil','seth','cain'])SPR_DEF[id]={src:'sprites/'+id+'.png',fw:48,fh:64,cols:4,rows:{down:0,side:1,up:2,atk:3},foot:62,h:58};
 const SPR={};for(const id in SPR_DEF){const im=new Image();im.onload=()=>{SPR[id]=im;for(const k in cutBG)delete cutBG[k];};im.src=SPR_DEF[id].src;}
 function sprFrame(g,id,dir,col,KA,o){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;const row=D.rows[dir==='down'||dir==='up'?dir:'side'];
   const k=34/D.h,w=D.fw*k,hh=D.fh*k;g.save();
