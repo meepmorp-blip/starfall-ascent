@@ -215,3 +215,23 @@ New tool: `tools/balance_ch2.js` (`node balance_ch2.js dummy|waves|all [--teams 
 - **Rift sweep** (all 364 teams × 3 Tier III Chapter 2 rifts): teams with a healer or shielder lost 13% of runs, teams without lost 27%. Cain without Basil now struggles (Cain + Moth + Seth lost the jungle rift). Fast teams like Kairos + Lucas still finish before the Surge adds up. Full tables are in `docs/TEAM_SWEEP.md`.
 - **Tests:** `rift_boss` now keeps its idle character topped up while it watches the boss. Its rift_dust check is flaky under heavy load; it fails the same way on the previous version.
 - **Round 6:** Lucas's Covering Fire now has a 3s cooldown. Kairos + Lucas + Moth: 603 → 440 team dmg/s (single target), now level with other top teams (416–454).
+
+## Round 7 · Battle animations for the reworked kits
+- **Seth:**
+  - Bolt: a staff thrust with recoil.
+  - Finisher: a bigger raised thrust with a squash.
+  - Wind-up: staff raised for 0.8s, with light pulling in that turns gold when ready.
+  - Petrify: drops in and slams.
+- **Cain (snake whip):**
+  - Taps: 2 alternating lashes.
+  - Finisher: an overhead crack with a "CRACK" spark at the whip tip.
+  - Fan: wind-up with venom bubbles, then a wide sweep.
+  - Snakebite: a lunge.
+  - Drain: the whip reaches out, then pulls back.
+- **Nia:**
+  - Absorb tap: a lean, with an element stream flowing from the enemy to her jar.
+  - Release: a squash-then-thrust with the jars blazing.
+  - Earth shockwaves: a stomp each wave.
+- **Moth's Deal:** whoever swaps in after Moth shows purple moth-wing aura and drifting particles for the 5s boost.
+- Ultimates are untouched.
+- **Sheet:** `docs/art/ch2_battle_anims.png` (made with `tools/anim_sheet.js`).
