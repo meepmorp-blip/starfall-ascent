@@ -12,7 +12,7 @@ from PIL import Image
 ap = argparse.ArgumentParser()
 ap.add_argument('image'); ap.add_argument('cols', type=int); ap.add_argument('rows', type=int); ap.add_argument('out')
 ap.add_argument('--w', type=int, default=48); ap.add_argument('--h', type=int, default=64)
-ap.add_argument('--colors', type=int, default=16); ap.add_argument('--height', type=int, default=58)
+ap.add_argument('--colors', type=int, default=32); ap.add_argument('--height', type=int, default=58)
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
@@ -26,6 +26,15 @@ for y in range(src.height):
     for x in range(src.width):
         r, g, b, al = px[x, y]
         if is_bg(r, g, b): px[x, y] = (0, 0, 0, 0)
+# pink fringe: opaque pixels touching the background that are tinted magenta lose that tint (or are dropped if mostly pink)
+for y in range(1, src.height - 1):
+    for x in range(1, src.width - 1):
+        r, g, b, al = px[x, y]
+        if al == 0: continue
+        if any(px[x + dx, y + dy][3] == 0 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            m = min(r, b) - g
+            if m > 60: px[x, y] = (0, 0, 0, 0)
+            elif m > 20: px[x, y] = (r - m // 2, g, b - m // 2, 255)
 
 def keep_main(cell):
     # keep the biggest connected shape (the character) plus big shapes touching its box (weapon, cape); drop stray bits and borders
@@ -72,7 +81,7 @@ strip = Image.new('RGB', (max(1, strip_w), max(s.height for s in small if s)), (
 x = 0
 for s in small:
     if s: strip.paste(s.convert('RGB'), (x, 0), s); x += s.width
-pal = strip.quantize(colors=a.colors, method=Image.Quantize.MEDIANCUT)
+pal = strip.quantize(colors=a.colors, method=Image.Quantize.MEDIANCUT, kmeans=3)
 
 sheet = Image.new('RGBA', (a.cols * a.w, a.rows * a.h), (0, 0, 0, 0))
 for i, s in enumerate(small):

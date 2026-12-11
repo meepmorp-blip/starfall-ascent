@@ -11498,7 +11498,8 @@ const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',d
 // every character gets a sheet slot; a missing file just keeps the code art (sprites/<id>.png, made by tools/sprite_add.py)
 const SPR_DEF={};for(const id of ['kairos','ines','bram','noemi','theo','lucan','cass','dess','zoe','nia','moth','basil','seth','cain'])SPR_DEF[id]={src:'sprites/'+id+'.png',fw:48,fh:64,cols:4,rows:{down:0,side:1,up:2,atk:3},foot:62,h:58};
 const SPR={};for(const id in SPR_DEF){const im=new Image();im.onload=()=>{SPR[id]=im;for(const k in cutBG)delete cutBG[k];};im.src=SPR_DEF[id].src;}
-function sprFrame(g,id,dir,col,KA,o){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;const row=D.rows[dir==='down'||dir==='up'?dir:'side'];
+const SPR_NOATK={zoe:1}; // sheets without an attack row
+function sprFrame(g,id,dir,col,KA,o){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;const row=D.rows[dir==='down'||dir==='up'||dir==='atk'?dir:'side'];
   const k=34/D.h,w=D.fw*k,hh=D.fh*k;g.save();
   if(KA){const vert=dir==='down'||dir==='up';g.translate(vert?0:(KA.dx||0),KA.dy||0);g.translate(0,8);g.rotate(vert?0:(KA.rot||0));const sx=KA.sx==null?1:Math.max(0.45,Math.abs(KA.sx))*(KA.sx<0?-1:1);g.scale(sx,KA.sy??1);g.translate(0,-8);}
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,(col%D.cols)*D.fw,row*D.fh,D.fw,D.fh,-w/2,12-D.foot*k,w,hh);g.imageSmoothingEnabled=sm;g.restore();return true;}
@@ -11527,7 +11528,8 @@ function drawChar(g,id,x,y,o){
   EXPR=o.expr||(o.hurt>0.3?'hurt':o.ult?'ult':null);
   const legW=(a,lf,lb)=>({a,lf:lf||0,lb:lb||0});
   if(mv&&!KA){const ph=t*16;LEGW=legW(Math.sin(ph)*0.62,Math.max(0,Math.cos(ph))*1.8,Math.max(0,-Math.cos(ph))*1.8);}
-  if(SPR[id]){const col=mv?Math.floor(t*9)%4:0;sprFrame(g,id,o.dir||'side',col,KA,o);LEGW=null;EYEC=null;EXPR=null;SW=0;UNARMED=false;CHDIR='side';KSW=null;AP=null;if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}g.restore();return;}
+  if(SPR[id]){const vert=o.dir==='down'||o.dir==='up',atk=o.kan&&o.kan.k!=='win'&&!vert&&!SPR_NOATK[id];
+    if(atk)sprFrame(g,id,'atk',Math.min(3,Math.floor(o.kan.f*4)),null,o);else sprFrame(g,id,o.dir||'side',mv?Math.floor(t*9)%4:0,KA,o);LEGW=null;EYEC=null;EXPR=null;SW=0;UNARMED=false;CHDIR='side';KSW=null;AP=null;if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}g.restore();return;}
   const PF=st=>paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,st);if(LOOKS_X[id])LOOKS_X[id](gg,st);exprFace(gg,id);},!o.noOutline);
   if(KA){{const dxx=KA.dx||0,air0=(KA.dy||0)<-2;if(KA.walk){const ph=t*14;LEGW=legW(Math.sin(ph)*0.5,Math.max(0,Math.cos(ph))*1.6,Math.max(0,-Math.cos(ph))*1.6);}
       else if(KA.run||(mv&&!air0)){const ph=t*22;LEGW=legW(Math.sin(ph)*0.85,Math.max(0,Math.cos(ph))*2.6,Math.max(0,-Math.cos(ph))*2.6);}
