@@ -10793,8 +10793,8 @@ function c2Head(g,P){if(P.fem)femHead(g,P.skin,P.sh,6.2);else figHead(g,P.skin,6
   if(CHDIR==='up'&&P.back){g.fillStyle=P.back;circ(g,0,-13.6,6.7);g.fill();g.fillRect(-6.4,-14,12.8,5);}}
 function c2Torso(g,P,front){g.fillStyle=P.coat;rrect(g,-6.8,-7.6,13.6,12.8,3.2);g.fill();g.fillStyle='rgba(0,0,0,0.18)';g.fillRect(-6.8,-6,2,11);
   g.fillStyle=P.boots==='#F0DCD0'?'#5A3A24':'#3A2A20';g.fillRect(-6.8,2,13.6,2);g.fillStyle=P.trim;g.fillRect(-1,1.8,2,2.4);}
-function c2Arm(g,P,step){if(CHDIR!=='side'||(ACT&&ACT.hand))return;const s=step*0.4;g.fillStyle=P.coat;rrect(g,3,-7,3.8,7.6+s,1.4);g.fill();g.fillStyle=P.skin;rrect(g,3.2,0.4+s,3.2,2.8,1);g.fill();}
-function c2FrontArms(g,P){g.fillStyle=P.coat;rrect(g,-9.6,-6.8,3.4,8,1.4);g.fill();rrect(g,6.2,-6.8,3.4,8,1.4);g.fill();g.fillStyle=P.skin;rrect(g,-9.4,0.8,3,2.6,1);g.fill();rrect(g,6.4,0.8,3,2.6,1);g.fill();}
+function c2Arm(g,P,step){return;if(CHDIR!=='side'||(ACT&&ACT.hand))return;const s=step*0.4;g.fillStyle=P.coat;rrect(g,3,-7,3.8,7.6+s,1.4);g.fill();g.fillStyle=P.skin;rrect(g,3.2,0.4+s,3.2,2.8,1);g.fill();}
+function c2FrontArms(g,P){return;g.fillStyle=P.coat;rrect(g,-9.6,-6.8,3.4,8,1.4);g.fill();rrect(g,6.2,-6.8,3.4,8,1.4);g.fill();g.fillStyle=P.skin;rrect(g,-9.4,0.8,3,2.6,1);g.fill();rrect(g,6.4,0.8,3,2.6,1);g.fill();}
 const C2LOOK={
   zoe(g,step,P){const d=CHDIR;
     // leaf cape
@@ -10934,7 +10934,31 @@ const C2LOOK={
       g.translate(x+1.2,y);g.rotate(wv*0.6-0.2);g.fillStyle='#1A2A1A';g.beginPath();g.ellipse(1.6,0,2.6,1.7,0,0,TAU);g.fill();g.fillStyle='#4E9A5A';g.beginPath();g.ellipse(1.6,0,2.2,1.35,0,0,TAU);g.fill();
       g.fillStyle='#E8D84A';g.fillRect(2.2,-0.9,0.7,0.6);g.fillStyle='#14100E';g.fillRect(2.5,-0.85,0.25,0.5);if(Math.sin(T*6)>0.3){g.strokeStyle='#C04050';g.lineWidth=0.35;g.beginPath();g.moveTo(3.7,0.2);g.lineTo(5,0.2);g.lineTo(5.5,-0.3);g.moveTo(5,0.2);g.lineTo(5.5,0.7);g.stroke();}g.restore();}},
 };
-for(const id in C2LOOK){LOOKS[id]=(g,step)=>{const P=C2P[id];if(AP&&AP.rise>0){g.translate(0,AP.rise*22);g.beginPath();g.rect(-40,-60,80,72-AP.rise*22);g.clip();}if(CHDIR==='side')backArm(g,step,P.coat,P.trim,P.skin);C2LOOK[id](g,step,P);if(CHDIR==='up')c2Back(g,id,P,step);};}
+// ═══ jointed arms for the Chapter 2 cast: shoulder → elbow → hand, two segments solved so the hand reaches its target.
+// Side view: the near hand grips the weapon (it follows every swing); unarmed hands swing with the walk. Far arm swings opposite.
+const C2ARM={zoe:{piv:[8,-2],grip:[14.4,-2],sl:'#4A2E22',cuff:'#6A4A2A',hand:null,wrap:'#E9DCC6'},nia:{sl:'#EDE4D6',cuff:'#D8A84A',hand:null},moth:{piv:[7,0],grip:[7,0],sl:'#2A2228',cuff:'#9A7AB0',hand:'#3A3038'},
+  basil:{piv:[9,0],grip:[9.6,-1],sl:'#E6DCC2',cuff:'#7A5A36',hand:null,root:1},seth:{piv:[9.2,0],grip:[9.2,-1],sl:'#3A3640',cuff:'#8A8A96',hand:'#5A5A64'},cain:{piv:[6,1],grip:[6,1],sl:'#241C20',cuff:'#E8E2DA',hand:'#1A1418'}};
+function c2Limb(g,sx,sy,hx,hy,L1,L2,bend,sl,cuff,hand,w,root){let dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy)||0.01;const R=L1+L2;if(d>R){hx=sx+dx/d*R;hy=sy+dy/d*R;dx=hx-sx;dy=hy-sy;d=R;}
+  const a=Math.atan2(dy,dx),c=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),ea=a+bend*Math.acos(c),ex=sx+Math.cos(ea)*L1,ey=sy+Math.sin(ea)*L1;
+  g.lineCap='round';g.lineJoin='round';g.strokeStyle='#14101A';g.lineWidth=w+1.1;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.lineTo(hx,hy);g.stroke();
+  g.strokeStyle=sl;g.lineWidth=w;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.stroke();g.lineWidth=w*0.88;g.beginPath();g.moveTo(ex,ey);g.lineTo(hx,hy);g.stroke();
+  g.strokeStyle='rgba(255,255,255,0.16)';g.lineWidth=0.6;g.beginPath();g.moveTo(sx+0.4,sy-0.6);g.lineTo(ex+0.4,ey-0.6);g.stroke();
+  if(root){g.strokeStyle='#7A5A36';g.lineWidth=0.7;g.beginPath();g.moveTo(ex,ey);g.quadraticCurveTo((ex+hx)/2+1,(ey+hy)/2,hx,hy);g.stroke();}
+  const fx=ex+(hx-ex)*0.78,fy=ey+(hy-ey)*0.78;g.strokeStyle=cuff;g.lineWidth=w*0.95;g.beginPath();g.moveTo(fx,fy);g.lineTo(ex+(hx-ex)*0.86,ey+(hy-ey)*0.86);g.stroke();
+  g.fillStyle='#14101A';g.beginPath();g.arc(hx,hy,1.75,0,TAU);g.fill();g.fillStyle=hand;g.beginPath();g.arc(hx,hy,1.25,0,TAU);g.fill();g.lineCap='butt';}
+function c2Arms(g,id,P,step,which){const A=C2ARM[id];if(!A)return;const hand=A.hand||P.skin,sw=step*0.55;
+  if(CHDIR==='side'){
+    if(which==='far'){c2Limb(g,-2.6,-6.2,-3.8-sw*1.2,2.2,4.4,4.6,-1,alpha(A.sl,1),A.cuff,hand,2.6,A.root);g.fillStyle='rgba(0,0,0,0.22)';g.beginPath();g.arc(-3.8-sw*1.2,2.2,1.6,0,TAU);g.fill();return;}
+    let hx=4.4+sw*1.2,hy=2.2;
+    if(!UNARMED&&A.grip){const wr=(AP&&AP.wr)||0,k=id==='cain'?0.6:1,ang=(id==='moth'?0:0)+wr*k,px=A.piv[0],py=A.piv[1],gx=A.grip[0]-px,gy=A.grip[1]-py;hx=px+gx*Math.cos(ang)-gy*Math.sin(ang);hy=py+gx*Math.sin(ang)+gy*Math.cos(ang);}
+    else if(id==='nia'&&AP&&AP.jar>0.2){hx=2.4;hy=3.4;}
+    if(AP&&AP.draw&&id==='zoe'){const dr=AP.draw;c2Limb(g,-1.2,-6,6-dr*4,-3,4.4,4.6,1,A.sl,A.cuff,hand,2.6);}
+    c2Limb(g,3.2,-6.3,hx,hy,4.6,4.8,hy<-3?-1:1,A.sl,A.cuff,hand,2.8,A.root);return;}
+  if(CHDIR==='down'){for(const sd of [-1,1]){c2Limb(g,sd*6.6,-6.2,sd*(8.4+(sd>0?sw:-sw)*0.6),2.4,4.4,4.6,sd>0?-1:1,A.sl,A.cuff,hand,2.6,A.root);}return;}
+  if(CHDIR==='up'){for(const sd of [-1,1])c2Limb(g,sd*6.6,-6.2,sd*(8.4+(sd>0?-sw:sw)*0.6),2.4,4.4,4.6,sd>0?-1:1,A.sl,A.cuff,hand,2.6,A.root);}}
+for(const id in C2LOOK){LOOKS[id]=(g,step)=>{const P=C2P[id];if(AP&&AP.rise>0){g.translate(0,AP.rise*22);g.beginPath();g.rect(-40,-60,80,72-AP.rise*22);g.clip();}
+  if(CHDIR==='side')c2Arms(g,id,P,step,'far');C2LOOK[id](g,step,P);if(CHDIR==='up')c2Back(g,id,P,step);
+  if(!(ACT&&ACT.hand))c2Arms(g,id,P,step,'near');};}
 // ═══ back views (CHDIR==='up'): what you see from behind
 function c2Back(g,id,P,step){
   if(id==='zoe'){ // quiver across the back, fletchings over the right shoulder, leaf cape tips
