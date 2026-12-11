@@ -11280,6 +11280,7 @@ function c2ActFx(id){return (g,P,br)=>{const C=C2P[id],hx=P.hand[0],hy=P.hand[1]
 // big portraits: shift characters whose weapon reaches far to the right, so all of it fits (in character units)
 const IDLE_DX={ines:-8,theo:-2};
 function drawCharIdle(g,id,x,y,o){
+  if(SPR[id]){const br=reduceMotion?0:Math.sin(((o.t||0)+(o.seed||0)*1.37)/((IDLE_CFG[id]&&IDLE_CFG[id].per)||4)*TAU);g.save();g.translate(x,y);g.scale(o.scale,o.scale);g.globalAlpha*=(o.alpha??1);g.fillStyle='rgba(0,0,0,0.38)';ell(g,0,10,10.5,3.6);g.fill();g.translate(0,12);g.scale(1,1+br*0.015);g.translate(0,-12);sprFrame(g,id,o.dir==='down'?'down':'side',0,null,o);g.restore();return;}
   const c=IDLE_CFG[id],A=IDLE_ACT[id];
   if(!c||reduceMotion){drawChar(g,id,x,y,{face:1,scale:o.scale,t:0,alpha:o.alpha,dir:o.dir});return;}
   const front=o.dir==='down';
@@ -11492,6 +11493,14 @@ function kanFx(c,p,A,P,sc){const fc=p.face||1,x0=p.x,y0=p.y-6*sc;c.save();c.tran
     else if(P.ev==='bubble'){for(let i=0;i<8;i++)part(p.x+rr(-14,14),p.y+rr(-20,6),rr(-20,20),-rr(30,70),0.8,rand()<0.5?'#9BD4FF':'#E8F6FF',rr(1.6,2.8));}
     else if(P.ev==='clap'){burstParts(p.x+fc*6,p.y-6,'#8EE6B0',10,100);}}}
 const ATK_STYLE={kairos:'melee',bram:'melee',lucan:'gun',ines:'gun',theo:'gun',dess:'cast',noemi:'cast',cass:'cast'};
+// ═══ image sprites: a character with a sheet here is drawn from its frames instead of the code art.
+// Sheet layout: 4 columns x 3 rows of 48x64 frames · row 0 front walk, row 1 side walk (facing right), row 2 back walk. Feet on row 62.
+const SPR_DEF={zoe:{src:'sprites/zoe.png',fw:48,fh:64,cols:4,rows:{down:0,side:1,up:2},foot:62,h:58}};
+const SPR={};for(const id in SPR_DEF){const im=new Image();im.onload=()=>{SPR[id]=im;for(const k in cutBG)delete cutBG[k];};im.src=SPR_DEF[id].src;}
+function sprFrame(g,id,dir,col,KA,o){const D=SPR_DEF[id],im=SPR[id];if(!im)return false;const row=D.rows[dir==='down'||dir==='up'?dir:'side'];
+  const k=34/D.h,w=D.fw*k,hh=D.fh*k;g.save();
+  if(KA){const vert=dir==='down'||dir==='up';g.translate(vert?0:(KA.dx||0),KA.dy||0);g.translate(0,8);g.rotate(vert?0:(KA.rot||0));const sx=KA.sx==null?1:Math.max(0.45,Math.abs(KA.sx))*(KA.sx<0?-1:1);g.scale(sx,KA.sy??1);g.translate(0,-8);}
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,(col%D.cols)*D.fw,row*D.fh,D.fw,D.fh,-w/2,12-D.foot*k,w,hh);g.imageSmoothingEnabled=sm;g.restore();return true;}
 function drawChar(g,id,x,y,o){
   const face=o.face||1,mv=!!o.moving,t=o.t??T;
   const step=mv?Math.sin(t*16):0,bob=mv?Math.abs(Math.sin(t*16))*1.2:Math.sin(t*2.5)*0.4;
@@ -11517,6 +11526,7 @@ function drawChar(g,id,x,y,o){
   EXPR=o.expr||(o.hurt>0.3?'hurt':o.ult?'ult':null);
   const legW=(a,lf,lb)=>({a,lf:lf||0,lb:lb||0});
   if(mv&&!KA){const ph=t*16;LEGW=legW(Math.sin(ph)*0.62,Math.max(0,Math.cos(ph))*1.8,Math.max(0,-Math.cos(ph))*1.8);}
+  if(SPR[id]){const col=mv?Math.floor(t*9)%4:0;sprFrame(g,id,o.dir||'side',col,KA,o);LEGW=null;EYEC=null;EXPR=null;SW=0;UNARMED=false;CHDIR='side';KSW=null;AP=null;if(o.flash){g.fillStyle='rgba(255,77,94,0.35)';ell(g,0,-5,9,14);g.fill();}g.restore();return;}
   const PF=st=>paintFig(g,gg=>{(LOOKS[id]||LOOKS.kairos)(gg,st);if(LOOKS_X[id])LOOKS_X[id](gg,st);exprFace(gg,id);},!o.noOutline);
   if(KA){{const dxx=KA.dx||0,air0=(KA.dy||0)<-2;if(KA.walk){const ph=t*14;LEGW=legW(Math.sin(ph)*0.5,Math.max(0,Math.cos(ph))*1.6,Math.max(0,-Math.cos(ph))*1.6);}
       else if(KA.run||(mv&&!air0)){const ph=t*22;LEGW=legW(Math.sin(ph)*0.85,Math.max(0,Math.cos(ph))*2.6,Math.max(0,-Math.cos(ph))*2.6);}
