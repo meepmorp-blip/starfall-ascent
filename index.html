@@ -9541,8 +9541,8 @@ function showBuilds(back){let skSel='basic';
         drawCharIdle(g,cid,Math.round(180+(IDLE_DX[cid]||0)*8.2),328+Math.round((1-e)*14),{scale:8.2,t:now/1000,seed:0});};
       requestAnimationFrame(loop);
       const pill=(k,v)=>h('span',{class:'sc-pill'},h('i',null,k),v);
-      const spl=h('img',{class:'sc-splash',src:splashUrl(cid),alt:'',onclick:()=>openSplash(cid),onerror:e=>{e.target.closest('.sc-stage')&&e.target.closest('.sc-stage').classList.remove('has-splash');e.target.remove();}});
-      return h('div',{class:'sc-stage has-splash'},spl,h('button',{class:'btn small sc-art',type:'button',onclick:()=>openSplash(cid)},'View art'),
+      cv.style.cursor='zoom-in';cv.title='View art';cv.addEventListener('click',()=>openSplash(cid));
+      return h('div',{class:'sc-stage'},h('button',{class:'btn small sc-art',type:'button',onclick:()=>openSplash(cid)},'View art'),
         h('div',{class:'sc-bigname'},nameOf(cid)),
         cv,
         h('div',{class:'sc-info'},
