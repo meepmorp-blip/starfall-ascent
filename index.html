@@ -1997,7 +1997,7 @@ const attuneCost=f=>(f.rar+1)*3*(f.lvl+1);
 const salvageOf=f=>[10,30,80][f.rar]+Math.round((f.spent|0)*0.8);
 function gainFrag(src,x,y,o){
   if(run&&run.practice)return;
-  if(save.frags.length>=150){save.dust+=10;persist();return;}
+  if(save.frags.length>=150){save.dust+=10;persist();if(run){run.bagFull=(run.bagFull|0)+1;}if(player&&state==='play'&&!(T<(window.__bagNoteT||0))){window.__bagNoteT=T+4;addText(player.x,player.y-56,'FRAGMENT BAG FULL · +10 STARDUST',C.danger,10,{life:1.6});}return;}
   const f=rollFrag(src,o||{});save.frags.push(f);if(run)run.found.push(f.id);persist();fragTip();
   // already saved; this is the pickup you see on the ground
   if(typeof x==='number'&&state==='play'){loots.push({f,x:clamp(x+rr(-14,14),AX0+16,AX1-16),y:clamp(y+rr(-10,10),AY0+16,AY1-16),z:0,vz:150,t:0,got:false});burstParts(x,y,[C.paper,C.mercury,C.gold][f.rar],f.rar===2?26:12,150);sfx('spark');}
@@ -8725,6 +8725,7 @@ function rewardBlock(won){
     h('div',{class:'rwh'},ico('memory'),(a.mem!=null?'Memories collected '+a.mem+' → +'+a.xp+' each':'Memories +'+a.xp+' each')+(a.mp?'  ·  Skill Mastery +'+a.mp+' each':'')),
     h('div',{class:'row1'},...a.ups.map(u=>h('span',{class:'lvchip'+(u.up?' up':'')},nameOf(u.id)+' Lv '+u.lvl+(u.up?' ↑':'')))),
     h('div',{class:'rwh'},ico('gem'),found.length?'Star Fragments found':'No Star Fragments this time'),
+    run.bagFull?h('div',{class:'rwh',style:'color:#FFB27A'},ico('gem'),run.bagFull+' fragment'+(run.bagFull>1?'s':'')+' turned into Stardust: your bag is full (150). Salvage in Builds to make room.'):null,
     found.length?h('div',{class:'row1'},...found.map(f=>{const b=bestFor(f);return h('span',{class:'fr el-'+SIGN_EL[f.sign]},gemEl(f),fragLabel(f)+(b.tier?' · '+(b.tier===2?'great':'good')+' for '+nameOf(b.id):''));})):null,
     a.dust?h('div',null,h('span',{class:'dustpill'},ico('star'),'+'+a.dust+' Stardust')):null);
 }
@@ -9107,6 +9108,7 @@ function showBattleResult(ok){
   if(rr2){if(rr2.xp)tiles.push(tile('memory','+'+rr2.xp,'Wave Memories'));if(rr2.mp)tiles.push(tile('up','+'+rr2.mp,'Drill Mastery','gold'));if(rr2.dust)tiles.push(tile('star','+'+rr2.dust,'Spark Stardust'));if(rr2.frags&&rr2.frags.length)tiles.push(tile('gem','×'+rr2.frags.length,(d.el?d.el+' ':'')+'Fragments','gold'));if(rr2.boss)tiles.push(tile('skull','+'+rr2.bossDust,rr2.boss+' defeated','gold'));}
   if(st&&st.bonus)tiles.push(tile('star','+'+st.bonus,'First-time stars','gold'));
   if(found.length)tiles.push(tile('gem','×'+found.length,'Star Fragments','gold'));
+  if(run.bagFull)tiles.push(tile('gem','×'+run.bagFull,'Lost: bag full (150/150)','gold'));
   if(run.weekly)tiles.push(tile('gem','★','Weekly Star-born','gold'));
   if(dl){tiles.push(tile('star','🔥 '+dl.streak,'Day streak','gold'),tile('star','+'+dl.dust,'Daily Stardust'),tile('up','+'+dl.mp,'Daily Mastery each'));if(dl.setName)tiles.push(tile('gem','◆',dl.setName+' Fragment','gold'));if(dl.ms)tiles.push(tile('gem','🎁',dl.ms,'gold'));}
   if(bt)tiles.push(tile('gem','★','Bounty Star-born','gold'),tile('star','+'+bt.dust,'Bounty Stardust'));
@@ -9500,6 +9502,7 @@ function showBuilds(back){let skSel='basic';
     const pity=save.pity|0;
     const right=h('div',{class:'form bv-right',style:'max-width:none'},
       formHead((filter==='all'?'All':SLOT_INFO[filter].name)+' fragments',total+' shown · '+save.frags.length+' / 150 held'),
+      save.frags.length>=150?h('p',{style:'color:#FFB27A;font-weight:700;margin:4px 0'},'⚠ Your bag is full. New fragments turn into 10 Stardust until you salvage some. Try SALVAGE ALL ★ FAINT.'):null,
       h('div',{class:'row',style:'margin:0 0 6px;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px'},
         h('span',{class:'bv-for'},ico(SLOT_ICON[filter]||'bag'),'Choosing for ',h('b',null,nameOf(cid)+(filter==='all'?'':'’s '+SLOT_INFO[filter].name+' slot'))),h('span',{class:'dustpill'},ico('star'),save.dust+' Stardust')),
       h('p',{class:'note',style:'margin:0 0 6px'},'Radiant pity '+pity+' / 10 rift clears · Meteor Shower: see Battle → Rifts'),
