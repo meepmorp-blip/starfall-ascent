@@ -8860,7 +8860,7 @@ function goHome(){battleFrom=null;
       h('button',{class:'btn ghost',type:'button',style:'padding:2px 10px',onclick:e=>{savePrefs({backupSnooze:Date.now()+3*864e5});e.target.closest('.bk-remind').remove();}},'Later')):null,
     h('div',{class:'row',style:'justify-content:center;margin-top:6px'},h('button',{class:'btn ghost small',type:'button',onclick:()=>showTitle()},'Title screen')),
     h('p',{class:'tm-foot'},'Prototype build'));
-  {const pr=loadPrefs(),lead=(Array.isArray(pr.party)&&CHARS[pr.party[0]])?pr.party[0]:'kairos';openOverlay(card,'mode-title');overlay.prepend(h('img',{class:'tm-splash',src:splashUrl(lead),alt:'',onerror:e=>e.target.remove()}));}
+  {const pr=loadPrefs(),lead=(Array.isArray(pr.party)&&CHARS[pr.party[0]])?pr.party[0]:'kairos';openOverlay(card,'mode-title');}
 }
 // ═══ splash art (splash/<id>.webp): Builds hero art, new-ally card, Gallery, home screen, party slots
 const splashUrl=id=>'splash/'+id+'.webp';
