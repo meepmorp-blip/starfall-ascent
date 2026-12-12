@@ -3476,14 +3476,15 @@ function castSkill(s){
   } else {p.lastSkill=s;p.lastSkillT=T;}
 }
 // ═══ Ultimate cut-ins: a 2.5s clip (ults/<id>.webp) plays full width while the battle pauses, then the Ultimate fires.
-// Tap to skip. Off in Settings, in headless tests and with reduced motion.
+// It always plays to the end (no skip). Off in Settings, in headless tests and with reduced motion.
 const ULT_MS={ines:2500,basil:2560,bram:2500,cain:2560,cass:2560,dess:2560,kairos:2500,moth:2560,noemi:2500,nia:2560,seth:2560,lucan:2400,theo:2560,zoe:2560};
 const ULT_BLOB={};
 function ultPreload(ids){for(const id of ids){if(!ULT_MS[id]||ULT_BLOB[id]!==undefined)continue;ULT_BLOB[id]=null;fetch('ults/'+id+'.webp').then(r=>r.ok?r.blob():null).then(b=>{ULT_BLOB[id]=b||false;}).catch(()=>{ULT_BLOB[id]=false;});}}
 function ultCutin(p,go){if(!vol.ultCut||navigator.webdriver||reduceMotion||!ULT_BLOB[p.id])return false;
   const prev=state;state='cutin';const url=URL.createObjectURL(ULT_BLOB[p.id]);let done=false;
   const end=()=>{if(done)return;done=true;ov.remove();URL.revokeObjectURL(url);if(state==='cutin')state=prev;go();};
-  const ov=h('div',{class:'ult-ov',onclick:end,onpointerdown:e=>e.stopPropagation()},h('img',{class:'ult-img',src:url,alt:''}),h('span',{class:'ult-skip'},'Tap to skip'));
+  const block=e=>{e.stopPropagation();e.preventDefault();};
+  const ov=h('div',{class:'ult-ov',onclick:block,onpointerdown:block,ontouchstart:block},h('img',{class:'ult-img',src:url,alt:''}));
   document.body.append(ov);sfx('ult');setTimeout(end,ULT_MS[p.id]+120);return true;}
 function castUlt(fromCut){
   if(walkCalm())return;
