@@ -20,7 +20,7 @@ const RIFTS=['rift_fire','rift_water','rift_air','rift_earth','rift_xp','rift_du
    e.spawnT=0;
    // signature behaviour over 9 s
    const tel0=__sf.tels().length,n0=__sf.en().filter(q=>!q.dead).length,hurt=__sf.en().find(q=>!q.dead&&q!==e);if(hurt)hurt.hp=hurt.maxHp*0.3;const hurtHp=hurt&&hurt.hp;
-   let maxTel=0;for(let i=0;i<90;i++){{const pl=__sf.p();pl.iframe=1;pl.hp=pl.maxHp;}if(r.def.mech==='dust'&&__sf.sparks().length===0)__sf.sparks().push({x:e.x+20,y:e.y,life:9,max:9});maxTel=Math.max(maxTel,__sf.tels().length);await wait(100);}
+   let maxTel=0;for(let i=0;i<90;i++){{const pl=__sf.p();pl.iframe=1;pl.hp=pl.maxHp;}if(r.def.mech==='dust'){const S=__sf.sparks();if(!S.some(q=>Math.hypot(q.x-e.x,q.y-e.y)<40)){S.length=0;S.push({x:e.x+20,y:e.y,life:9,max:9});}}maxTel=Math.max(maxTel,__sf.tels().length);await wait(100);}
    out.tels=maxTel-tel0;out.n=r.rbN|0;out.more=__sf.en().filter(q=>!q.dead).length-n0;out.missed=r.missed|0;out.rt=e.rt;out.healed=hurt&&!hurt.dead&&hurt.hp>hurtHp;
    // all the other goals met: the rift must still wait for the boss
    if(r.def.mech==='dust')r.collected=15;else if(r.def.mech==='xp'){r.wave=5;r.waveLeft=0;}else r.spawned=r.budget;
